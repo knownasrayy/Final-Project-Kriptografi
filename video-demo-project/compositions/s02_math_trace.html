@@ -1,0 +1,187 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+    }
+    .cam-viewport { position: absolute; inset: 0; overflow: hidden; }
+    .cam-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .screen-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .cursor-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .math-card {
+      position: absolute;
+      left: 72px;
+      top: 150px;
+      background: #FFFFFF;
+      border: 1.5px solid #233F7C;
+      border-left: 6px solid #127BBE;
+      border-radius: 12px;
+      padding: 15px 20px;
+      max-width: 440px;
+      z-index: 30;
+    }
+    .math-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #127BBE;
+      margin-bottom: 4px;
+    }
+    .math-eq {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #192841;
+      margin-bottom: 4px;
+    }
+    .math-desc {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.4;
+    }
+    .ecdlp-card {
+      position: absolute;
+      right: 100px;
+      top: 90px;
+      background: #192841;
+      color: #FFFFFF;
+      border: 1.5px solid #2A3D5F;
+      border-left: 6px solid #FDBB16;
+      border-radius: 12px;
+      padding: 16px 22px;
+      max-width: 480px;
+      z-index: 30;
+    }
+    .ecdlp-title { font-size: 16px; font-weight: 700; color: #FDBB16; margin-bottom: 6px; }
+    .ecdlp-row { font-family: "JetBrains Mono", monospace; font-size: 14px; color: #E2ECF7; line-height: 1.5; }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #127BBE;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo { height: 34px; width: auto; object-fit: contain; display: block; }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+    .chapter-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #233F7C;
+      z-index: 35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s02_math_trace" data-width="1920" data-height="1080">
+    <div class="cam-viewport" data-layout-allow-overflow>
+      <div id="s02-cam" class="cam-stage">
+        <img id="s02-base" class="screen-img" src="assets/captures/01_initial.png" alt="Initial UI" />
+        <img id="s02-step0" class="screen-img" src="assets/captures/trace_steps/step_00.png" alt="Step 0" />
+        <img id="s02-step1" class="screen-img" src="assets/captures/trace_steps/step_01.png" alt="Step 1" />
+        <img id="s02-step2" class="screen-img" src="assets/captures/trace_steps/step_02.png" alt="Step 2" />
+        <img id="s02-step3" class="screen-img" src="assets/captures/trace_steps/step_03.png" alt="Step 3" />
+        <img id="s02-step4" class="screen-img" src="assets/captures/trace_steps/step_04.png" alt="Step 4" />
+        <img id="s02-step5" class="screen-img" src="assets/captures/trace_steps/step_05.png" alt="Step 5" />
+        <img id="s02-done" class="screen-img" src="assets/captures/02_trace_done.png" alt="Trace complete" />
+
+        <svg id="s02-cursor" class="cursor-svg" viewBox="0 0 24 28" data-layout-ignore>
+          <path d="M2 2 L2 22 L7.5 16.8 L12.2 25.5 L15.4 23.8 L10.6 15.1 L18.5 14.5 Z" fill="#192841" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="s02-math-card" class="math-card">
+      <div class="math-kicker">Kurva Eliptik Medan Prima GF(p)</div>
+      <div class="math-eq">y&sup2; &equiv; x&sup3; + ax + b (mod p)</div>
+      <div class="math-desc">Mesin Python murni (<code>ecc_core.py</code>): Point Addition, Point Doubling &amp; Scalar Mul <strong>Q = kG</strong>.</div>
+    </div>
+
+    <div id="s02-ecdlp-card" class="ecdlp-card">
+      <div class="ecdlp-title">Asimetri Komputasi (ECDLP)</div>
+      <div class="ecdlp-row">&bull; Maju (k &rarr; Q = kG): 9 langkah Double-and-Add</div>
+      <div class="ecdlp-row">&bull; Balik (Q &rarr; k): ~2&sup1;&sup2;&sup8; operasi pada NIST P-256</div>
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Rayhan Agnan Kusuma</div>
+        <div class="speaker-role">NRP 5027241102 &bull; Pembicara 1</div>
+      </div>
+    </div>
+    <div class="chapter-pill">01 / Matematika ECC &amp; Trace Double-and-Add</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["#s02-step0","#s02-step1","#s02-step2","#s02-step3","#s02-step4","#s02-step5","#s02-done"].forEach((id) => {
+      tl.fromTo(id, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    });
+
+    // Zoom smoothly onto Live ECC Inspector & GF(97) visualizer
+    // Target center ~(960, 770) at scale 1.78 -> tx = 960 - 960*1.78 = -748.8, ty = clamp(540 - 770*1.78, -842.4, 0) = -830.6
+    tl.fromTo("#s02-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.78, x: -749, y: -831, duration: 1.1, ease: "power2.inOut" }, 0.3);
+    tl.fromTo("#s02-cursor", { x: 960, y: 540, scale: 1 }, { x: 848, y: 690, duration: 1.2, ease: "power2.inOut" }, 1.2);
+    tl.fromTo("#s02-math-card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
+
+    // Click Trace Double-and-Add at local 18.93s (global 61.53s matches sfxTraceClick)
+    tl.to("#s02-cursor", { scale: 0.84, duration: 0.09 }, 18.83);
+    tl.to("#s02-cursor", { scale: 1, duration: 0.14 }, 18.92);
+
+    // Play step_00 .. step_05 + done across 19.0s .. 24.5s
+    tl.to("#s02-step0", { opacity: 1, duration: 0.05 }, 19.0);
+    tl.to("#s02-step1", { opacity: 1, duration: 0.05 }, 19.7);
+    tl.to("#s02-step2", { opacity: 1, duration: 0.05 }, 20.4);
+    tl.to("#s02-step3", { opacity: 1, duration: 0.05 }, 21.1);
+    tl.to("#s02-step4", { opacity: 1, duration: 0.05 }, 21.8);
+    tl.to("#s02-step5", { opacity: 1, duration: 0.05 }, 22.5);
+    tl.to("#s02-done",  { opacity: 1, duration: 0.05 }, 23.2);
+
+    // Show ECDLP card at local 25.5s (global 68.1s)
+    tl.fromTo("#s02-ecdlp-card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 25.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s02_math_trace"] = tl;
+  </script>
+</template>

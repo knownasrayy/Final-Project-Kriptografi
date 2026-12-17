@@ -1,0 +1,12 @@
+DOKUMEN UJI TRANSFER TERENKRIPSI — ELLIPGUARD (ITS 2026)
+==========================================================
+Judul Proyek : EllipGuard — Aplikasi Chat & Transfer File E2EE Berbasis ECC
+Institusi    : Departemen Teknologi Informasi, FTEIC — Institut Teknologi Sepuluh Nopember
+Algoritma    : ECDHE + ECDSA-SHA256 (RFC 6979) + HKDF-SHA256 + AES-256-GCM
+Kurva        : NIST P-256 (secp256r1) — Keamanan setara 128-bit
+Integritas   : Verifikasi tag GCM 128-bit + tanda tangan ECDSA + checksum SHA-256 payload
+
+Catatan Pengujian:
+Dokumen ini dikirimkan dari Alice ke Bob melalui kanal relay yang tidak tepercaya.
+Server relay hanya melihat nonce, ciphertext AES-256-GCM, AAD (session_id, seq_no,
+sender_id, sha256), serta tanda tangan ECDSA pengirim tanpa mengetahui isi plaintext.

@@ -1,0 +1,398 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #12B0A2;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #12B0A2;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #12B0A2;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #12B0A2;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #12B0A2;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #12B0A2;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="b2_nonce_reuse" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/attacks.py • L189–L215</div>
+        <div class="chap-pill">03 / Attack Lab, Benchmark &amp; OpenSSL</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/attacks.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="b2_nonce_reuse-code-inner" class="code-inner">
+          <div id="b2_nonce_reuse-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="189"><span class="ln">189</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">sim_ecdsa_nonce_reuse</span>() -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="190"><span class="ln">190</span><span class="src">    <span class="tok-str">&quot;&quot;&quot;Demonstrate full ECDSA private-key recovery when nonce k is reused vs RFC 6979.&quot;&quot;&quot;</span></span></div><div class="code-line" data-line="191"><span class="ln">191</span><span class="src">    d_orig, q_pub = generate_keypair(NIST_P256)</span></div><div class="code-line" data-line="192"><span class="ln">192</span><span class="src">    n = NIST_P256.n</span></div><div class="code-line" data-line="193"><span class="ln">193</span><span class="src">    reused_k = secrets.randbelow(n - <span class="tok-num">1</span>) + <span class="tok-num">1</span></span></div><div class="code-line" data-line="194"><span class="ln">194</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="195"><span class="ln">195</span><span class="src">    msg1 = <span class="tok-str">b&quot;EllipGuard Message #1: Transfer Approved&quot;</span></span></div><div class="code-line" data-line="196"><span class="ln">196</span><span class="src">    msg2 = <span class="tok-str">b&quot;EllipGuard Message #2: Key Rotation&quot;</span></span></div><div class="code-line" data-line="197"><span class="ln">197</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="198"><span class="ln">198</span><span class="src">    r1, s1 = ecdsa_sign(NIST_P256, d_orig, msg1, deterministic=<span class="tok-kw">False</span>, fixed_k=reused_k)</span></div><div class="code-line" data-line="199"><span class="ln">199</span><span class="src">    r2, s2 = ecdsa_sign(NIST_P256, d_orig, msg2, deterministic=<span class="tok-kw">False</span>, fixed_k=reused_k)</span></div><div class="code-line" data-line="200"><span class="ln">200</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="201"><span class="ln">201</span><span class="src">    <span class="tok-kw">import</span> hashlib</span></div><div class="code-line" data-line="202"><span class="ln">202</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="203"><span class="ln">203</span><span class="src">    z1 = int.from_bytes(hashlib.sha256(msg1).digest(), <span class="tok-str">&quot;big&quot;</span>) % n</span></div><div class="code-line" data-line="204"><span class="ln">204</span><span class="src">    z2 = int.from_bytes(hashlib.sha256(msg2).digest(), <span class="tok-str">&quot;big&quot;</span>) % n</span></div><div class="code-line" data-line="205"><span class="ln">205</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="206"><span class="ln">206</span><span class="src">    <span class="tok-cmt"># Algebraic recovery: k = (z1 - z2) * (s1 - s2)^-1 mod n; d = r^-1 * (s1 * k - z1) mod n</span></span></div><div class="code-line" data-line="207"><span class="ln">207</span><span class="src">    k_recovered = ((z1 - z2) * mod_inv((s1 - s2) % n, n)) % n</span></div><div class="code-line" data-line="208"><span class="ln">208</span><span class="src">    d_recovered = (mod_inv(r1, n) * ((s1 * k_recovered - z1) % n)) % n</span></div><div class="code-line" data-line="209"><span class="ln">209</span><span class="src">    key_compromised = d_recovered == d_orig</span></div><div class="code-line" data-line="210"><span class="ln">210</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="211"><span class="ln">211</span><span class="src">    <span class="tok-cmt"># Safe mode: RFC 6979 deterministic nonce produces distinct k per message</span></span></div><div class="code-line" data-line="212"><span class="ln">212</span><span class="src">    r_safe1, s_safe1 = ecdsa_sign(NIST_P256, d_orig, msg1, deterministic=<span class="tok-kw">True</span>)</span></div><div class="code-line" data-line="213"><span class="ln">213</span><span class="src">    r_safe2, s_safe2 = ecdsa_sign(NIST_P256, d_orig, msg2, deterministic=<span class="tok-kw">True</span>)</span></div><div class="code-line" data-line="214"><span class="ln">214</span><span class="src">    safe_distinct_r = r_safe1 != r_safe2</span></div><div class="code-line" data-line="215"><span class="ln">215</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="216"><span class="ln">216</span><span class="src">    <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="217"><span class="ln">217</span><span class="src">        <span class="tok-str">&quot;id&quot;</span>: <span class="tok-str">&quot;nonce_reuse&quot;</span>,</span></div><div class="code-line" data-line="218"><span class="ln">218</span><span class="src">        <span class="tok-str">&quot;title&quot;</span>: <span class="tok-str">&quot;ECDSA Nonce Reuse Key-Recovery Attack&quot;</span>,</span></div><div class="code-line" data-line="219"><span class="ln">219</span><span class="src">        <span class="tok-str">&quot;status&quot;</span>: <span class="tok-str">&quot;PROTECTED&quot;</span> <span class="tok-kw">if</span> (key_compromised <span class="tok-kw">and</span> safe_distinct_r) <span class="tok-kw">else</span> <span class="tok-str">&quot;FAILED&quot;</span>,</span></div><div class="code-line" data-line="220"><span class="ln">220</span><span class="src">        <span class="tok-str">&quot;vulnerable_case&quot;</span>: {</span></div><div class="code-line" data-line="221"><span class="ln">221</span><span class="src">            <span class="tok-str">&quot;label&quot;</span>: <span class="tok-str">&quot;ECDSA Nonce k Dipakai Ulang (Cacat RNG)&quot;</span>,</span></div><div class="code-line" data-line="222"><span class="ln">222</span><span class="src">            <span class="tok-str">&quot;outcome&quot;</span>: <span class="tok-str">&quot;VULNERABLE (KEY_COMPROMISED)&quot;</span> <span class="tok-kw">if</span> key_compromised <span class="tok-kw">else</span> <span class="tok-str">&quot;SAFE&quot;</span>,</span></div><div class="code-line" data-line="223"><span class="ln">223</span><span class="src">            <span class="tok-str">&quot;r1_hex&quot;</span>: hex(r1),</span></div><div class="code-line" data-line="224"><span class="ln">224</span><span class="src">            <span class="tok-str">&quot;r2_hex&quot;</span>: hex(r2),</span></div><div class="code-line" data-line="225"><span class="ln">225</span><span class="src">            <span class="tok-str">&quot;r_identical&quot;</span>: r1 == r2,</span></div><div class="code-line" data-line="226"><span class="ln">226</span><span class="src">            <span class="tok-str">&quot;k_recovered_matches&quot;</span>: k_recovered == reused_k,</span></div><div class="code-line" data-line="227"><span class="ln">227</span><span class="src">            <span class="tok-str">&quot;d_original_hex&quot;</span>: hex(d_orig),</span></div><div class="code-line" data-line="228"><span class="ln">228</span><span class="src">            <span class="tok-str">&quot;d_recovered_hex&quot;</span>: hex(d_recovered),</span></div><div class="code-line" data-line="229"><span class="ln">229</span><span class="src">            <span class="tok-str">&quot;d_recovered_matches&quot;</span>: key_compromised,</span></div><div class="code-line" data-line="230"><span class="ln">230</span><span class="src">            <span class="tok-str">&quot;detail&quot;</span>: (</span></div><div class="code-line" data-line="231"><span class="ln">231</span><span class="src">                <span class="tok-str">&quot;Karena r1 == r2, penyerang menghitung k = (z1 - z2)(s1 - s2)^-1 mod n &quot;</span></span></div><div class="code-line" data-line="232"><span class="ln">232</span><span class="src">                <span class="tok-str">&quot;lalu d = r^-1(s1*k - z1) mod n. Kunci privat pulih 100% identik!&quot;</span></span></div><div class="code-line" data-line="233"><span class="ln">233</span><span class="src">            ),</span></div><div class="code-line" data-line="234"><span class="ln">234</span><span class="src">        },</span></div><div class="code-line" data-line="235"><span class="ln">235</span><span class="src">        <span class="tok-str">&quot;protected_case&quot;</span>: {</span></div><div class="code-line" data-line="236"><span class="ln">236</span><span class="src">            <span class="tok-str">&quot;label&quot;</span>: <span class="tok-str">&quot;EllipGuard Mode Aman (RFC 6979 Deterministic Nonce)&quot;</span>,</span></div><div class="code-line" data-line="237"><span class="ln">237</span><span class="src">            <span class="tok-str">&quot;outcome&quot;</span>: <span class="tok-str">&quot;PROTECTED&quot;</span> <span class="tok-kw">if</span> safe_distinct_r <span class="tok-kw">else</span> <span class="tok-str">&quot;VULNERABLE&quot;</span>,</span></div><div class="code-line" data-line="238"><span class="ln">238</span><span class="src">            <span class="tok-str">&quot;r_safe1_hex&quot;</span>: hex(r_safe1),</span></div><div class="code-line" data-line="239"><span class="ln">239</span><span class="src">            <span class="tok-str">&quot;r_safe2_hex&quot;</span>: hex(r_safe2),</span></div><div class="code-line" data-line="240"><span class="ln">240</span><span class="src">            <span class="tok-str">&quot;distinct_r&quot;</span>: safe_distinct_r,</span></div><div class="code-line" data-line="241"><span class="ln">241</span><span class="src">            <span class="tok-str">&quot;detail&quot;</span>: (</span></div><div class="code-line" data-line="242"><span class="ln">242</span><span class="src">                <span class="tok-str">&quot;RFC 6979 menurunkan k via HMAC-SHA256(d, H(m)), sehingga pesan berbeda &quot;</span></span></div><div class="code-line" data-line="243"><span class="ln">243</span><span class="src">                <span class="tok-str">&quot;selalu menghasilkan nilai k dan r yang unik tanpa bergantung kualitas RNG.&quot;</span></span></div><div class="code-line" data-line="244"><span class="ln">244</span><span class="src">            ),</span></div><div class="code-line" data-line="245"><span class="ln">245</span><span class="src">        },</span></div><div class="code-line" data-line="246"><span class="ln">246</span><span class="src">        <span class="tok-str">&quot;takeaway&quot;</span>: <span class="tok-str">&quot;Kegagalan RNG pada ECDSA berakibat fatal; RFC 6979 mengeliminasi risiko nonce reuse.&quot;</span>,</span></div><div class="code-line" data-line="247"><span class="ln">247</span><span class="src">    }</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Binar Najmuddin Mahya</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241101</span>
+          <span class="sp-role">Pembicara 3 • Attack Lab &amp; Benchmark</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">ECDSA Nonce Reuse Key Recovery vs RFC 6979</div>
+      <div class="formula-box">k = (z₁−z₂)(s₁−s₂)⁻¹ mod n → d = r⁻¹(s₁k−z₁) mod n</div>
+      <ul class="concept-list">
+        <li id="b2_nonce_reuse-b0" class="concept-item">L198–L199: Dua pesan ditandatangani dengan fixed_k yang sama</li><li id="b2_nonce_reuse-b1" class="concept-item">L207–L208: Pemulihan aljabar membongkar d_recovered == d_orig (100%)</li><li id="b2_nonce_reuse-b2" class="concept-item">L212–L214: Mode aman deterministic=True (RFC 6979) hasilkan r unik</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 11 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#b2_nonce_reuse-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#b2_nonce_reuse-hl-band", { y: 0, height: 484, opacity: 0 }, { y: 0, height: 484, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#b2_nonce_reuse-code-inner", { y: -0, duration: 0.85, ease: "power2.inOut" }, 8.79);
+    tl.to("#b2_nonce_reuse-hl-band", { y: 484, height: 142, duration: 0.65, ease: "power2.inOut" }, 8.79);
+    tl.to("#b2_nonce_reuse-code-inner", { y: -142, duration: 0.85, ease: "power2.inOut" }, 18.57);
+    tl.to("#b2_nonce_reuse-hl-band", { y: 627, height: 142, duration: 0.65, ease: "power2.inOut" }, 18.57);
+        tl.fromTo("#b2_nonce_reuse-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#b2_nonce_reuse-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.12);
+    tl.fromTo("#b2_nonce_reuse-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.78);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["b2_nonce_reuse"] = tl;
+  </script>
+</template>

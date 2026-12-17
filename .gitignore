@@ -1,0 +1,25 @@
+# Local AI workspace & dev artifacts
+.agents/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated outputs & heavy local media/recordings
+outputs/
+RECORD VIDEO CODE.mp4
+VO BAGIAN *.wav
+VO BAGIAN *.mp3
+ECC Part *.pdf
+
+# HyperFrames render caches, QA frames & large extracted media assets
+**/.hyperframes/
+**/verify_frames/
+video-demo-project/assets/
+video-code-project/assets/

@@ -1,0 +1,438 @@
+{
+  "timeline": {
+    "intro_lead_s": 1.8,
+    "vo1_start_s": 1.8,
+    "vo1_end_s": 96.764,
+    "vo2_start_s": 97.214,
+    "vo2_end_s": 177.269,
+    "vo3_start_s": 177.719,
+    "vo3_end_s": 288.883,
+    "total_video_duration_s": 291.88
+  },
+  "tracks": {
+    "vo1_rayhan": {
+      "speaker": "Rayhan",
+      "file": "assets/audio/vo1_rayhan.wav",
+      "duration_s": 94.964,
+      "global_start_s": 1.8,
+      "segments": [
+        {
+          "start": 0.2,
+          "end": 0.35,
+          "dur": 0.15,
+          "text": "Terima kasih kerana menonton.",
+          "global_start": 2.0,
+          "global_end": 2.15
+        },
+        {
+          "start": 0.55,
+          "end": 4.8,
+          "dur": 4.25,
+          "text": "Assalamualaikum warahmatullahi wabarakatuh kami dari kelompok satu",
+          "global_start": 2.35,
+          "global_end": 6.6
+        },
+        {
+          "start": 5.1,
+          "end": 8.68,
+          "dur": 3.58,
+          "text": "teklok informasi ITS kelas kriptografi A.",
+          "global_start": 6.9,
+          "global_end": 10.48
+        },
+        {
+          "start": 8.86,
+          "end": 16.19,
+          "dur": 7.33,
+          "text": "Saya, Rehen Akanan Kusumah, bersama Pauntura Pujodan Mawan dan Bina Najburin Yahya. Kami mempersembahkan Elip God.",
+          "global_start": 10.66,
+          "global_end": 17.99
+        },
+        {
+          "start": 16.4,
+          "end": 23.32,
+          "dur": 6.92,
+          "text": "Aplikasi pesan dan transfer file end-to-end encrypted berbasis elective curve cryptography atau HAC.",
+          "global_start": 18.2,
+          "global_end": 25.12
+        },
+        {
+          "start": 23.52,
+          "end": 29.02,
+          "dur": 5.5,
+          "text": "Pada jaringan publik, Server Relate tidak selalu terpercaya sehingga enkelipsi biasa tidak cukup.",
+          "global_start": 25.32,
+          "global_end": 30.82
+        },
+        {
+          "start": 29.22,
+          "end": 38.02,
+          "dur": 8.8,
+          "text": "dengan ECC NIST P256 kita mendapat keamanan setara 128 bit hanya dengan kunci 256 bit",
+          "global_start": 31.02,
+          "global_end": 39.82
+        },
+        {
+          "start": 38.23,
+          "end": 50.66,
+          "dur": 12.43,
+          "text": "jauh lebih ringkas dibanding RSA 3072.",
+          "global_start": 40.03,
+          "global_end": 52.46
+        },
+        {
+          "start": 50.92,
+          "end": 56.61,
+          "dur": 5.69,
+          "text": "disini kami membangun masin HHC from scratch, menggunakan Python Murni untuk penjublahan",
+          "global_start": 52.72,
+          "global_end": 58.41
+        },
+        {
+          "start": 56.83,
+          "end": 57.63,
+          "dur": 0.8,
+          "text": "Penggandaan Titik",
+          "global_start": 58.63,
+          "global_end": 59.43
+        },
+        {
+          "start": 57.81,
+          "end": 60.2,
+          "dur": 2.39,
+          "text": "dan perkalian skala Reku KG.",
+          "global_start": 59.61,
+          "global_end": 62.0
+        },
+        {
+          "start": 60.4,
+          "end": 63.14,
+          "dur": 2.73,
+          "text": "Pada visualisasi kurva edukasi GF97 ini,",
+          "global_start": 62.2,
+          "global_end": 64.94
+        },
+        {
+          "start": 63.33,
+          "end": 66.69,
+          "dur": 3.36,
+          "text": "menghitung kaki lewat double N8 berjalan sangat cepat.",
+          "global_start": 65.13,
+          "global_end": 68.49
+        },
+        {
+          "start": 66.89,
+          "end": 70.76,
+          "dur": 3.87,
+          "text": "sedangkan mencari ke dari G dan Q adalah masalah",
+          "global_start": 68.69,
+          "global_end": 72.56
+        },
+        {
+          "start": 71.08,
+          "end": 74.0,
+          "dur": 2.93,
+          "text": "isi DLP yang sulit secara komputasi.",
+          "global_start": 72.88,
+          "global_end": 75.8
+        },
+        {
+          "start": 74.22,
+          "end": 76.96,
+          "dur": 2.74,
+          "text": "untuk membutuhkan akurasi implementasi manual kami.",
+          "global_start": 76.02,
+          "global_end": 78.76
+        },
+        {
+          "start": 77.16,
+          "end": 82.93,
+          "dur": 5.77,
+          "text": "seluruh operasi ACTH dan ACTSA di uji silang dengan pustaka standar OpenSSL.",
+          "global_start": 78.96,
+          "global_end": 84.73
+        },
+        {
+          "start": 83.13,
+          "end": 87.34,
+          "dur": 4.21,
+          "text": "hasil pites menunjukkan 14 pengujian mulai dari hukum",
+          "global_start": 84.93,
+          "global_end": 89.14
+        },
+        {
+          "start": 87.58,
+          "end": 91.73,
+          "dur": 4.15,
+          "text": "grup hingga validasi tanda tangan lintas mesin lulus 100%.",
+          "global_start": 89.38,
+          "global_end": 93.53
+        },
+        {
+          "start": 91.93,
+          "end": 94.96,
+          "dur": 3.04,
+          "text": "Demo protokol berikutnya dilajikan oleh Poundra.",
+          "global_start": 93.73,
+          "global_end": 96.76
+        }
+      ]
+    },
+    "vo2_paundra": {
+      "speaker": "Paundra",
+      "file": "assets/audio/vo2_paundra.wav",
+      "duration_s": 80.055,
+      "global_start_s": 97.214,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 8.02,
+          "dur": 8.02,
+          "text": "Terima kasih Rehan, saya mau ternyata akan mendewakan protokol utama Elin Guard pada layout 3 kolom. Elis di kiri, net orang gila di tengah dan bob di kanan.",
+          "global_start": 97.21,
+          "global_end": 105.23
+        },
+        {
+          "start": 8.21,
+          "end": 14.9,
+          "dur": 6.69,
+          "text": "Pertama saya klik Start Authenticated HDD HAE, alih.bob itu membuat kunci AP Meral baru untuk preferer",
+          "global_start": 105.42,
+          "global_end": 112.11
+        },
+        {
+          "start": 15.18,
+          "end": 16.51,
+          "dur": 1.33,
+          "text": "perfect forward segari",
+          "global_start": 112.39,
+          "global_end": 113.72
+        },
+        {
+          "start": 16.7,
+          "end": 19.06,
+          "dur": 2.36,
+          "text": "Lalu merendetangannya dengan ICDSA.",
+          "global_start": 113.91,
+          "global_end": 116.27
+        },
+        {
+          "start": 19.26,
+          "end": 26.89,
+          "dur": 7.63,
+          "text": "pada live adjcinspector terlihat s alis sama dengan sbok, lalu koordinat xnya diturunkan biar",
+          "global_start": 116.47,
+          "global_end": 124.1
+        },
+        {
+          "start": 27.22,
+          "end": 28.97,
+          "dur": 1.75,
+          "text": "HKDF SAA doli panam",
+          "global_start": 124.43,
+          "global_end": 126.18
+        },
+        {
+          "start": 29.17,
+          "end": 34.14,
+          "dur": 4.97,
+          "text": "menjadi kunci KERC256bit. Nah sekarang Alice mengirim pesan ke bot.",
+          "global_start": 126.38,
+          "global_end": 131.35
+        },
+        {
+          "start": 34.35,
+          "end": 37.39,
+          "dur": 3.03,
+          "text": "Colom tengah membuktikan dan perileh hanya melihat nonce.",
+          "global_start": 131.56,
+          "global_end": 134.6
+        },
+        {
+          "start": 37.58,
+          "end": 39.81,
+          "dur": 2.22,
+          "text": "SIPRTEX IS256GCM.",
+          "global_start": 134.79,
+          "global_end": 137.02
+        },
+        {
+          "start": 40.05,
+          "end": 43.17,
+          "dur": 3.12,
+          "text": "dan tanda tangan ACDSA tanpa teks asli.",
+          "global_start": 137.26,
+          "global_end": 140.38
+        },
+        {
+          "start": 43.37,
+          "end": 48.07,
+          "dur": 4.7,
+          "text": "Di kanan, saya mempedifikasi tanda tangan dan take GCM sebelum mendetripsi pesan.",
+          "global_start": 140.58,
+          "global_end": 145.28
+        },
+        {
+          "start": 48.25,
+          "end": 51.76,
+          "dur": 3.51,
+          "text": "hal yang sama berlaku untuk transfer file transcript sih",
+          "global_start": 145.46,
+          "global_end": 148.97
+        },
+        {
+          "start": 51.98,
+          "end": 65.15,
+          "dur": 13.16,
+          "text": "file di anekripsi bersama hasha256 dan bug memverifikasi kecocokan hash sebelum mengundur file utuk. Jika penyadep malo rima natifan bit flip silver text untuk mengubah satu bit saja di jaringan,",
+          "global_start": 149.19,
+          "global_end": 162.36
+        },
+        {
+          "start": 65.34,
+          "end": 76.6,
+          "dur": 11.26,
+          "text": "Gue langsung menolak paket karena HDDSA dan take GCM-nya gagal. Begitu pula saat replay paket terakhir dihidirkan, validatora seg underscore no di dalam AAD langsung memblockinnya.",
+          "global_start": 162.55,
+          "global_end": 173.81
+        },
+        {
+          "start": 76.8,
+          "end": 79.72,
+          "dur": 2.92,
+          "text": "Semua hasil anjutan dan benchmark akan dijelaskan oleh Bina.",
+          "global_start": 174.01,
+          "global_end": 176.93
+        }
+      ]
+    },
+    "vo3_binar": {
+      "speaker": "Binar",
+      "file": "assets/audio/vo3_binar.wav",
+      "duration_s": 111.164,
+      "global_start_s": 177.719,
+      "segments": [
+        {
+          "start": 0.55,
+          "end": 19.61,
+          "dur": 19.06,
+          "text": "Terima kasih, Poundra. Saya, Binar, akan memamparkan security dan attack lab. Pada METM Attack, HCDH Polos berhasil disadap Melory. Sedangkan authenticated HCDHA langsung memutus koneksi. Pada HCDSA non-serius, kami buktikan secara aljabar bahwa pemakai yang ulang",
+          "global_start": 178.27,
+          "global_end": 197.33
+        },
+        {
+          "start": 19.81,
+          "end": 20.72,
+          "dur": 0.91,
+          "text": "Namis K.",
+          "global_start": 197.53,
+          "global_end": 198.44
+        },
+        {
+          "start": 20.92,
+          "end": 22.92,
+          "dur": 2.0,
+          "text": "membacorkan kunci private D.",
+          "global_start": 198.64,
+          "global_end": 200.64
+        },
+        {
+          "start": 23.14,
+          "end": 30.98,
+          "dur": 7.84,
+          "text": "100% karena itu mode aman kami memakai RFC6979 Deterministik Simulasi Baby Step",
+          "global_start": 200.86,
+          "global_end": 208.7
+        },
+        {
+          "start": 31.25,
+          "end": 34.78,
+          "dur": 3.53,
+          "text": "Giant Step juga menunjukkan kurvas 10 hingga 20 bit.",
+          "global_start": 208.97,
+          "global_end": 212.5
+        },
+        {
+          "start": 34.99,
+          "end": 43.6,
+          "dur": 8.61,
+          "text": "terpecahkan dalam milik detik berbeda jauh dari P256 sebesar 2 pangkat 128 operasi. Catatan penting.",
+          "global_start": 212.71,
+          "global_end": 221.32
+        },
+        {
+          "start": 43.81,
+          "end": 66.43,
+          "dur": 22.62,
+          "text": "Implementasi Titan Murni belum constant Time terhadap Side Channel, sehingga produksi nyata wajib memakai OpenSSL. Terakhir pada benchmark HHC vs RSA 3072 untuk amaran setara 128 bit pembangkitan kunci HHC hanya sekitar 0,06 milih detik, ribuan kali lebih cepat dari RSA",
+          "global_start": 221.53,
+          "global_end": 244.15
+        },
+        {
+          "start": 66.66,
+          "end": 72.12,
+          "dur": 5.46,
+          "text": "3072 yang mencapai 1.665 milih detik. Sementara",
+          "global_start": 244.38,
+          "global_end": 249.84
+        },
+        {
+          "start": 72.31,
+          "end": 76.73,
+          "dur": 4.42,
+          "text": "Operasi saing sekitar 16 kali lebih cepat. Bukuran kunci publik.",
+          "global_start": 250.03,
+          "global_end": 254.45
+        },
+        {
+          "start": 77.02,
+          "end": 81.06,
+          "dur": 4.04,
+          "text": "EIR ECC juga hanya 91 byte.",
+          "global_start": 254.74,
+          "global_end": 258.78
+        },
+        {
+          "start": 81.24,
+          "end": 83.23,
+          "dur": 1.99,
+          "text": "berbanding 462.000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,",
+          "global_start": 258.96,
+          "global_end": 260.95
+        },
+        {
+          "start": 83.47,
+          "end": 93.32,
+          "dur": 9.85,
+          "text": "422 bytes dan tanda tangannya 64 bytes, 6 kali lebih kecil dibanding 384 bytes pada RSA. Dengan demikian,",
+          "global_start": 261.19,
+          "global_end": 271.04
+        },
+        {
+          "start": 93.62,
+          "end": 99.55,
+          "dur": 5.93,
+          "text": "Elip Gard berhasil membuktikan penerapan ECC yang tepat untuk menjamin ke rahasiaan, integritas,",
+          "global_start": 271.34,
+          "global_end": 277.27
+        },
+        {
+          "start": 99.74,
+          "end": 108.55,
+          "dur": 8.81,
+          "text": "autentikasi anti METM, perfect forward secrecy, serta efisiensi komputasi dan bandwidth. Terima kasih atas perhatiannya.",
+          "global_start": 277.46,
+          "global_end": 286.27
+        },
+        {
+          "start": 108.76,
+          "end": 111.16,
+          "dur": 2.4,
+          "text": "Wassalamualaikum warahmatullahi wabarakatuh",
+          "global_start": 286.48,
+          "global_end": 288.88
+        }
+      ]
+    }
+  }
+}

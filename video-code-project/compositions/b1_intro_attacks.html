@@ -1,0 +1,394 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #12B0A2;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #12B0A2;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #12B0A2;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #12B0A2;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #12B0A2;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #12B0A2;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="b1_intro_attacks" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/attacks.py • L36–L84</div>
+        <div class="chap-pill">03 / Attack Lab, Benchmark &amp; OpenSSL</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/attacks.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="b1_intro_attacks-code-inner" class="code-inner">
+          <div id="b1_intro_attacks-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="36"><span class="ln"> 36</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">sim_mitm_attack</span>() -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="37"><span class="ln"> 37</span><span class="src">    <span class="tok-str">&quot;&quot;&quot;Compare vulnerable unauthenticated ECDH against EllipGuard Authenticated ECDHE.&quot;&quot;&quot;</span></span></div><div class="code-line" data-line="38"><span class="ln"> 38</span><span class="src">    <span class="tok-cmt"># Vulnerable plain ECDH (no ECDSA signatures)</span></span></div><div class="code-line" data-line="39"><span class="ln"> 39</span><span class="src">    ea_d, ea_q = generate_keypair(NIST_P256)</span></div><div class="code-line" data-line="40"><span class="ln"> 40</span><span class="src">    eb_d, eb_q = generate_keypair(NIST_P256)</span></div><div class="code-line" data-line="41"><span class="ln"> 41</span><span class="src">    em_d, em_q = generate_keypair(NIST_P256)</span></div><div class="code-line" data-line="42"><span class="ln"> 42</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="43"><span class="ln"> 43</span><span class="src">    <span class="tok-cmt"># Mallory intercepts both sides and establishes separate keys</span></span></div><div class="code-line" data-line="44"><span class="ln"> 44</span><span class="src">    _, s_am = ecdh_shared_secret(em_d, ea_q)</span></div><div class="code-line" data-line="45"><span class="ln"> 45</span><span class="src">    _, s_mb = ecdh_shared_secret(em_d, eb_q)</span></div><div class="code-line" data-line="46"><span class="ln"> 46</span><span class="src">    _, s_alice_plain = ecdh_shared_secret(ea_d, em_q)</span></div><div class="code-line" data-line="47"><span class="ln"> 47</span><span class="src">    _, s_bob_plain = ecdh_shared_secret(eb_d, em_q)</span></div><div class="code-line" data-line="48"><span class="ln"> 48</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="49"><span class="ln"> 49</span><span class="src">    plain_hijacked = hmac.compare_digest(s_alice_plain, s_am) <span class="tok-kw">and</span> hmac.compare_digest(</span></div><div class="code-line" data-line="50"><span class="ln"> 50</span><span class="src">        s_bob_plain, s_mb</span></div><div class="code-line" data-line="51"><span class="ln"> 51</span><span class="src">    )</span></div><div class="code-line" data-line="52"><span class="ln"> 52</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="53"><span class="ln"> 53</span><span class="src">    <span class="tok-cmt"># Protected Authenticated ECDHE via EllipGuardSessionManager</span></span></div><div class="code-line" data-line="54"><span class="ln"> 54</span><span class="src">    mgr = <span class="tok-cls">EllipGuardSessionManager</span>()</span></div><div class="code-line" data-line="55"><span class="ln"> 55</span><span class="src">    blocked_msg = <span class="tok-str">&quot;&quot;</span></span></div><div class="code-line" data-line="56"><span class="ln"> 56</span><span class="src">    protected_blocked = <span class="tok-kw">False</span></span></div><div class="code-line" data-line="57"><span class="ln"> 57</span><span class="src">    <span class="tok-kw">try</span>:</span></div><div class="code-line" data-line="58"><span class="ln"> 58</span><span class="src">        mgr.run_handshake(engine=<span class="tok-str">&quot;from_scratch&quot;</span>, mallory_mitm=<span class="tok-kw">True</span>, require_ecdsa_auth=<span class="tok-kw">True</span>)</span></div><div class="code-line" data-line="59"><span class="ln"> 59</span><span class="src">    <span class="tok-kw">except</span> <span class="tok-cls">Exception</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="60"><span class="ln"> 60</span><span class="src">        protected_blocked = <span class="tok-kw">True</span></span></div><div class="code-line" data-line="61"><span class="ln"> 61</span><span class="src">        blocked_msg = str(exc)</span></div><div class="code-line" data-line="62"><span class="ln"> 62</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="63"><span class="ln"> 63</span><span class="src">    <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="64"><span class="ln"> 64</span><span class="src">        <span class="tok-str">&quot;id&quot;</span>: <span class="tok-str">&quot;mitm&quot;</span>,</span></div><div class="code-line" data-line="65"><span class="ln"> 65</span><span class="src">        <span class="tok-str">&quot;title&quot;</span>: <span class="tok-str">&quot;Man-in-the-Middle (MITM) Attack&quot;</span>,</span></div><div class="code-line" data-line="66"><span class="ln"> 66</span><span class="src">        <span class="tok-str">&quot;status&quot;</span>: <span class="tok-str">&quot;PROTECTED&quot;</span> <span class="tok-kw">if</span> (plain_hijacked <span class="tok-kw">and</span> protected_blocked) <span class="tok-kw">else</span> <span class="tok-str">&quot;FAILED&quot;</span>,</span></div><div class="code-line" data-line="67"><span class="ln"> 67</span><span class="src">        <span class="tok-str">&quot;vulnerable_case&quot;</span>: {</span></div><div class="code-line" data-line="68"><span class="ln"> 68</span><span class="src">            <span class="tok-str">&quot;label&quot;</span>: <span class="tok-str">&quot;ECDH Polos Tanpa Autentikasi ECDSA&quot;</span>,</span></div><div class="code-line" data-line="69"><span class="ln"> 69</span><span class="src">            <span class="tok-str">&quot;outcome&quot;</span>: <span class="tok-str">&quot;VULNERABLE&quot;</span> <span class="tok-kw">if</span> plain_hijacked <span class="tok-kw">else</span> <span class="tok-str">&quot;SAFE&quot;</span>,</span></div><div class="code-line" data-line="70"><span class="ln"> 70</span><span class="src">            <span class="tok-str">&quot;mallory_intercepted&quot;</span>: plain_hijacked,</span></div><div class="code-line" data-line="71"><span class="ln"> 71</span><span class="src">            <span class="tok-str">&quot;detail&quot;</span>: (</span></div><div class="code-line" data-line="72"><span class="ln"> 72</span><span class="src">                <span class="tok-str">&quot;Mallory mengganti E_A dan E_B dengan E_M. Alice berbagi kunci dengan Mallory &quot;</span></span></div><div class="code-line" data-line="73"><span class="ln"> 73</span><span class="src">                <span class="tok-str">&quot;(shared_x=&quot;</span> + s_am.hex()[:<span class="tok-num">16</span>] + <span class="tok-str">&quot;...), Bob juga berbagi kunci berbeda dengan Mallory &quot;</span></span></div><div class="code-line" data-line="74"><span class="ln"> 74</span><span class="src">                <span class="tok-str">&quot;(shared_x=&quot;</span> + s_mb.hex()[:<span class="tok-num">16</span>] + <span class="tok-str">&quot;...). Mallory dapat mendekripsi &amp; mengubah pesan.&quot;</span></span></div><div class="code-line" data-line="75"><span class="ln"> 75</span><span class="src">            ),</span></div><div class="code-line" data-line="76"><span class="ln"> 76</span><span class="src">        },</span></div><div class="code-line" data-line="77"><span class="ln"> 77</span><span class="src">        <span class="tok-str">&quot;protected_case&quot;</span>: {</span></div><div class="code-line" data-line="78"><span class="ln"> 78</span><span class="src">            <span class="tok-str">&quot;label&quot;</span>: <span class="tok-str">&quot;EllipGuard Authenticated ECDHE (ECDH + ECDSA)&quot;</span>,</span></div><div class="code-line" data-line="79"><span class="ln"> 79</span><span class="src">            <span class="tok-str">&quot;outcome&quot;</span>: <span class="tok-str">&quot;PROTECTED&quot;</span> <span class="tok-kw">if</span> protected_blocked <span class="tok-kw">else</span> <span class="tok-str">&quot;VULNERABLE&quot;</span>,</span></div><div class="code-line" data-line="80"><span class="ln"> 80</span><span class="src">            <span class="tok-str">&quot;blocked&quot;</span>: protected_blocked,</span></div><div class="code-line" data-line="81"><span class="ln"> 81</span><span class="src">            <span class="tok-str">&quot;detail&quot;</span>: blocked_msg,</span></div><div class="code-line" data-line="82"><span class="ln"> 82</span><span class="src">        },</span></div><div class="code-line" data-line="83"><span class="ln"> 83</span><span class="src">        <span class="tok-str">&quot;takeaway&quot;</span>: <span class="tok-str">&quot;Tanda tangan ECDSA pada kunci ephemeral mengikat kunci sesi ke identitas pemilik yang sah.&quot;</span>,</span></div><div class="code-line" data-line="84"><span class="ln"> 84</span><span class="src">    }</span></div><div class="code-line" data-line="85"><span class="ln"> 85</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Binar Najmuddin Mahya</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241101</span>
+          <span class="sp-role">Pembicara 3 • Attack Lab &amp; Benchmark</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Interactive Security &amp; Attack Simulation Lab</div>
+      <div class="formula-box">6 Skenario Serangan Dolev-Yao Teruji Nyata</div>
+      <ul class="concept-list">
+        <li id="b1_intro_attacks-b0" class="concept-item">sim_mitm_attack() — ECDH Polos vs Authenticated ECDHE</li><li id="b1_intro_attacks-b1" class="concept-item">sim_ecdsa_nonce_reuse() — Pemulihan kunci privat d 100%</li><li id="b1_intro_attacks-b2" class="concept-item">_solve_bsgs() — Kompleksitas ECDLP Baby-Step Giant-Step</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 10 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#b1_intro_attacks-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#b1_intro_attacks-hl-band", { y: 0, height: 769, opacity: 0 }, { y: 0, height: 769, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+        tl.fromTo("#b1_intro_attacks-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#b1_intro_attacks-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.94);
+    tl.fromTo("#b1_intro_attacks-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.42);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["b1_intro_attacks"] = tl;
+  </script>
+</template>

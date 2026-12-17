@@ -1,0 +1,278 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    /* Opening Title Card */
+    .title-stage {
+      position: absolute;
+      inset: 0;
+      background: #F4F7FB;
+      z-index: 20;
+    }
+    .its-top-white {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 126px;
+      background: #FFFFFF;
+      border-bottom: 2px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 110px;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .logo-wrap {
+      padding: 12px 16px;
+      background: #FFFFFF;
+    }
+    .its-logo {
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .course-tag {
+      text-align: right;
+    }
+    .course-kicker {
+      font-size: 14px;
+      font-weight: 700;
+      color: #127BBE;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .course-sub {
+      font-size: 17px;
+      font-weight: 600;
+      color: #233F7C;
+      margin-top: 3px;
+    }
+    .hero-card {
+      position: absolute;
+      left: 140px;
+      top: 196px;
+      width: 1640px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 6px solid #243F81;
+      border-radius: 18px;
+      padding: 54px 64px;
+    }
+    .group-badge {
+      display: inline-block;
+      background: #233F7C;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border-left: 5px solid #FDBB16;
+      margin-bottom: 22px;
+    }
+    .hero-title {
+      font-size: 74px;
+      font-weight: 700;
+      color: #233F7C;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+    .hero-accent {
+      color: #127BBE;
+    }
+    .hero-subtitle {
+      font-size: 26px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 16px;
+      max-width: 1320px;
+      line-height: 1.45;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+    }
+    .member-card {
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #127BBE;
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .member-name {
+      font-size: 21px;
+      font-weight: 700;
+      color: #192841;
+    }
+    .member-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #233F7C;
+      margin-top: 6px;
+    }
+    .member-role {
+      font-size: 14px;
+      color: #475569;
+      margin-top: 6px;
+    }
+    /* App Reveal Stage */
+    .app-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+    .screen-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .compare-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1.5px solid #127BBE;
+      border-left: 6px solid #FDBB16;
+      border-radius: 12px;
+      padding: 16px 24px;
+      max-width: 560px;
+      z-index: 30;
+    }
+    .compare-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #233F7C;
+      margin-bottom: 6px;
+    }
+    .compare-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #192841;
+    }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #127BBE;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo { height: 34px; width: auto; object-fit: contain; display: block; }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+  </style>
+
+  <div id="root" data-composition-id="s01_intro_overview" data-width="1920" data-height="1080">
+    <!-- Background Live UI App Stage (revealed at 15.8s when Rayhan says "Kami mempersembahkan EllipGuard") -->
+    <div id="s01-app-stage" class="app-stage">
+      <img class="screen-img" src="assets/captures/01_initial.png" alt="EllipGuard Workspace" />
+
+      <div id="s01-compare-pill" class="compare-pill">
+        <div class="compare-title">Setara 128-bit Security: ECC P-256 vs RSA-3072</div>
+        <div class="compare-mono">Kunci ECC <strong style="color:#127BBE;">256-bit</strong> &approx; Kunci RSA <strong style="color:#233F7C;">3072-bit</strong> (12&times; lebih ringkas)</div>
+      </div>
+
+      <div id="s01-lt" class="speaker-lt">
+        <div style="width:36px;height:36px;border-radius:8px;background:#233F7C;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border-bottom:3px solid #FDBB16;">EG</div>
+        <div>
+          <div class="speaker-name">Rayhan Agnan Kusuma</div>
+          <div class="speaker-role">NRP 5027241102 &bull; Pembicara 1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Institutional Opening Title Card (0.0s - 15.8s) -->
+    <div id="s01-title-stage" class="title-stage">
+      <div class="grid-bg" data-layout-ignore></div>
+      <header class="its-top-white">
+        <div class="anchor-strip" data-layout-ignore></div>
+        <div class="logo-wrap">
+          <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo Departemen Teknologi Informasi ITS" />
+        </div>
+        <div class="course-tag">
+          <div class="course-kicker">Final Project Kriptografi &bull; Kelas A</div>
+          <div class="course-sub">Departemen Teknologi Informasi &bull; FTEIC ITS</div>
+        </div>
+      </header>
+
+      <div id="s01-hero-card" class="hero-card">
+        <div class="group-badge">KELOMPOK 1 &bull; VIDEO DEMO ELLIPTIC CURVE CRYPTOGRAPHY</div>
+        <h1 class="hero-title">Ellip<span class="hero-accent">Guard</span></h1>
+        <p class="hero-subtitle">
+          Aplikasi Pesan &amp; Transfer File <em>End-to-End Encrypted</em> Berbasis ECC NIST P-256
+          (Authenticated ECDHE, ECDSA RFC 6979, HKDF-SHA256 &amp; AES-256-GCM)
+        </p>
+
+        <div class="team-grid">
+          <div id="s01-m1" class="member-card" style="border-left-color: #127BBE;">
+            <div class="member-name">Rayhan Agnan Kusuma</div>
+            <div class="member-nrp">NRP 5027241102</div>
+            <div class="member-role">Pembicara 1 &bull; Teori ECC &amp; Interop</div>
+          </div>
+          <div id="s01-m2" class="member-card" style="border-left-color: #233F7C;">
+            <div class="member-name">Paundra Pujo Darmawan</div>
+            <div class="member-nrp">NRP 5027241008</div>
+            <div class="member-role">Pembicara 2 &bull; Protokol E2EE &amp; Attack Demo</div>
+          </div>
+          <div id="s01-m3" class="member-card" style="border-left-color: #12B0A2;">
+            <div class="member-name">Binar Najmuddin Mahya</div>
+            <div class="member-nrp">NRP 5027241101</div>
+            <div class="member-role">Pembicara 3 &bull; Attack Lab &amp; Benchmark</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s01-hero-card", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s01-m1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.8);
+    tl.fromTo("#s01-m2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 10.6);
+    tl.fromTo("#s01-m3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 12.6);
+
+    // Reveal live EllipGuard dashboard cleanly at 15.8s
+    tl.fromTo("#s01-app-stage", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0);
+    tl.to("#s01-title-stage", { opacity: 0, y: -32, duration: 0.55, ease: "power2.inOut" }, 15.75);
+    tl.fromTo("#s01-lt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 16.2);
+    tl.fromTo("#s01-compare-pill", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 30.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s01_intro_overview"] = tl;
+  </script>
+</template>

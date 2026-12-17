@@ -1,0 +1,397 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #127BBE;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #127BBE;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #127BBE;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #127BBE;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #127BBE;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #127BBE;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="r2_point_scalar" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/ecc_core.py • L143–L283</div>
+        <div class="chap-pill">01 / ECC Core &amp; Cross-Verification</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/ecc_core.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="r2_point_scalar-code-inner" class="code-inner">
+          <div id="r2_point_scalar-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="143"><span class="ln">143</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">__add__</span>(<span class="tok-kw">self</span>, other: <span class="tok-cls">Point</span>) -&gt; <span class="tok-cls">Point</span>:</span></div><div class="code-line" data-line="144"><span class="ln">144</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> isinstance(other, <span class="tok-cls">Point</span>):</span></div><div class="code-line" data-line="145"><span class="ln">145</span><span class="src">            <span class="tok-kw">return</span> <span class="tok-cls">NotImplemented</span></span></div><div class="code-line" data-line="146"><span class="ln">146</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.curve != other.curve:</span></div><div class="code-line" data-line="147"><span class="ln">147</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">InvalidPointError</span>(<span class="tok-str">&quot;Cannot add points from different curves.&quot;</span>)</span></div><div class="code-line" data-line="148"><span class="ln">148</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.is_infinity:</span></div><div class="code-line" data-line="149"><span class="ln">149</span><span class="src">            <span class="tok-kw">return</span> other</span></div><div class="code-line" data-line="150"><span class="ln">150</span><span class="src">        <span class="tok-kw">if</span> other.is_infinity:</span></div><div class="code-line" data-line="151"><span class="ln">151</span><span class="src">            <span class="tok-kw">return</span> <span class="tok-kw">self</span></span></div><div class="code-line" data-line="152"><span class="ln">152</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="153"><span class="ln">153</span><span class="src">        p = <span class="tok-kw">self</span>.curve.p</span></div><div class="code-line" data-line="154"><span class="ln">154</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.x == other.x:</span></div><div class="code-line" data-line="155"><span class="ln">155</span><span class="src">            <span class="tok-kw">if</span> (<span class="tok-kw">self</span>.y + other.y) % p == <span class="tok-num">0</span>:</span></div><div class="code-line" data-line="156"><span class="ln">156</span><span class="src">                <span class="tok-kw">return</span> <span class="tok-cls">Point</span>.infinity(<span class="tok-kw">self</span>.curve)</span></div><div class="code-line" data-line="157"><span class="ln">157</span><span class="src">            <span class="tok-cmt"># Point doubling: P == Q and y != 0</span></span></div><div class="code-line" data-line="158"><span class="ln">158</span><span class="src">            <span class="tok-kw">if</span> <span class="tok-kw">self</span>.y == <span class="tok-num">0</span>:</span></div><div class="code-line" data-line="159"><span class="ln">159</span><span class="src">                <span class="tok-kw">return</span> <span class="tok-cls">Point</span>.infinity(<span class="tok-kw">self</span>.curve)</span></div><div class="code-line" data-line="160"><span class="ln">160</span><span class="src">            numerator = (<span class="tok-num">3</span> * <span class="tok-kw">self</span>.x * <span class="tok-kw">self</span>.x + <span class="tok-kw">self</span>.curve.a) % p</span></div><div class="code-line" data-line="161"><span class="ln">161</span><span class="src">            denominator = (<span class="tok-num">2</span> * <span class="tok-kw">self</span>.y) % p</span></div><div class="code-line" data-line="162"><span class="ln">162</span><span class="src">            lam = (numerator * mod_inv(denominator, p)) % p</span></div><div class="code-line" data-line="163"><span class="ln">163</span><span class="src">        <span class="tok-kw">else</span>:</span></div><div class="code-line" data-line="164"><span class="ln">164</span><span class="src">            <span class="tok-cmt"># Point addition: P != Q</span></span></div><div class="code-line" data-line="165"><span class="ln">165</span><span class="src">            numerator = (other.y - <span class="tok-kw">self</span>.y) % p</span></div><div class="code-line" data-line="166"><span class="ln">166</span><span class="src">            denominator = (other.x - <span class="tok-kw">self</span>.x) % p</span></div><div class="code-line" data-line="167"><span class="ln">167</span><span class="src">            lam = (numerator * mod_inv(denominator, p)) % p</span></div><div class="code-line" data-line="168"><span class="ln">168</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="169"><span class="ln">169</span><span class="src">        xr = (lam * lam - <span class="tok-kw">self</span>.x - other.x) % p</span></div><div class="code-line" data-line="170"><span class="ln">170</span><span class="src">        yr = (lam * (<span class="tok-kw">self</span>.x - xr) - <span class="tok-kw">self</span>.y) % p</span></div><div class="code-line" data-line="171"><span class="ln">171</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-cls">Point</span>(curve=<span class="tok-kw">self</span>.curve, x=xr, y=yr)</span></div><div class="code-line" data-line="172"><span class="ln">172</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="173"><span class="ln">173</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">__sub__</span>(<span class="tok-kw">self</span>, other: <span class="tok-cls">Point</span>) -&gt; <span class="tok-cls">Point</span>:</span></div><div class="code-line" data-line="174"><span class="ln">174</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> isinstance(other, <span class="tok-cls">Point</span>):</span></div><div class="code-line" data-line="175"><span class="ln">175</span><span class="src">            <span class="tok-kw">return</span> <span class="tok-cls">NotImplemented</span></span></div><div class="code-line" data-line="176"><span class="ln">176</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-kw">self</span> + (-other)</span></div><div class="code-line" data-line="177"><span class="ln">177</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="178"><span class="ln">178</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">__rmul__</span>(<span class="tok-kw">self</span>, k: int) -&gt; <span class="tok-cls">Point</span>:</span></div><div class="code-line" data-line="179"><span class="ln">179</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> isinstance(k, int):</span></div><div class="code-line" data-line="180"><span class="ln">180</span><span class="src">            <span class="tok-kw">return</span> <span class="tok-cls">NotImplemented</span></span></div><div class="code-line" data-line="181"><span class="ln">181</span><span class="src">        result, _ = scalar_mul(k, <span class="tok-kw">self</span>, trace=<span class="tok-kw">False</span>)</span></div><div class="code-line" data-line="182"><span class="ln">182</span><span class="src">        <span class="tok-kw">return</span> result</span></div><div class="code-line" data-line="183"><span class="ln">183</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="184"><span class="ln">184</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">to_uncompressed_bytes</span>(<span class="tok-kw">self</span>) -&gt; bytes:</span></div><div class="code-line" data-line="185"><span class="ln">185</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.is_infinity:</span></div><div class="code-line" data-line="186"><span class="ln">186</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">InvalidPointError</span>(<span class="tok-str">&quot;Point at infinity cannot be serialized as uncompressed SEC1.&quot;</span>)</span></div><div class="code-line" data-line="187"><span class="ln">187</span><span class="src">        size = <span class="tok-kw">self</span>.curve.coord_byte_len</span></div><div class="code-line" data-line="188"><span class="ln">188</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-str">b&quot;\x04&quot;</span> + <span class="tok-kw">self</span>.x.to_bytes(size, <span class="tok-str">&quot;big&quot;</span>) + <span class="tok-kw">self</span>.y.to_bytes(size, <span class="tok-str">&quot;big&quot;</span>)</span></div><div class="code-line" data-line="189"><span class="ln">189</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="190"><span class="ln">190</span><span class="src">    <span class="tok-dec">@classmethod</span></span></div><div class="code-line" data-line="191"><span class="ln">191</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">from_uncompressed_bytes</span>(<span class="tok-kw">cls</span>, curve: <span class="tok-cls">EllipticCurve</span>, raw: bytes) -&gt; <span class="tok-cls">Point</span>:</span></div><div class="code-line" data-line="192"><span class="ln">192</span><span class="src">        size = curve.coord_byte_len</span></div><div class="code-line" data-line="193"><span class="ln">193</span><span class="src">        expected_len = <span class="tok-num">1</span> + <span class="tok-num">2</span> * size</span></div><div class="code-line" data-line="194"><span class="ln">194</span><span class="src">        <span class="tok-kw">if</span> len(raw) != expected_len <span class="tok-kw">or</span> raw[<span class="tok-num">0</span>] != <span class="tok-num">0x04</span>:</span></div><div class="code-line" data-line="195"><span class="ln">195</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">InvalidPointError</span>(</span></div><div class="code-line" data-line="196"><span class="ln">196</span><span class="src">                f<span class="tok-str">&quot;Invalid uncompressed point encoding (expected {expected_len} bytes starting with 0x04).&quot;</span></span></div><div class="code-line" data-line="197"><span class="ln">197</span><span class="src">            )</span></div><div class="code-line" data-line="198"><span class="ln">198</span><span class="src">        x = int.from_bytes(raw[<span class="tok-num">1</span> : <span class="tok-num">1</span> + size], <span class="tok-str">&quot;big&quot;</span>)</span></div><div class="code-line" data-line="199"><span class="ln">199</span><span class="src">        y = int.from_bytes(raw[<span class="tok-num">1</span> + size :], <span class="tok-str">&quot;big&quot;</span>)</span></div><div class="code-line" data-line="200"><span class="ln">200</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-kw">cls</span>(curve=curve, x=x, y=y)</span></div><div class="code-line" data-line="201"><span class="ln">201</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="202"><span class="ln">202</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">fingerprint</span>(<span class="tok-kw">self</span>) -&gt; str:</span></div><div class="code-line" data-line="203"><span class="ln">203</span><span class="src">        <span class="tok-str">&quot;&quot;&quot;Return formatted SHA-256 fingerprint (first 16 hex bytes) of uncompressed point.&quot;&quot;&quot;</span></span></div><div class="code-line" data-line="204"><span class="ln">204</span><span class="src">        digest = hashlib.sha256(<span class="tok-kw">self</span>.to_uncompressed_bytes()).hexdigest()[:<span class="tok-num">16</span>].upper()</span></div><div class="code-line" data-line="205"><span class="ln">205</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-str">&quot;:&quot;</span>.join(digest[i : i + <span class="tok-num">4</span>] <span class="tok-kw">for</span> i <span class="tok-kw">in</span> range(<span class="tok-num">0</span>, len(digest), <span class="tok-num">4</span>))</span></div><div class="code-line" data-line="206"><span class="ln">206</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="207"><span class="ln">207</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">to_dict</span>(<span class="tok-kw">self</span>, use_hex: bool = <span class="tok-kw">True</span>) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="208"><span class="ln">208</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.is_infinity:</span></div><div class="code-line" data-line="209"><span class="ln">209</span><span class="src">            <span class="tok-kw">return</span> {<span class="tok-str">&quot;is_infinity&quot;</span>: <span class="tok-kw">True</span>, <span class="tok-str">&quot;x&quot;</span>: <span class="tok-kw">None</span>, <span class="tok-str">&quot;y&quot;</span>: <span class="tok-kw">None</span>, <span class="tok-str">&quot;label&quot;</span>: <span class="tok-str">&quot;O (infinity)&quot;</span>}</span></div><div class="code-line" data-line="210"><span class="ln">210</span><span class="src">        <span class="tok-kw">if</span> use_hex:</span></div><div class="code-line" data-line="211"><span class="ln">211</span><span class="src">            <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="212"><span class="ln">212</span><span class="src">                <span class="tok-str">&quot;is_infinity&quot;</span>: <span class="tok-kw">False</span>,</span></div><div class="code-line" data-line="213"><span class="ln">213</span><span class="src">                <span class="tok-str">&quot;x&quot;</span>: hex(<span class="tok-kw">self</span>.x),</span></div><div class="code-line" data-line="214"><span class="ln">214</span><span class="src">                <span class="tok-str">&quot;y&quot;</span>: hex(<span class="tok-kw">self</span>.y),</span></div><div class="code-line" data-line="215"><span class="ln">215</span><span class="src">                <span class="tok-str">&quot;x_int&quot;</span>: str(<span class="tok-kw">self</span>.x),</span></div><div class="code-line" data-line="216"><span class="ln">216</span><span class="src">                <span class="tok-str">&quot;y_int&quot;</span>: str(<span class="tok-kw">self</span>.y),</span></div><div class="code-line" data-line="217"><span class="ln">217</span><span class="src">            }</span></div><div class="code-line" data-line="218"><span class="ln">218</span><span class="src">        <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="219"><span class="ln">219</span><span class="src">            <span class="tok-str">&quot;is_infinity&quot;</span>: <span class="tok-kw">False</span>,</span></div><div class="code-line" data-line="220"><span class="ln">220</span><span class="src">            <span class="tok-str">&quot;x&quot;</span>: <span class="tok-kw">self</span>.x,</span></div><div class="code-line" data-line="221"><span class="ln">221</span><span class="src">            <span class="tok-str">&quot;y&quot;</span>: <span class="tok-kw">self</span>.y,</span></div><div class="code-line" data-line="222"><span class="ln">222</span><span class="src">        }</span></div><div class="code-line" data-line="223"><span class="ln">223</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="224"><span class="ln">224</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="225"><span class="ln">225</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">_point_repr</span>(pt: <span class="tok-cls">Point</span>) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="226"><span class="ln">226</span><span class="src">    <span class="tok-kw">if</span> pt.is_infinity:</span></div><div class="code-line" data-line="227"><span class="ln">227</span><span class="src">        <span class="tok-kw">return</span> {<span class="tok-str">&quot;is_infinity&quot;</span>: <span class="tok-kw">True</span>, <span class="tok-str">&quot;x&quot;</span>: <span class="tok-kw">None</span>, <span class="tok-str">&quot;y&quot;</span>: <span class="tok-kw">None</span>, <span class="tok-str">&quot;text&quot;</span>: <span class="tok-str">&quot;O&quot;</span>}</span></div><div class="code-line" data-line="228"><span class="ln">228</span><span class="src">    <span class="tok-kw">return</span> {<span class="tok-str">&quot;is_infinity&quot;</span>: <span class="tok-kw">False</span>, <span class="tok-str">&quot;x&quot;</span>: pt.x, <span class="tok-str">&quot;y&quot;</span>: pt.y, <span class="tok-str">&quot;text&quot;</span>: f<span class="tok-str">&quot;({pt.x}, {pt.y})&quot;</span>}</span></div><div class="code-line" data-line="229"><span class="ln">229</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="230"><span class="ln">230</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="231"><span class="ln">231</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">scalar_mul</span>(</span></div><div class="code-line" data-line="232"><span class="ln">232</span><span class="src">    k: int, point: <span class="tok-cls">Point</span>, trace: bool = <span class="tok-kw">False</span></span></div><div class="code-line" data-line="233"><span class="ln">233</span><span class="src">) -&gt; tuple[<span class="tok-cls">Point</span>, list[dict[str, <span class="tok-cls">Any</span>]]]:</span></div><div class="code-line" data-line="234"><span class="ln">234</span><span class="src">    <span class="tok-str">&quot;&quot;</span>&quot;<span class="tok-cls">Compute</span> k * point using binary <span class="tok-cls">Double</span>-<span class="tok-kw">and</span>-<span class="tok-cls">Add</span> (MSB to LSB).</span></div><div class="code-line" data-line="235"><span class="ln">235</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="236"><span class="ln">236</span><span class="src">    <span class="tok-cls">When</span> `trace=<span class="tok-kw">True</span>`, records each <span class="tok-cls">Doubling</span> <span class="tok-kw">and</span> <span class="tok-cls">Addition</span> step so the UI can</span></div><div class="code-line" data-line="237"><span class="ln">237</span><span class="src">    visualize scalar multiplication on small educational curves.</span></div><div class="code-line" data-line="238"><span class="ln">238</span><span class="src">    <span class="tok-str">&quot;&quot;</span>&quot;</span></div><div class="code-line" data-line="239"><span class="ln">239</span><span class="src">    <span class="tok-kw">if</span> k &lt; <span class="tok-num">0</span>:</span></div><div class="code-line" data-line="240"><span class="ln">240</span><span class="src">        point = -point</span></div><div class="code-line" data-line="241"><span class="ln">241</span><span class="src">        k = -k</span></div><div class="code-line" data-line="242"><span class="ln">242</span><span class="src">    <span class="tok-kw">if</span> k == <span class="tok-num">0</span> <span class="tok-kw">or</span> point.is_infinity:</span></div><div class="code-line" data-line="243"><span class="ln">243</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-cls">Point</span>.infinity(point.curve), []</span></div><div class="code-line" data-line="244"><span class="ln">244</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="245"><span class="ln">245</span><span class="src">    steps: list[dict[str, <span class="tok-cls">Any</span>]] = []</span></div><div class="code-line" data-line="246"><span class="ln">246</span><span class="src">    result = <span class="tok-cls">Point</span>.infinity(point.curve)</span></div><div class="code-line" data-line="247"><span class="ln">247</span><span class="src">    bits = bin(k)[<span class="tok-num">2</span>:]</span></div><div class="code-line" data-line="248"><span class="ln">248</span><span class="src">    step_no = <span class="tok-num">0</span></span></div><div class="code-line" data-line="249"><span class="ln">249</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="250"><span class="ln">250</span><span class="src">    <span class="tok-kw">for</span> idx, bit <span class="tok-kw">in</span> enumerate(bits):</span></div><div class="code-line" data-line="251"><span class="ln">251</span><span class="src">        before_dbl = result</span></div><div class="code-line" data-line="252"><span class="ln">252</span><span class="src">        result = result + result</span></div><div class="code-line" data-line="253"><span class="ln">253</span><span class="src">        <span class="tok-kw">if</span> trace:</span></div><div class="code-line" data-line="254"><span class="ln">254</span><span class="src">            step_no += <span class="tok-num">1</span></span></div><div class="code-line" data-line="255"><span class="ln">255</span><span class="src">            steps.append(</span></div><div class="code-line" data-line="256"><span class="ln">256</span><span class="src">                {</span></div><div class="code-line" data-line="257"><span class="ln">257</span><span class="src">                    <span class="tok-str">&quot;step&quot;</span>: step_no,</span></div><div class="code-line" data-line="258"><span class="ln">258</span><span class="src">                    <span class="tok-str">&quot;bit_index&quot;</span>: len(bits) - <span class="tok-num">1</span> - idx,</span></div><div class="code-line" data-line="259"><span class="ln">259</span><span class="src">                    <span class="tok-str">&quot;bit&quot;</span>: bit,</span></div><div class="code-line" data-line="260"><span class="ln">260</span><span class="src">                    <span class="tok-str">&quot;operation&quot;</span>: <span class="tok-str">&quot;DOUBLE&quot;</span>,</span></div><div class="code-line" data-line="261"><span class="ln">261</span><span class="src">                    <span class="tok-str">&quot;formula&quot;</span>: f<span class="tok-str">&quot;2 * {_point_repr(before_dbl)[&#x27;text&#x27;]}&quot;</span>,</span></div><div class="code-line" data-line="262"><span class="ln">262</span><span class="src">                    <span class="tok-str">&quot;before&quot;</span>: _point_repr(before_dbl),</span></div><div class="code-line" data-line="263"><span class="ln">263</span><span class="src">                    <span class="tok-str">&quot;after&quot;</span>: _point_repr(result),</span></div><div class="code-line" data-line="264"><span class="ln">264</span><span class="src">                }</span></div><div class="code-line" data-line="265"><span class="ln">265</span><span class="src">            )</span></div><div class="code-line" data-line="266"><span class="ln">266</span><span class="src">        <span class="tok-kw">if</span> bit == <span class="tok-str">&quot;1&quot;</span>:</span></div><div class="code-line" data-line="267"><span class="ln">267</span><span class="src">            before_add = result</span></div><div class="code-line" data-line="268"><span class="ln">268</span><span class="src">            result = result + point</span></div><div class="code-line" data-line="269"><span class="ln">269</span><span class="src">            <span class="tok-kw">if</span> trace:</span></div><div class="code-line" data-line="270"><span class="ln">270</span><span class="src">                step_no += <span class="tok-num">1</span></span></div><div class="code-line" data-line="271"><span class="ln">271</span><span class="src">                steps.append(</span></div><div class="code-line" data-line="272"><span class="ln">272</span><span class="src">                    {</span></div><div class="code-line" data-line="273"><span class="ln">273</span><span class="src">                        <span class="tok-str">&quot;step&quot;</span>: step_no,</span></div><div class="code-line" data-line="274"><span class="ln">274</span><span class="src">                        <span class="tok-str">&quot;bit_index&quot;</span>: len(bits) - <span class="tok-num">1</span> - idx,</span></div><div class="code-line" data-line="275"><span class="ln">275</span><span class="src">                        <span class="tok-str">&quot;bit&quot;</span>: bit,</span></div><div class="code-line" data-line="276"><span class="ln">276</span><span class="src">                        <span class="tok-str">&quot;operation&quot;</span>: <span class="tok-str">&quot;ADD&quot;</span>,</span></div><div class="code-line" data-line="277"><span class="ln">277</span><span class="src">                        <span class="tok-str">&quot;formula&quot;</span>: f<span class="tok-str">&quot;{_point_repr(before_add)[&#x27;text&#x27;]} + {_point_repr(point)[&#x27;text&#x27;]}&quot;</span>,</span></div><div class="code-line" data-line="278"><span class="ln">278</span><span class="src">                        <span class="tok-str">&quot;before&quot;</span>: _point_repr(before_add),</span></div><div class="code-line" data-line="279"><span class="ln">279</span><span class="src">                        <span class="tok-str">&quot;after&quot;</span>: _point_repr(result),</span></div><div class="code-line" data-line="280"><span class="ln">280</span><span class="src">                    }</span></div><div class="code-line" data-line="281"><span class="ln">281</span><span class="src">                )</span></div><div class="code-line" data-line="282"><span class="ln">282</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="283"><span class="ln">283</span><span class="src">    <span class="tok-kw">return</span> result, steps</span></div><div class="code-line" data-line="284"><span class="ln">284</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Rayhan Agnan Kusuma</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241102</span>
+          <span class="sp-role">Pembicara 1 • ECC Core &amp; Interop</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Hukum Grup Kurva Eliptik &amp; Double-and-Add</div>
+      <div class="formula-box">Doubling: λ = (3x²+a)(2y)⁻¹ | Q = kG (MSB→LSB)</div>
+      <ul class="concept-list">
+        <li id="r2_point_scalar-b0" class="concept-item">L148–L159: Penanganan titik tak hingga O &amp; invers titik</li><li id="r2_point_scalar-b1" class="concept-item">L160–L167: Point Doubling (P == Q) &amp; Point Addition (P != Q)</li><li id="r2_point_scalar-b2" class="concept-item">L231–L283: scalar_mul() biner Double-and-Add O(log k)</li><li id="r2_point_scalar-b3" class="concept-item">L253–L281: trace=True merekam langkah kurva Edu-97</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 02 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#r2_point_scalar-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#r2_point_scalar-hl-band", { y: 0, height: 826, opacity: 0 }, { y: 0, height: 826, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#r2_point_scalar-code-inner", { y: -2479, duration: 0.85, ease: "power2.inOut" }, 17.04);
+    tl.to("#r2_point_scalar-hl-band", { y: 2508, height: 1510, duration: 0.65, ease: "power2.inOut" }, 17.04);
+        tl.fromTo("#r2_point_scalar-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#r2_point_scalar-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.45);
+    tl.fromTo("#r2_point_scalar-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 4.45);
+    tl.fromTo("#r2_point_scalar-b3", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 6.45);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["r2_point_scalar"] = tl;
+  </script>
+</template>

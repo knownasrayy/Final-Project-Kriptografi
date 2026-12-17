@@ -1,0 +1,204 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+    }
+    .cam-viewport { position: absolute; inset: 0; overflow: hidden; }
+    .cam-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1151px;
+      transform-origin: 0 0;
+    }
+    .screen-img-1080 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .screen-img-full {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1151px;
+      object-fit: contain;
+      display: block;
+    }
+    .card-ring {
+      position: absolute;
+      border-radius: 14px;
+      border: 3.5px solid #127BBE;
+      background: rgba(18, 123, 190, 0.04);
+      pointer-events: none;
+    }
+    .cursor-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .lab-pill {
+      position: absolute;
+      right: 100px;
+      top: 90px;
+      background: #FFFFFF;
+      border: 1.5px solid #233F7C;
+      border-left: 6px solid #12B0A2;
+      border-radius: 12px;
+      padding: 14px 22px;
+      max-width: 500px;
+      z-index: 30;
+    }
+    .lab-title { font-size: 16px; font-weight: 700; color: #192841; margin-bottom: 4px; }
+    .lab-sub { font-size: 13px; font-family: "JetBrains Mono", monospace; color: #475569; }
+    .caveat-banner {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #192841;
+      color: #FFFFFF;
+      border: 1.5px solid #FDBB16;
+      border-left: 6px solid #FDBB16;
+      border-radius: 12px;
+      padding: 13px 20px;
+      max-width: 700px;
+      z-index: 35;
+    }
+    .caveat-title { font-size: 15px; font-weight: 700; color: #FDBB16; margin-bottom: 3px; }
+    .caveat-text { font-size: 13px; color: #E2ECF7; }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #12B0A2;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo { height: 34px; width: auto; object-fit: contain; display: block; }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+    .chapter-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #233F7C;
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s07_attack_lab" data-width="1920" data-height="1080">
+    <div class="cam-viewport" data-layout-allow-overflow>
+      <div id="s07-cam" class="cam-stage">
+        <img id="s07-img-prev" class="screen-img-1080" src="assets/captures/09_replay_blocked.png" alt="Tab sebelumnya" />
+        <img id="s07-img-init" class="screen-img-1080" src="assets/captures/10_attacks_initial.png" alt="Attack lab awal" />
+        <img id="s07-img-full" class="screen-img-full" src="assets/captures/11_attacks_all_full.png" alt="Semua 6 simulasi" />
+
+        <div id="s07-ring-mitm" class="card-ring" style="left: 184px; top: 238px; width: 768px; height: 254px;" data-layout-ignore></div>
+        <div id="s07-ring-nonce" class="card-ring" style="left: 184px; top: 778px; width: 768px; height: 312px; border-color: #B31E23; background: rgba(179, 30, 35, 0.04);" data-layout-ignore></div>
+        <div id="s07-ring-bsgs" class="card-ring" style="left: 968px; top: 778px; width: 768px; height: 312px; border-color: #12B0A2; background: rgba(18, 176, 162, 0.04);" data-layout-ignore></div>
+
+        <svg id="s07-cursor" class="cursor-svg" viewBox="0 0 24 28" data-layout-ignore>
+          <path d="M2 2 L2 22 L7.5 16.8 L12.2 25.5 L15.4 23.8 L10.6 15.1 L18.5 14.5 Z" fill="#192841" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="s07-pill-nonce" class="lab-pill" style="border-left-color: #B31E23;">
+      <div class="lab-title">ECDSA Nonce Reuse Key Recovery</div>
+      <div class="lab-sub" style="color: #B31E23;">Pemakaian ulang k &rarr; d bocor 100% | Solusi: RFC 6979</div>
+    </div>
+
+    <div id="s07-pill-bsgs" class="lab-pill">
+      <div class="lab-title">Baby-Step Giant-Step (ECDLP)</div>
+      <div class="lab-sub" style="color: #12B0A2;">Kurva 10-20 bit: &lt; 6 ms | NIST P-256: ~2&sup1;&sup2;&sup8; operasi</div>
+    </div>
+
+    <div id="s07-caveat" class="caveat-banner">
+      <div class="caveat-title">Catatan Side-Channel (Keamanan Praktis)</div>
+      <div class="caveat-text">Implementasi Python murni belum <em>constant-time</em> &rarr; produksi nyata wajib memakai <strong>OpenSSL (cryptography)</strong>.</div>
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Binar Najmuddin Mahya</div>
+        <div class="speaker-role">NRP 5027241101 &bull; Pembicara 3</div>
+      </div>
+    </div>
+    <div id="s07-chap" class="chapter-pill">03 / Security &amp; Attack Lab (6 Simulasi)</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["#s07-img-init","#s07-img-full","#s07-ring-mitm","#s07-ring-nonce","#s07-ring-bsgs"].forEach((id) => {
+      tl.fromTo(id, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    });
+    tl.fromTo("#s07-cam", { scale: 1, x: 0, y: 0 }, { scale: 1, x: 0, y: 0, duration: 0.01 }, 0);
+
+    // Click tab Security & Attack Lab (570, 97) at local 0.23s (global 177.23s matches sfxAttackTab)
+    tl.fromTo("#s07-cursor", { x: 420, y: 120, scale: 1 }, { x: 570, y: 97, duration: 0.2 }, 0);
+    tl.to("#s07-img-init", { opacity: 1, duration: 0.12 }, 0.23);
+
+    // Glide to Jalankan Semua 6 Simulasi (1615, 180) and click at local 2.43s (global 179.43s matches sfxAttackClick)
+    tl.to("#s07-cursor", { x: 1615, y: 180, duration: 1.5, ease: "power2.inOut" }, 0.65);
+    tl.to("#s07-cursor", { scale: 0.84, duration: 0.09 }, 2.33);
+    tl.to("#s07-cursor", { scale: 1, duration: 0.14 }, 2.42);
+    tl.to("#s07-img-full", { opacity: 1, duration: 0.2 }, 2.5);
+
+    // Spotlight Card 1 MITM (local 5.5s - 13.5s)
+    tl.to("#s07-cam", { scale: 1.52, x: 0, y: -20, duration: 0.85, ease: "power2.inOut" }, 5.2);
+    tl.to("#s07-cursor", { x: 568, y: 365, duration: 0.85, ease: "power2.inOut" }, 5.2);
+    tl.to("#s07-ring-mitm", { opacity: 1, duration: 0.3 }, 5.9);
+    tl.to("#s07-ring-mitm", { opacity: 0, duration: 0.25 }, 13.2);
+
+    // Spotlight Card 5 ECDSA Nonce Reuse (local 13.6s - 29.5s)
+    // scrollHeight=1151, scale=1.42 -> height=1634.4, max ty = -554
+    tl.to("#s07-cam", { scale: 1.42, x: 0, y: -554, duration: 0.95, ease: "power2.inOut" }, 13.4);
+    tl.to("#s07-cursor", { x: 568, y: 920, duration: 0.95, ease: "power2.inOut" }, 13.4);
+    tl.to("#s07-ring-nonce", { opacity: 1, duration: 0.3 }, 14.2);
+    tl.fromTo("#s07-pill-nonce", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 14.5);
+    tl.to("#s07-pill-nonce", { opacity: 0, duration: 0.25 }, 29.2);
+    tl.to("#s07-ring-nonce", { opacity: 0, duration: 0.25 }, 29.2);
+
+    // Pan right to Card 6 BSGS ECDLP (local 29.6s - 43.3s)
+    tl.to("#s07-cam", { scale: 1.42, x: -806, y: -554, duration: 0.9, ease: "power2.inOut" }, 29.4);
+    tl.to("#s07-cursor", { x: 1352, y: 920, duration: 0.9, ease: "power2.inOut" }, 29.4);
+    tl.to("#s07-ring-bsgs", { opacity: 1, duration: 0.3 }, 30.2);
+    tl.fromTo("#s07-pill-bsgs", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 30.4);
+    tl.to("#s07-pill-bsgs", { opacity: 0, duration: 0.25 }, 43.1);
+    tl.to("#s07-ring-bsgs", { opacity: 0, duration: 0.25 }, 43.1);
+
+    // Zoom back out cleanly + reveal Side-Channel caveat banner (local 43.5s - 55.0s)
+    tl.to("#s07-cam", { scale: 1, x: 0, y: -71, duration: 0.9, ease: "power2.inOut" }, 43.3);
+    tl.to("#s07-chap", { opacity: 0, duration: 0.2 }, 43.4);
+    tl.fromTo("#s07-caveat", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 43.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s07_attack_lab"] = tl;
+  </script>
+</template>

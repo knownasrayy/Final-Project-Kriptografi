@@ -1,0 +1,839 @@
+{
+  "video": "RECORD VIDEO CODE.mp4",
+  "duration_s": 694.528,
+  "silences": [
+    {
+      "start": 0.0,
+      "end": 2.874
+    },
+    {
+      "start": 34.468,
+      "end": 35.359
+    },
+    {
+      "start": 41.224,
+      "end": 42.197
+    },
+    {
+      "start": 45.076,
+      "end": 45.643
+    },
+    {
+      "start": 51.409,
+      "end": 52.602
+    },
+    {
+      "start": 79.199,
+      "end": 79.888
+    },
+    {
+      "start": 93.84,
+      "end": 94.749
+    },
+    {
+      "start": 104.77,
+      "end": 105.366
+    },
+    {
+      "start": 126.063,
+      "end": 126.721
+    },
+    {
+      "start": 133.167,
+      "end": 134.008
+    },
+    {
+      "start": 153.553,
+      "end": 154.419
+    },
+    {
+      "start": 161.644,
+      "end": 162.479
+    },
+    {
+      "start": 176.284,
+      "end": 176.971
+    },
+    {
+      "start": 184.359,
+      "end": 185.358
+    },
+    {
+      "start": 191.009,
+      "end": 192.024
+    },
+    {
+      "start": 218.983,
+      "end": 220.189
+    },
+    {
+      "start": 220.189,
+      "end": 223.202
+    },
+    {
+      "start": 225.413,
+      "end": 226.837
+    },
+    {
+      "start": 235.049,
+      "end": 235.6
+    },
+    {
+      "start": 243.405,
+      "end": 244.033
+    },
+    {
+      "start": 249.104,
+      "end": 249.788
+    },
+    {
+      "start": 257.12,
+      "end": 257.679
+    },
+    {
+      "start": 270.452,
+      "end": 271.517
+    },
+    {
+      "start": 275.424,
+      "end": 276.191
+    },
+    {
+      "start": 284.238,
+      "end": 284.876
+    },
+    {
+      "start": 291.831,
+      "end": 292.999
+    },
+    {
+      "start": 303.679,
+      "end": 304.64
+    },
+    {
+      "start": 309.486,
+      "end": 310.071
+    },
+    {
+      "start": 320.101,
+      "end": 320.66
+    },
+    {
+      "start": 326.29,
+      "end": 328.604
+    },
+    {
+      "start": 333.313,
+      "end": 334.054
+    },
+    {
+      "start": 340.873,
+      "end": 341.575
+    },
+    {
+      "start": 342.385,
+      "end": 342.951
+    },
+    {
+      "start": 350.716,
+      "end": 351.444
+    },
+    {
+      "start": 357.896,
+      "end": 358.558
+    },
+    {
+      "start": 363.175,
+      "end": 364.472
+    },
+    {
+      "start": 375.247,
+      "end": 376.569
+    },
+    {
+      "start": 381.234,
+      "end": 381.784
+    },
+    {
+      "start": 386.061,
+      "end": 386.617
+    },
+    {
+      "start": 391.81,
+      "end": 392.413
+    },
+    {
+      "start": 400.11,
+      "end": 401.262
+    },
+    {
+      "start": 404.355,
+      "end": 405.064
+    },
+    {
+      "start": 409.125,
+      "end": 409.706
+    },
+    {
+      "start": 411.117,
+      "end": 411.875
+    },
+    {
+      "start": 427.558,
+      "end": 428.352
+    },
+    {
+      "start": 440.454,
+      "end": 441.03
+    },
+    {
+      "start": 442.806,
+      "end": 443.468
+    },
+    {
+      "start": 445.848,
+      "end": 446.947
+    },
+    {
+      "start": 453.869,
+      "end": 454.875
+    },
+    {
+      "start": 457.226,
+      "end": 457.789
+    },
+    {
+      "start": 458.816,
+      "end": 459.627
+    },
+    {
+      "start": 465.362,
+      "end": 466.395
+    },
+    {
+      "start": 468.876,
+      "end": 469.835
+    },
+    {
+      "start": 473.259,
+      "end": 475.765
+    },
+    {
+      "start": 478.646,
+      "end": 479.413
+    },
+    {
+      "start": 486.961,
+      "end": 488.017
+    },
+    {
+      "start": 488.847,
+      "end": 489.567
+    },
+    {
+      "start": 504.009,
+      "end": 504.762
+    },
+    {
+      "start": 509.431,
+      "end": 511.222
+    },
+    {
+      "start": 518.711,
+      "end": 519.346
+    },
+    {
+      "start": 522.484,
+      "end": 523.126
+    },
+    {
+      "start": 525.373,
+      "end": 526.107
+    },
+    {
+      "start": 526.588,
+      "end": 527.691
+    },
+    {
+      "start": 532.717,
+      "end": 533.292
+    },
+    {
+      "start": 536.537,
+      "end": 537.108
+    },
+    {
+      "start": 537.675,
+      "end": 538.382
+    },
+    {
+      "start": 542.522,
+      "end": 543.395
+    },
+    {
+      "start": 554.344,
+      "end": 555.082
+    },
+    {
+      "start": 558.635,
+      "end": 559.565
+    },
+    {
+      "start": 566.583,
+      "end": 567.142
+    },
+    {
+      "start": 568.139,
+      "end": 569.719
+    },
+    {
+      "start": 571.609,
+      "end": 572.169
+    },
+    {
+      "start": 572.829,
+      "end": 573.57
+    },
+    {
+      "start": 576.256,
+      "end": 576.877
+    },
+    {
+      "start": 584.076,
+      "end": 585.234
+    },
+    {
+      "start": 588.862,
+      "end": 589.47
+    },
+    {
+      "start": 593.329,
+      "end": 593.909
+    },
+    {
+      "start": 597.262,
+      "end": 597.983
+    },
+    {
+      "start": 602.115,
+      "end": 602.879
+    },
+    {
+      "start": 604.968,
+      "end": 606.067
+    },
+    {
+      "start": 613.797,
+      "end": 614.376
+    },
+    {
+      "start": 614.74,
+      "end": 615.431
+    },
+    {
+      "start": 621.075,
+      "end": 621.655
+    },
+    {
+      "start": 624.876,
+      "end": 625.616
+    },
+    {
+      "start": 634.764,
+      "end": 635.46
+    },
+    {
+      "start": 637.483,
+      "end": 638.115
+    },
+    {
+      "start": 640.379,
+      "end": 641.257
+    },
+    {
+      "start": 649.384,
+      "end": 650.066
+    },
+    {
+      "start": 657.065,
+      "end": 657.705
+    },
+    {
+      "start": 662.126,
+      "end": 663.128
+    },
+    {
+      "start": 668.444,
+      "end": 669.051
+    },
+    {
+      "start": 675.99,
+      "end": 683.429
+    },
+    {
+      "start": 689.222,
+      "end": 690.044
+    },
+    {
+      "start": 693.773,
+      "end": 694.528
+    }
+  ],
+  "segments": [
+    {
+      "idx": 0,
+      "start": 2.87,
+      "end": 24.87,
+      "dur": 22.0,
+      "text": "Assalamualaikum warahmatullahi wabarakatuh, kami dari kelompok satu kelas kriptografi A, dopartemen, teknologi, informasi ETS. Saya, Raihan Anak Nankusumah dengan NRP 5024102 bersama Puan Turun Pejodara Namaman, NRP Terakhir 008 dan Bina Najiburin Mahia dengan NRP 101. Nah, dalam video ini,"
+    },
+    {
+      "idx": 1,
+      "start": 24.87,
+      "end": 34.47,
+      "dur": 9.59,
+      "text": "Kami akan membedah Detail Coder dari ElipGuard Jadi, proyek ini dibagi menjadi mesin HHC from scratch di HHCRdscorpor.py"
+    },
+    {
+      "idx": 2,
+      "start": 35.36,
+      "end": 41.22,
+      "dur": 5.87,
+      "text": "Udah peropenan SL di www.chch.score.slip.py koordinator protocol di www.protocol.py"
+    },
+    {
+      "idx": 3,
+      "start": 42.2,
+      "end": 51.41,
+      "dur": 9.21,
+      "text": "Serta Server Face API Demand BeWide Terus untuk parameter CurveFace Standardnya di NSTP256 itu ada"
+    },
+    {
+      "idx": 4,
+      "start": 52.6,
+      "end": 74.6,
+      "dur": 22.0,
+      "text": "P, A, B, G, N, R, G, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N, R, N,"
+    },
+    {
+      "idx": 5,
+      "start": 74.6,
+      "end": 79.2,
+      "dur": 4.6,
+      "text": "Extended Ash, Axelidian, Algorithm, kemudian di kelas"
+    },
+    {
+      "idx": 6,
+      "start": 79.89,
+      "end": 93.84,
+      "dur": 13.95,
+      "text": "eliti curve dari baris 64 sampai 83 dari pos ini itu, dia menolak kurvasi nular bila diskriminan 4A pangka 3 ditambah 27B pangka 2 modul P"
+    },
+    {
+      "idx": 7,
+      "start": 94.75,
+      "end": 104.77,
+      "dur": 10.02,
+      "text": "terus berlila nol dan constant memverifikasi persamaan ini dari yk² sama dengan x pangkat 3 ditambah x plus b mod lupi"
+    },
+    {
+      "idx": 8,
+      "start": 105.37,
+      "end": 126.06,
+      "dur": 20.7,
+      "text": "dan untuk hukum grup kurva eliptik, itu memakai metode Poin 8 di baris 143 sampai 171 menangani tidak hingga enol, infrasitik, Poin doubling dengan gradian 3x quadrat plus A dibagi 2y serta juga ada Poin Edition di sini dengan gradian"
+    },
+    {
+      "idx": 9,
+      "start": 126.72,
+      "end": 133.17,
+      "dur": 6.45,
+      "text": "Y2-J1 di bagi X2-X1, jadi operasi perkalian skalar"
+    },
+    {
+      "idx": 10,
+      "start": 134.01,
+      "end": 153.55,
+      "dur": 19.55,
+      "text": "Kali G itu dijalankan fungsi Scalar and Scormul di baris 231 sampai 283, jadi menggunakan metodeminer di double and add dari MSB ke LHB, sekaligus merekam langkah trace nya gitu buat mengvisualisasi kurva edukasi di edu 97"
+    },
+    {
+      "idx": 11,
+      "start": 154.42,
+      "end": 161.64,
+      "dur": 7.23,
+      "text": "Terus untuk tanda tangan digital, disini memakai RFC 6.9.7.9 Ascore Generate Ascore K."
+    },
+    {
+      "idx": 12,
+      "start": 162.48,
+      "end": 176.28,
+      "dur": 13.81,
+      "text": "disini bisa dilihat pada baris 341-366 menerunkan non-ski secara deterministik via HEMEC SHA256 sesuai standar RFC 6979"
+    },
+    {
+      "idx": 13,
+      "start": 176.97,
+      "end": 184.36,
+      "dur": 7.39,
+      "text": "lalu HID SE Underscore Sign di baris 375-416 itu menghitung RS dan mineralisasi"
+    },
+    {
+      "idx": 14,
+      "start": 185.36,
+      "end": 191.01,
+      "dur": 5.65,
+      "text": "S kurang dari N sama dengan dibagi 2 agar tentu dari signature millabiliti."
+    },
+    {
+      "idx": 15,
+      "start": 192.02,
+      "end": 214.02,
+      "dur": 22.0,
+      "text": "terus akurasi seluruh matematika manual ini kami buktikan di direktori tes kemudian di dalam file tes underscore interrupt.py baris 24 sampai 50 kemudian di kunci dan tanda tangan dari kot manual kami di uji silang 2 arah dengan apana SSL dan seluruh 14 pengujian p-test lulus 100"
+    },
+    {
+      "idx": 16,
+      "start": 214.02,
+      "end": 218.98,
+      "dur": 4.96,
+      "text": "Mungkin pembahasan protokol berikutnya dilanjutkan oleh Poundra."
+    },
+    {
+      "idx": 17,
+      "start": 223.2,
+      "end": 225.41,
+      "dur": 2.21,
+      "text": "terima kasih buat Ayhan"
+    },
+    {
+      "idx": 18,
+      "start": 226.84,
+      "end": 235.05,
+      "dur": 8.21,
+      "text": "disini saya akan membeda untuk kelaporan protokol E2.ae ada file yang ada di"
+    },
+    {
+      "idx": 19,
+      "start": 235.6,
+      "end": 249.1,
+      "dur": 13.5,
+      "text": "direktori app kripto bernama protocol.pa dan juga HHC standard library.pa di fungsi run handshake yang ada di line 181-260"
+    },
+    {
+      "idx": 20,
+      "start": 249.79,
+      "end": 257.12,
+      "dur": 7.33,
+      "text": "itu di setiap sesi, di setiap sesi baru itu membagitkan pasangan kunci, FM RAL, EA dan juga EB"
+    },
+    {
+      "idx": 21,
+      "start": 257.68,
+      "end": 270.45,
+      "dur": 12.77,
+      "text": "Demi perfect forward secretary ya. Jadi masing-masing bihak itu menadatangani titik public ephemeral, session ID, dan juga timestamp dengan HADSA identitasnya masing-masing."
+    },
+    {
+      "idx": 22,
+      "start": 271.52,
+      "end": 284.24,
+      "dur": 12.72,
+      "text": "Sebelum menghitung kunci bersamanya, kita perlu di Function Validate Publici itu mempermemastikan titik bukan titik tahingga dan berada di kurvanya."
+    },
+    {
+      "idx": 23,
+      "start": 284.88,
+      "end": 291.83,
+      "dur": 6.96,
+      "text": "Jadi jika tanda tangannya gagal akibat METM atau main in the middle, bisa langsung melempar handshake error."
+    },
+    {
+      "idx": 24,
+      "start": 293.0,
+      "end": 303.68,
+      "dur": 10.68,
+      "text": "setelah x alis dan juga x bob cocok lewat comparation yang menggunakan fungsi hammock.compare di digest"
+    },
+    {
+      "idx": 25,
+      "start": 304.64,
+      "end": 309.49,
+      "dur": 4.85,
+      "text": "fungsi derive session keys di HHC standardlib.py"
+    },
+    {
+      "idx": 26,
+      "start": 310.07,
+      "end": 320.1,
+      "dur": 10.03,
+      "text": "spesifik di baris 77-9, itu memakai hkdfsh256 dengan saltnya datar ministrik untuk menerunkan kuncian kripsi"
+    },
+    {
+      "idx": 27,
+      "start": 320.66,
+      "end": 326.29,
+      "dur": 5.63,
+      "text": "bernama variable k underscore ENC yang berubah 25nm."
+    },
+    {
+      "idx": 28,
+      "start": 328.6,
+      "end": 342.38,
+      "dur": 13.78,
+      "text": "saat mengirimkan pesan itu fungsi Build Envelope di protokol.py yang spesifik di line 347 itu menaikkan Sec Others Corno secara monatomik"
+    },
+    {
+      "idx": 29,
+      "start": 342.95,
+      "end": 350.72,
+      "dur": 7.77,
+      "text": "memungkus meta data ke jasaan Canonical lewat Canonical AAD di baris 69-87."
+    },
+    {
+      "idx": 30,
+      "start": 351.44,
+      "end": 363.18,
+      "dur": 11.73,
+      "text": "Halo, mengencripsi plaintik sedangkan AS256GCM memakai nonsnya itu random 96bit dari fungsin menggunakan standard fungsin OSU Random 12"
+    },
+    {
+      "idx": 31,
+      "start": 364.47,
+      "end": 375.25,
+      "dur": 10.77,
+      "text": "Serta menandatangani SAA-256, AAD, OR NONS, OR SIPERTEX, jadi ada operation di dalamnya."
+    },
+    {
+      "idx": 32,
+      "start": 376.57,
+      "end": 386.06,
+      "dur": 9.49,
+      "text": "Di sisi penerimanya, itu pakai Function Verify and Decrypt Envelop, itu menjalankan 4 lapis validasi, jadi yang pertama mencolokkan Session ID,"
+    },
+    {
+      "idx": 33,
+      "start": 386.62,
+      "end": 400.11,
+      "dur": 13.49,
+      "text": "Terus menolak replay bila seg underscorno kurang dari sama dengan lasinnya. Lalu memverifikasi ad serta tanda tangan HDDSA pengirim, dan terakhir itu mendekrepsi takeoutentikasi ASGCM-nya."
+    },
+    {
+      "idx": 34,
+      "start": 401.26,
+      "end": 411.12,
+      "dur": 9.86,
+      "text": "Alur yang sama itu di terapkan juga pada send file, dimana file dibatasi maksimal 10MB di tone checksumnya."
+    },
+    {
+      "idx": 35,
+      "start": 411.88,
+      "end": 427.56,
+      "dur": 15.68,
+      "text": "pake fungsi Function SHA256 original, lalu diwrap sama meta data ke envelope yang trend tipsi, lalu penerima membandingkan SHA256 originalnya dengan SHA256RHF atau receive"
+    },
+    {
+      "idx": 36,
+      "start": 428.35,
+      "end": 440.45,
+      "dur": 12.1,
+      "text": "Dengan korbaningan waktu constant menggunakan fungsin yang ada di Hemac atau Hemac Compar digest sebelum file boleh diunduk. Seluruh layanan dia ekspos oleh"
+    },
+    {
+      "idx": 37,
+      "start": 441.03,
+      "end": 445.85,
+      "dur": 4.82,
+      "text": "file dari main lewat endpoint REST ada"
+    },
+    {
+      "idx": 38,
+      "start": 446.95,
+      "end": 453.87,
+      "dur": 6.92,
+      "text": "tiga yaitu slash api slash handshake slash run lalu ada slash api slash chat slash hand"
+    },
+    {
+      "idx": 39,
+      "start": 454.87,
+      "end": 465.36,
+      "dur": 10.49,
+      "text": "Terus ada slash api slash file slash send. Serta broadcast status jaringan real time itu pakai web socket dengan endpoint"
+    },
+    {
+      "idx": 40,
+      "start": 466.39,
+      "end": 468.88,
+      "dur": 2.48,
+      "text": "slash websocket slash network"
+    },
+    {
+      "idx": 41,
+      "start": 469.83,
+      "end": 473.26,
+      "dur": 3.42,
+      "text": "bagian attack lab dan juga benchmarknya akan dilakukan oleh teman saya, Bina."
+    },
+    {
+      "idx": 42,
+      "start": 475.76,
+      "end": 486.96,
+      "dur": 11.2,
+      "text": "Oke, terima kasih, Pak Ondra. Saya Binar. Saya NRP101. Jadi di sini saya bakal ngebedah serangan dari app.srypto.attacks.pd."
+    },
+    {
+      "idx": 43,
+      "start": 488.02,
+      "end": 488.85,
+      "dur": 0.83,
+      "text": "kemudian modul benchmark."
+    },
+    {
+      "idx": 44,
+      "start": 489.57,
+      "end": 504.01,
+      "dur": 14.44,
+      "text": "Jadi pertama SIM underscore MITM underscore attack di baris 36-62 itu memperlihatkan bahwa HCDH tanpa HCDSA bisa disadap malori dengan dua kunci terpisah."
+    },
+    {
+      "idx": 45,
+      "start": 504.76,
+      "end": 509.43,
+      "dur": 4.67,
+      "text": "Sedangkan Mode Authenticated ECDHE langsung menggagalkan handshake."
+    },
+    {
+      "idx": 46,
+      "start": 511.22,
+      "end": 522.48,
+      "dur": 11.26,
+      "text": "Kedua, sim underscore invalid underscore curve underscore attack di baris 144 sampai 168 membuktikan titik di luar kurva dan titik tainga."
+    },
+    {
+      "idx": 47,
+      "start": 523.13,
+      "end": 526.59,
+      "dur": 3.46,
+      "text": "ditolak sebelum perkalaan skalar ketiga."
+    },
+    {
+      "idx": 48,
+      "start": 527.69,
+      "end": 537.68,
+      "dur": 9.98,
+      "text": "Pandasim underscore ACDS, underscore non-C, underscore reuse, di baris 189 sampai 215, jika"
+    },
+    {
+      "idx": 49,
+      "start": 538.38,
+      "end": 542.52,
+      "dur": 4.14,
+      "text": "non-ska dipakai ulang pada dua pesan berbeda."
+    },
+    {
+      "idx": 50,
+      "start": 543.39,
+      "end": 554.34,
+      "dur": 10.95,
+      "text": "Baris 207 dan 208 memulihkan K sama dengan dalam kurung Z1 di kurangnya Z2, dikali dalam kurung S1 di kurangnya S2, pangkat Min 1."
+    },
+    {
+      "idx": 51,
+      "start": 555.08,
+      "end": 558.63,
+      "dur": 3.55,
+      "text": "modulus N, lalu membongkar kunci perifat D."
+    },
+    {
+      "idx": 52,
+      "start": 559.57,
+      "end": 568.14,
+      "dur": 8.57,
+      "text": "100% identik sehingga mode aman wajib memakai deterministik sama dengan True RFC 6979."
+    },
+    {
+      "idx": 53,
+      "start": 569.72,
+      "end": 576.26,
+      "dur": 6.54,
+      "text": "Selanjutnya fungsi softbsgs pada attack.py."
+    },
+    {
+      "idx": 54,
+      "start": 576.88,
+      "end": 584.08,
+      "dur": 7.2,
+      "text": "Baris 250 sampai 292 mengimplementasikan algoritma Baby Step, Jyan Step berkompleksitas."
+    },
+    {
+      "idx": 55,
+      "start": 585.23,
+      "end": 597.26,
+      "dur": 12.03,
+      "text": "Terus kurva kecil 10-20bit pada BSGS underscore curve terpecahkan dalam milih detik. Sementara memcahkan NIS P256."
+    },
+    {
+      "idx": 56,
+      "start": 597.98,
+      "end": 604.97,
+      "dur": 6.99,
+      "text": "membutuhkan sekitar 2 pangkat 128 operasi, grup yang mustahil secara kompontasi."
+    },
+    {
+      "idx": 57,
+      "start": 606.07,
+      "end": 614.74,
+      "dur": 8.67,
+      "text": "di app slash kripto slash benchmark.pj baris 64 sampai 120, run benchmark memakai time."
+    },
+    {
+      "idx": 58,
+      "start": 615.43,
+      "end": 624.88,
+      "dur": 9.45,
+      "text": "dot perf underscore counter untuk membandingkan latensi key gen terus key exchange, terhadap sign, verify,"
+    },
+    {
+      "idx": 59,
+      "start": 625.62,
+      "end": 637.48,
+      "dur": 11.87,
+      "text": "serta ukuran kunci, DER, dan tanda tangan antara ECCP256, SD-LIM, maupun from scratch. Melawan RSA 3072,"
+    },
+    {
+      "idx": 60,
+      "start": 638.11,
+      "end": 640.38,
+      "dur": 2.26,
+      "text": "pada tingkat keamanan setara 128B."
+    },
+    {
+      "idx": 61,
+      "start": 641.26,
+      "end": 649.38,
+      "dur": 8.13,
+      "text": "Sebagai evaluasi keamanan penting seperti tertulis pada DOG String, HAC underscore core.pj baris 7 sampai 11."
+    },
+    {
+      "idx": 62,
+      "start": 650.07,
+      "end": 662.13,
+      "dur": 12.06,
+      "text": "aritmatika big integer python murni belum constant time terhadap serangan time side channel karena itu elipgard menyediakan HHC underscore stdlib.py"
+    },
+    {
+      "idx": 63,
+      "start": 663.13,
+      "end": 675.99,
+      "dur": 12.86,
+      "text": "Baris 27-75 berbasis OpenSSL untuk kebutuhan produksi nyata. Sekian penjelasan kode proyek ElipGuard dari kelompok kami, terima kasih. Wassalamualaikum warahmatullahi wabarakatuh."
+    },
+    {
+      "idx": 64,
+      "start": 683.43,
+      "end": 693.77,
+      "dur": 10.34,
+      "text": "Iseon nih, Joe. Milih detik lelah, Seng."
+    }
+  ]
+}

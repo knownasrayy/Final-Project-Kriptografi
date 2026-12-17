@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>EllipGuard — Video Demo Kelompok 1 (TI ITS)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --its-blue-primary: #233F7C;
+        --its-blue-cover: #243F81;
+        --its-blue-action: #127BBE;
+        --its-sky: #75BDE0;
+        --its-gold: #FDBB16;
+        --its-verified: #12B0A2;
+        --its-danger: #B31E23;
+        --its-ink-dark: #192841;
+        --its-ink-body: #231F20;
+        --surface-app: #F4F7FB;
+        --surface-card: #FFFFFF;
+        --border-strong: #CBD7E8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--surface-app);
+        font-family: "Montserrat", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--surface-app);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="291.5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Lane 1: 9 Back-to-Back Sub-Compositions (Graphics) -->
+      <div
+        id="s01_intro_overview"
+        class="clip"
+        data-composition-id="s01_intro_overview"
+        data-composition-src="compositions/s01_intro_overview.html"
+        data-start="0"
+        data-duration="42.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s02_math_trace"
+        class="clip"
+        data-composition-id="s02_math_trace"
+        data-composition-src="compositions/s02_math_trace.html"
+        data-start="42.6"
+        data-duration="32.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s03_pytest_interop"
+        class="clip"
+        data-composition-id="s03_pytest_interop"
+        data-composition-src="compositions/s03_pytest_interop.html"
+        data-start="75.4"
+        data-duration="21.1"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s04_ecdhe_handshake"
+        class="clip"
+        data-composition-id="s04_ecdhe_handshake"
+        data-composition-src="compositions/s04_ecdhe_handshake.html"
+        data-start="96.5"
+        data-duration="32"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s05_chat_file"
+        class="clip"
+        data-composition-id="s05_chat_file"
+        data-composition-src="compositions/s05_chat_file.html"
+        data-start="128.5"
+        data-duration="29"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s06_tamper_replay"
+        class="clip"
+        data-composition-id="s06_tamper_replay"
+        data-composition-src="compositions/s06_tamper_replay.html"
+        data-start="157.5"
+        data-duration="19.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s07_attack_lab"
+        class="clip"
+        data-composition-id="s07_attack_lab"
+        data-composition-src="compositions/s07_attack_lab.html"
+        data-start="177"
+        data-duration="55"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s08_benchmark"
+        class="clip"
+        data-composition-id="s08_benchmark"
+        data-composition-src="compositions/s08_benchmark.html"
+        data-start="232"
+        data-duration="38"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s09_outro"
+        class="clip"
+        data-composition-id="s09_outro"
+        data-composition-src="compositions/s09_outro.html"
+        data-start="270"
+        data-duration="21.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Lane 10: 3 Real Mastered Voice-Over Tracks (-16 LUFS) -->
+      <audio
+        id="vo1Rayhan"
+        class="clip"
+        src="assets/audio/vo1_rayhan.wav"
+        data-start="1.8"
+        data-media-start="0.48"
+        data-duration="94.48"
+        data-track-index="10"
+        data-volume="1"
+        data-fade-in="0.06"
+        data-fade-out="0.1"
+      ></audio>
+
+      <audio
+        id="vo2Paundra"
+        class="clip"
+        src="assets/audio/vo2_paundra.wav"
+        data-start="96.75"
+        data-duration="80.05"
+        data-track-index="10"
+        data-volume="1"
+        data-fade-in="0.06"
+        data-fade-out="0.1"
+      ></audio>
+
+      <audio
+        id="vo3Binar"
+        class="clip"
+        src="assets/audio/vo3_binar.wav"
+        data-start="177.25"
+        data-media-start="0.4"
+        data-duration="110.76"
+        data-track-index="10"
+        data-volume="1"
+        data-fade-in="0.06"
+        data-fade-out="0.15"
+      ></audio>
+
+      <!-- Lane 11: Synced Action Sound Effects (1 frame after visual trigger) -->
+      <audio id="sfxIntroWhoosh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="15.85" data-duration="0.6" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="sfxTraceClick" class="clip" src="assets/sfx/click.mp3" data-start="61.53" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxPytestPop" class="clip" src="assets/sfx/pop.mp3" data-start="84.53" data-duration="0.5" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="sfxEcdheClick" class="clip" src="assets/sfx/click.mp3" data-start="105.03" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxEcdhePop" class="clip" src="assets/sfx/pop.mp3" data-start="116.23" data-duration="0.5" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="sfxChatClick" class="clip" src="assets/sfx/click-soft.mp3" data-start="129.63" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxChatPop" class="clip" src="assets/sfx/pop.mp3" data-start="140.53" data-duration="0.5" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="sfxFileClick" class="clip" src="assets/sfx/click-soft.mp3" data-start="147.23" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxFilePop" class="clip" src="assets/sfx/pop.mp3" data-start="151.63" data-duration="0.5" data-track-index="11" data-volume="0.32"></audio>
+      <audio id="sfxTamperCheck" class="clip" src="assets/sfx/click.mp3" data-start="159.23" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxTamperErr" class="clip" src="assets/sfx/error.mp3" data-start="162.53" data-duration="0.7" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfxReplayClick" class="clip" src="assets/sfx/click.mp3" data-start="168.53" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxReplayErr" class="clip" src="assets/sfx/error.mp3" data-start="170.23" data-duration="0.7" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfxAttackTab" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="177.23" data-duration="0.6" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="sfxAttackClick" class="clip" src="assets/sfx/click.mp3" data-start="179.43" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxBenchTab" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="232.23" data-duration="0.6" data-track-index="11" data-volume="0.28"></audio>
+      <audio id="sfxBenchClick" class="clip" src="assets/sfx/click.mp3" data-start="234.03" data-duration="0.35" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfxBenchPop" class="clip" src="assets/sfx/pop.mp3" data-start="241.53" data-duration="0.5" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfxOutroChime" class="clip" src="assets/sfx/chime.mp3" data-start="270.13" data-duration="1.2" data-track-index="11" data-volume="0.25"></audio>
+
+      <!-- Lane 12: Subtle Clean Low-Passed Institutional BGM Bed -->
+      <audio
+        id="bgmBed"
+        class="clip"
+        src="assets/audio/bgm_bed_305s.mp3"
+        data-start="0"
+        data-duration="291.5"
+        data-track-index="12"
+        data-volume="0.05"
+        data-fade-in="1.2"
+        data-fade-out="2.5"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

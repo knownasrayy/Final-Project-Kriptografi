@@ -1,0 +1,393 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #233F7C;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #233F7C;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #233F7C;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #233F7C;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #233F7C;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p5_handoff_binar" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/server/main.py • L94–L161</div>
+        <div class="chap-pill">02 / Authenticated ECDHE &amp; AEAD</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/server/main.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="p5_handoff_binar-code-inner" class="code-inner">
+          <div id="p5_handoff_binar-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="94"><span class="ln"> 94</span><span class="src"><span class="tok-dec">@app.post</span>(<span class="tok-str">&quot;/api/handshake/run&quot;</span>)</span></div><div class="code-line" data-line="95"><span class="ln"> 95</span><span class="src"><span class="tok-kw">async</span> <span class="tok-kw">def</span> <span class="tok-fn">run_handshake</span>(req: <span class="tok-cls">HandshakeRequest</span>) -&gt; dict:</span></div><div class="code-line" data-line="96"><span class="ln"> 96</span><span class="src">    <span class="tok-kw">try</span>:</span></div><div class="code-line" data-line="97"><span class="ln"> 97</span><span class="src">        result = session_mgr.run_handshake(</span></div><div class="code-line" data-line="98"><span class="ln"> 98</span><span class="src">            engine=req.engine,</span></div><div class="code-line" data-line="99"><span class="ln"> 99</span><span class="src">            mallory_mitm=req.mallory_mitm,</span></div><div class="code-line" data-line="100"><span class="ln">100</span><span class="src">            require_ecdsa_auth=req.require_ecdsa_auth,</span></div><div class="code-line" data-line="101"><span class="ln">101</span><span class="src">        )</span></div><div class="code-line" data-line="102"><span class="ln">102</span><span class="src">        <span class="tok-kw">await</span> ws_manager.broadcast(<span class="tok-str">&quot;handshake&quot;</span>, result)</span></div><div class="code-line" data-line="103"><span class="ln">103</span><span class="src">        <span class="tok-kw">return</span> result</span></div><div class="code-line" data-line="104"><span class="ln">104</span><span class="src">    <span class="tok-kw">except</span> <span class="tok-cls">HandshakeError</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="105"><span class="ln">105</span><span class="src">        payload = {</span></div><div class="code-line" data-line="106"><span class="ln">106</span><span class="src">            <span class="tok-str">&quot;status&quot;</span>: <span class="tok-str">&quot;blocked&quot;</span>,</span></div><div class="code-line" data-line="107"><span class="ln">107</span><span class="src">            <span class="tok-str">&quot;blocked&quot;</span>: <span class="tok-kw">True</span>,</span></div><div class="code-line" data-line="108"><span class="ln">108</span><span class="src">            <span class="tok-str">&quot;error&quot;</span>: str(exc),</span></div><div class="code-line" data-line="109"><span class="ln">109</span><span class="src">            <span class="tok-str">&quot;state&quot;</span>: session_mgr.get_state(),</span></div><div class="code-line" data-line="110"><span class="ln">110</span><span class="src">        }</span></div><div class="code-line" data-line="111"><span class="ln">111</span><span class="src">        <span class="tok-kw">await</span> ws_manager.broadcast(<span class="tok-str">&quot;security_alert&quot;</span>, payload)</span></div><div class="code-line" data-line="112"><span class="ln">112</span><span class="src">        <span class="tok-kw">return</span> payload</span></div><div class="code-line" data-line="113"><span class="ln">113</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="114"><span class="ln">114</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="115"><span class="ln">115</span><span class="src"><span class="tok-dec">@app.post</span>(<span class="tok-str">&quot;/api/chat/send&quot;</span>)</span></div><div class="code-line" data-line="116"><span class="ln">116</span><span class="src"><span class="tok-kw">async</span> <span class="tok-kw">def</span> <span class="tok-fn">send_chat</span>(req: <span class="tok-cls">ChatSendRequest</span>) -&gt; dict:</span></div><div class="code-line" data-line="117"><span class="ln">117</span><span class="src">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> req.replay_previous <span class="tok-kw">and</span> <span class="tok-kw">not</span> req.message.strip():</span></div><div class="code-line" data-line="118"><span class="ln">118</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">400</span>, detail=<span class="tok-str">&quot;Pesan chat tidak boleh kosong.&quot;</span>)</span></div><div class="code-line" data-line="119"><span class="ln">119</span><span class="src">    <span class="tok-kw">try</span>:</span></div><div class="code-line" data-line="120"><span class="ln">120</span><span class="src">        result = session_mgr.send_chat(</span></div><div class="code-line" data-line="121"><span class="ln">121</span><span class="src">            sender_id=req.sender_id,</span></div><div class="code-line" data-line="122"><span class="ln">122</span><span class="src">            message=req.message,</span></div><div class="code-line" data-line="123"><span class="ln">123</span><span class="src">            tamper_ciphertext=req.tamper_ciphertext,</span></div><div class="code-line" data-line="124"><span class="ln">124</span><span class="src">            replay_previous=req.replay_previous,</span></div><div class="code-line" data-line="125"><span class="ln">125</span><span class="src">        )</span></div><div class="code-line" data-line="126"><span class="ln">126</span><span class="src">    <span class="tok-kw">except</span> <span class="tok-cls">SessionNotEstablishedError</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="127"><span class="ln">127</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">409</span>, detail=str(exc)) <span class="tok-kw">from</span> exc</span></div><div class="code-line" data-line="128"><span class="ln">128</span><span class="src">    <span class="tok-kw">except</span> <span class="tok-cls">ValueError</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="129"><span class="ln">129</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">400</span>, detail=str(exc)) <span class="tok-kw">from</span> exc</span></div><div class="code-line" data-line="130"><span class="ln">130</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="131"><span class="ln">131</span><span class="src">    <span class="tok-kw">await</span> ws_manager.broadcast(<span class="tok-str">&quot;wire_packet&quot;</span>, result)</span></div><div class="code-line" data-line="132"><span class="ln">132</span><span class="src">    <span class="tok-kw">return</span> result</span></div><div class="code-line" data-line="133"><span class="ln">133</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="134"><span class="ln">134</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="135"><span class="ln">135</span><span class="src"><span class="tok-dec">@app.post</span>(<span class="tok-str">&quot;/api/file/send&quot;</span>)</span></div><div class="code-line" data-line="136"><span class="ln">136</span><span class="src"><span class="tok-kw">async</span> <span class="tok-kw">def</span> <span class="tok-fn">send_file</span>(</span></div><div class="code-line" data-line="137"><span class="ln">137</span><span class="src">    sender_id: <span class="tok-cls">Literal</span>[<span class="tok-str">&quot;alice&quot;</span>, <span class="tok-str">&quot;bob&quot;</span>] = <span class="tok-cls">Form</span>(<span class="tok-str">&quot;alice&quot;</span>),</span></div><div class="code-line" data-line="138"><span class="ln">138</span><span class="src">    tamper_ciphertext: bool = <span class="tok-cls">Form</span>(<span class="tok-kw">False</span>),</span></div><div class="code-line" data-line="139"><span class="ln">139</span><span class="src">    file: <span class="tok-cls">UploadFile</span> = <span class="tok-cls">File</span>(...),</span></div><div class="code-line" data-line="140"><span class="ln">140</span><span class="src">) -&gt; dict:</span></div><div class="code-line" data-line="141"><span class="ln">141</span><span class="src">    content = <span class="tok-kw">await</span> file.read()</span></div><div class="code-line" data-line="142"><span class="ln">142</span><span class="src">    <span class="tok-kw">if</span> len(content) &gt; MAX_FILE_BYTES:</span></div><div class="code-line" data-line="143"><span class="ln">143</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">413</span>, detail=<span class="tok-str">&quot;Ukuran file melebihi batas 10 MB.&quot;</span>)</span></div><div class="code-line" data-line="144"><span class="ln">144</span><span class="src">    <span class="tok-kw">if</span> len(content) == <span class="tok-num">0</span>:</span></div><div class="code-line" data-line="145"><span class="ln">145</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">400</span>, detail=<span class="tok-str">&quot;File kosong tidak dapat dikirim.&quot;</span>)</span></div><div class="code-line" data-line="146"><span class="ln">146</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="147"><span class="ln">147</span><span class="src">    <span class="tok-kw">try</span>:</span></div><div class="code-line" data-line="148"><span class="ln">148</span><span class="src">        result = session_mgr.send_file(</span></div><div class="code-line" data-line="149"><span class="ln">149</span><span class="src">            sender_id=sender_id,</span></div><div class="code-line" data-line="150"><span class="ln">150</span><span class="src">            filename=file.filename <span class="tok-kw">or</span> <span class="tok-str">&quot;attachment.bin&quot;</span>,</span></div><div class="code-line" data-line="151"><span class="ln">151</span><span class="src">            content_bytes=content,</span></div><div class="code-line" data-line="152"><span class="ln">152</span><span class="src">            content_type=file.content_type <span class="tok-kw">or</span> <span class="tok-str">&quot;application/octet-stream&quot;</span>,</span></div><div class="code-line" data-line="153"><span class="ln">153</span><span class="src">            tamper_ciphertext=tamper_ciphertext,</span></div><div class="code-line" data-line="154"><span class="ln">154</span><span class="src">        )</span></div><div class="code-line" data-line="155"><span class="ln">155</span><span class="src">    <span class="tok-kw">except</span> <span class="tok-cls">SessionNotEstablishedError</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="156"><span class="ln">156</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">409</span>, detail=str(exc)) <span class="tok-kw">from</span> exc</span></div><div class="code-line" data-line="157"><span class="ln">157</span><span class="src">    <span class="tok-kw">except</span> <span class="tok-cls">ValueError</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="158"><span class="ln">158</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">HTTPException</span>(status_code=<span class="tok-num">400</span>, detail=str(exc)) <span class="tok-kw">from</span> exc</span></div><div class="code-line" data-line="159"><span class="ln">159</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="160"><span class="ln">160</span><span class="src">    <span class="tok-kw">await</span> ws_manager.broadcast(<span class="tok-str">&quot;wire_packet&quot;</span>, result)</span></div><div class="code-line" data-line="161"><span class="ln">161</span><span class="src">    <span class="tok-kw">return</span> result</span></div><div class="code-line" data-line="162"><span class="ln">162</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Paundra Pujo Darmawan</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241008</span>
+          <span class="sp-role">Pembicara 2 • Protokol E2EE &amp; HKDF</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">REST API FastAPI &amp; WebSocket Real-Time</div>
+      <div class="formula-box">/api/handshake/run • /api/chat/send • /api/file/send</div>
+      <ul class="concept-list">
+        <li id="p5_handoff_binar-b0" class="concept-item">Seluruh protokol diekspos via FastAPI + WebSocket /ws/network</li><li id="p5_handoff_binar-b1" class="concept-item">Selanjutnya: Bedah Attack Lab &amp; Benchmark — Binar (NRP 5027241101)</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 09 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#p5_handoff_binar-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#p5_handoff_binar-hl-band", { y: 0, height: 1111, opacity: 0 }, { y: 0, height: 1111, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+        tl.fromTo("#p5_handoff_binar-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#p5_handoff_binar-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.15);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["p5_handoff_binar"] = tl;
+  </script>
+</template>

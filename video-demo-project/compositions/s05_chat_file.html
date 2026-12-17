@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+    }
+    .cam-viewport { position: absolute; inset: 0; overflow: hidden; }
+    .cam-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .screen-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .hl-box {
+      position: absolute;
+      border-radius: 10px;
+      border: 3px solid #127BBE;
+      background: rgba(18, 123, 190, 0.05);
+      pointer-events: none;
+    }
+    .cursor-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .info-pill {
+      position: absolute;
+      right: 100px;
+      top: 112px;
+      background: #FFFFFF;
+      border: 1.5px solid #127BBE;
+      border-left: 6px solid #127BBE;
+      border-radius: 12px;
+      padding: 13px 20px;
+      max-width: 440px;
+      z-index: 30;
+    }
+    .info-title { font-size: 16px; font-weight: 700; color: #192841; margin-bottom: 3px; }
+    .info-sub { font-size: 13px; font-family: "JetBrains Mono", monospace; color: #127BBE; }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #233F7C;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo { height: 34px; width: auto; object-fit: contain; display: block; }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+    .chapter-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #233F7C;
+      z-index: 35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05_chat_file" data-width="1920" data-height="1080">
+    <div class="cam-viewport" data-layout-allow-overflow>
+      <div id="s05-cam" class="cam-stage">
+        <img id="s05-img-04" class="screen-img" src="assets/captures/04_ecdhe_complete.png" alt="Sebelum chat" />
+        <img id="s05-img-05" class="screen-img" src="assets/captures/05_chat_sent.png" alt="Chat terkirim" />
+        <img id="s05-img-06" class="screen-img" src="assets/captures/06_file_sent.png" alt="File terkirim" />
+
+        <!-- Wire JSON highlight -->
+        <div id="s05-hl-wire" class="hl-box" style="left: 716px; top: 396px; width: 489px; height: 215px; border-color: #FDBB16; background: rgba(253, 187, 22, 0.06);" data-layout-ignore></div>
+        <!-- Bob verified inbox highlight -->
+        <div id="s05-hl-bob" class="hl-box" style="left: 1240px; top: 418px; width: 485px; height: 124px; border-color: #12B0A2; background: rgba(18, 176, 162, 0.05);" data-layout-ignore></div>
+
+        <svg id="s05-cursor" class="cursor-svg" viewBox="0 0 24 28" data-layout-ignore>
+          <path d="M2 2 L2 22 L7.5 16.8 L12.2 25.5 L15.4 23.8 L10.6 15.1 L18.5 14.5 Z" fill="#192841" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="s05-pill-relay" class="info-pill" style="border-color: #FDBB16; border-left-color: #FDBB16;">
+      <div class="info-title">Network Relay Zero-Knowledge View</div>
+      <div class="info-sub" style="color: #8A5A00;">Hanya nonce, ciphertext AES-256-GCM, AAD &amp; ECDSA sig</div>
+    </div>
+
+    <div id="s05-pill-file" class="info-pill" style="top: auto; bottom: 132px; right: 100px; border-color: #12B0A2; border-left-color: #12B0A2;">
+      <div class="info-title">Transfer File Terenkripsi Verified</div>
+      <div class="info-sub" style="color: #12B0A2;">SHA-256 Cocok &bull; Unduh File Utuh Terverifikasi</div>
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Paundra Pujo Darmawan</div>
+        <div class="speaker-role">NRP 5027241008 &bull; Pembicara 2</div>
+      </div>
+    </div>
+    <div class="chapter-pill">02 / Chat E2EE &amp; Transfer File SHA-256</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s05-img-05", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s05-img-06", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s05-hl-wire", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s05-hl-bob", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+    // Zoom onto Alice Send (0.0s -> 1.13s)
+    tl.fromTo("#s05-cam", { scale: 1.45, x: 0, y: -40 }, { scale: 1.45, x: 0, y: -40, duration: 0.01 }, 0);
+    tl.fromTo("#s05-cursor", { x: 520, y: 345, scale: 1 }, { x: 643, y: 345, duration: 0.75, ease: "power2.inOut" }, 0.25);
+    tl.to("#s05-cursor", { scale: 0.84, duration: 0.09, ease: "power2.in" }, 1.03);
+    tl.to("#s05-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 1.12);
+    tl.to("#s05-img-05", { opacity: 1, duration: 0.16 }, 1.13);
+
+    // Pan to Center Relay ciphertext terminal at local 2.6s (global 131.1s)
+    tl.to("#s05-cam", { scale: 1.6, x: -576, y: -228, duration: 0.85, ease: "power2.inOut" }, 2.6);
+    tl.to("#s05-cursor", { x: 960, y: 495, duration: 0.85, ease: "power2.inOut" }, 2.6);
+    tl.to("#s05-hl-wire", { opacity: 1, duration: 0.3 }, 3.3);
+    tl.fromTo("#s05-pill-relay", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.4);
+    tl.to("#s05-pill-relay", { opacity: 0, duration: 0.25 }, 11.2);
+    tl.to("#s05-hl-wire", { opacity: 0, duration: 0.25 }, 11.2);
+
+    // Pan right to Bob Inbox at local 11.5s (global 140.0s)
+    tl.to("#s05-cam", { scale: 1.55, x: -1056, y: -142, duration: 0.85, ease: "power2.inOut" }, 11.5);
+    tl.to("#s05-cursor", { x: 1480, y: 455, duration: 0.85, ease: "power2.inOut" }, 11.5);
+    tl.to("#s05-hl-bob", { opacity: 1, duration: 0.3 }, 12.1);
+    tl.to("#s05-hl-bob", { opacity: 0, duration: 0.25 }, 16.4);
+
+    // Pan back left to Alice File Transfer & click Kirim File at local 18.73s (global 147.23s)
+    tl.to("#s05-cam", { scale: 1.45, x: 0, y: -70, duration: 0.85, ease: "power2.inOut" }, 16.5);
+    tl.to("#s05-cursor", { x: 620, y: 430, duration: 1.0, ease: "power2.inOut" }, 17.5);
+    tl.to("#s05-cursor", { scale: 0.84, duration: 0.09, ease: "power2.in" }, 18.63);
+    tl.to("#s05-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 18.72);
+    tl.to("#s05-img-06", { opacity: 1, duration: 0.16 }, 18.73);
+
+    // Pan right to Bob verified file download card (global 149.5s+)
+    tl.to("#s05-cam", { scale: 1.58, x: -1113, y: -155, duration: 0.9, ease: "power2.inOut" }, 20.8);
+    tl.to("#s05-cursor", { x: 1365, y: 505, duration: 0.9, ease: "power2.inOut" }, 20.8);
+    tl.to("#s05-hl-bob", { opacity: 1, duration: 0.3 }, 22.8);
+    tl.fromTo("#s05-pill-file", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 23.1);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s05_chat_file"] = tl;
+  </script>
+</template>

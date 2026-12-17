@@ -1,0 +1,397 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #127BBE;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #127BBE;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #127BBE;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #127BBE;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #127BBE;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #127BBE;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="r1_intro_arch" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/ecc_core.py • L505–L514</div>
+        <div class="chap-pill">01 / ECC Core &amp; Cross-Verification</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/ecc_core.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="r1_intro_arch-code-inner" class="code-inner">
+          <div id="r1_intro_arch-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="500"><span class="ln">500</span><span class="src">                points.append({<span class="tok-str">&quot;x&quot;</span>: x, <span class="tok-str">&quot;y&quot;</span>: y})</span></div><div class="code-line" data-line="501"><span class="ln">501</span><span class="src">    <span class="tok-kw">return</span> points</span></div><div class="code-line" data-line="502"><span class="ln">502</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="503"><span class="ln">503</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="504"><span class="ln">504</span><span class="src"><span class="tok-cmt"># --- Standard NIST P-256 (secp256r1) Domain Parameters ---</span></span></div><div class="code-line" data-line="505"><span class="ln">505</span><span class="src">NIST_P256 = <span class="tok-cls">EllipticCurve</span>(</span></div><div class="code-line" data-line="506"><span class="ln">506</span><span class="src">    name=<span class="tok-str">&quot;NIST P-256 (secp256r1)&quot;</span>,</span></div><div class="code-line" data-line="507"><span class="ln">507</span><span class="src">    p=<span class="tok-num">0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF</span>,</span></div><div class="code-line" data-line="508"><span class="ln">508</span><span class="src">    a=<span class="tok-num">0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC</span>,</span></div><div class="code-line" data-line="509"><span class="ln">509</span><span class="src">    b=<span class="tok-num">0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B</span>,</span></div><div class="code-line" data-line="510"><span class="ln">510</span><span class="src">    gx=<span class="tok-num">0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296</span>,</span></div><div class="code-line" data-line="511"><span class="ln">511</span><span class="src">    gy=<span class="tok-num">0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5</span>,</span></div><div class="code-line" data-line="512"><span class="ln">512</span><span class="src">    n=<span class="tok-num">0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551</span>,</span></div><div class="code-line" data-line="513"><span class="ln">513</span><span class="src">    h=<span class="tok-num">1</span>,</span></div><div class="code-line" data-line="514"><span class="ln">514</span><span class="src">)</span></div><div class="code-line" data-line="515"><span class="ln">515</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="516"><span class="ln">516</span><span class="src"><span class="tok-cmt"># --- Small Prime-Order Non-Anomalous Curve for Live ECC Inspector ---</span></span></div><div class="code-line" data-line="517"><span class="ln">517</span><span class="src">EDU_CURVE_97 = <span class="tok-cls">EllipticCurve</span>(</span></div><div class="code-line" data-line="518"><span class="ln">518</span><span class="src">    name=<span class="tok-str">&quot;Edu-97 (y^2 = x^3 + 2x + 14 mod 97)&quot;</span>,</span></div><div class="code-line" data-line="519"><span class="ln">519</span><span class="src">    p=<span class="tok-num">97</span>,</span></div><div class="code-line" data-line="520"><span class="ln">520</span><span class="src">    a=<span class="tok-num">2</span>,</span></div><div class="code-line" data-line="521"><span class="ln">521</span><span class="src">    b=<span class="tok-num">14</span>,</span></div><div class="code-line" data-line="522"><span class="ln">522</span><span class="src">    gx=<span class="tok-num">4</span>,</span></div><div class="code-line" data-line="523"><span class="ln">523</span><span class="src">    gy=<span class="tok-num">38</span>,</span></div><div class="code-line" data-line="524"><span class="ln">524</span><span class="src">    n=<span class="tok-num">101</span>,</span></div><div class="code-line" data-line="525"><span class="ln">525</span><span class="src">    h=<span class="tok-num">1</span>,</span></div><div class="code-line" data-line="526"><span class="ln">526</span><span class="src">)</span></div><div class="code-line" data-line="527"><span class="ln">527</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="528"><span class="ln">528</span><span class="src"><span class="tok-cmt"># --- Small Curves for Baby-Step Giant-Step (BSGS) ECDLP Complexity Demo ---</span></span></div><div class="code-line" data-line="529"><span class="ln">529</span><span class="src">BSGS_CURVES: list[<span class="tok-cls">EllipticCurve</span>] = [</span></div><div class="code-line" data-line="530"><span class="ln">530</span><span class="src">    <span class="tok-cls">EllipticCurve</span>(name=<span class="tok-str">&quot;Toy-10bit (p=1009)&quot;</span>, p=<span class="tok-num">1009</span>, a=<span class="tok-num">2</span>, b=<span class="tok-num">18</span>, gx=<span class="tok-num">1</span>, gy=<span class="tok-num">358</span>, n=<span class="tok-num">263</span>, h=<span class="tok-num">1</span>),</span></div><div class="code-line" data-line="531"><span class="ln">531</span><span class="src">    <span class="tok-cls">EllipticCurve</span>(name=<span class="tok-str">&quot;Toy-14bit (p=16381)&quot;</span>, p=<span class="tok-num">16381</span>, a=<span class="tok-num">2</span>, b=<span class="tok-num">16</span>, gx=<span class="tok-num">2</span>, gy=<span class="tok-num">2202</span>, n=<span class="tok-num">16567</span>, h=<span class="tok-num">1</span>),</span></div><div class="code-line" data-line="532"><span class="ln">532</span><span class="src">    <span class="tok-cls">EllipticCurve</span>(name=<span class="tok-str">&quot;Toy-17bit (p=131071)&quot;</span>, p=<span class="tok-num">131071</span>, a=<span class="tok-num">2</span>, b=<span class="tok-num">8</span>, gx=<span class="tok-num">1</span>, gy=<span class="tok-num">13633</span>, n=<span class="tok-num">65677</span>, h=<span class="tok-num">1</span>),</span></div><div class="code-line" data-line="533"><span class="ln">533</span><span class="src">    <span class="tok-cls">EllipticCurve</span>(name=<span class="tok-str">&quot;Toy-20bit (p=1048573)&quot;</span>, p=<span class="tok-num">1048573</span>, a=<span class="tok-num">2</span>, b=<span class="tok-num">9</span>, gx=<span class="tok-num">1</span>, gy=<span class="tok-num">2048</span>, n=<span class="tok-num">1049603</span>, h=<span class="tok-num">1</span>),</span></div><div class="code-line" data-line="534"><span class="ln">534</span><span class="src">]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Rayhan Agnan Kusuma</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241102</span>
+          <span class="sp-role">Pembicara 1 • ECC Core &amp; Interop</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Arsitektur Modular EllipGuard (Kelompok 1)</div>
+      <div class="formula-box">y² ≡ x³ + ax + b (mod p) — NIST P-256</div>
+      <ul class="concept-list">
+        <li id="r1_intro_arch-b0" class="concept-item">app/crypto/ecc_core.py — Mesin ECC GF(p) Python murni</li><li id="r1_intro_arch-b1" class="concept-item">app/crypto/ecc_stdlib.py — Wrapper OpenSSL &amp; HKDF-SHA256</li><li id="r1_intro_arch-b2" class="concept-item">app/crypto/protocol.py — Authenticated ECDHE + AES-256-GCM</li><li id="r1_intro_arch-b3" class="concept-item">app/server/main.py — REST API &amp; WebSocket /ws/network</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 01 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#r1_intro_arch-code-inner", { y: -85 }, { y: -85, duration: 0.01 }, 0);
+    tl.fromTo("#r1_intro_arch-hl-band", { y: 142, height: 285, opacity: 0 }, { y: 142, height: 285, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#r1_intro_arch-code-inner", { y: -85, duration: 0.85, ease: "power2.inOut" }, 17.2);
+    tl.to("#r1_intro_arch-hl-band", { y: 142, height: 627, duration: 0.65, ease: "power2.inOut" }, 17.2);
+        tl.fromTo("#r1_intro_arch-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#r1_intro_arch-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.45);
+    tl.fromTo("#r1_intro_arch-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 4.45);
+    tl.fromTo("#r1_intro_arch-b3", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 6.45);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["r1_intro_arch"] = tl;
+  </script>
+</template>

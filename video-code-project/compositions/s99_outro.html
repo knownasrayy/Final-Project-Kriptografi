@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #243F81;
+      font-family: "Montserrat", sans-serif;
+      color: #FFFFFF;
+    }
+    .its-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 118px;
+      background: #FFFFFF;
+      border-bottom: 3px solid #FDBB16;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 110px;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .its-logo { height: 58px; width: auto; object-fit: contain; display: block; }
+    .tagline { font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #233F7C; }
+    .body {
+      position: absolute;
+      left: 140px; right: 140px; top: 220px;
+    }
+    .kicker { font-size: 16px; font-weight: 700; color: #FDBB16; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: 58px; font-weight: 700; color: #FFFFFF; margin-bottom: 16px; }
+    .sub { font-size: 22px; color: #D7E5F5; margin-bottom: 44px; }
+    .roster {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .rcard {
+      background: rgba(25, 40, 65, 0.72);
+      border: 1px solid rgba(117, 189, 224, 0.45);
+      border-top: 4px solid #FDBB16;
+      border-radius: 14px; padding: 24px 26px;
+    }
+    .rname { font-size: 22px; font-weight: 700; color: #FFFFFF; }
+    .rnrp { font-family: "JetBrains Mono", monospace; font-size: 16px; color: #75BDE0; margin-top: 6px; }
+    .rrole { font-size: 14px; color: #CBD7E8; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="s99_outro" data-width="1920" data-height="1080">
+    <header class="its-top">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+      <div class="tagline">Advancing Humanity</div>
+    </header>
+    <div id="s99-body" class="body">
+      <div class="kicker">Final Project Kriptografi &bull; Kelompok 1 &bull; TI FTEIC ITS</div>
+      <h1>Terima Kasih &mdash; EllipGuard</h1>
+      <p class="sub">ECDHE + ECDSA-SHA256 (RFC 6979) + HKDF-SHA256 + AES-256-GCM &bull; 14/14 pytest Cross-Verified OpenSSL</p>
+      <div class="roster">
+        <div class="rcard" style="border-top-color:#127BBE;">
+          <div class="rname">Rayhan Agnan Kusuma</div>
+          <div class="rnrp">NRP 5027241102</div>
+          <div class="rrole">Pembicara 1 &bull; ECC Core &amp; Interop</div>
+        </div>
+        <div class="rcard" style="border-top-color:#75BDE0;">
+          <div class="rname">Paundra Pujo Darmawan</div>
+          <div class="rnrp">NRP 5027241008</div>
+          <div class="rrole">Pembicara 2 &bull; Protokol E2EE &amp; AEAD</div>
+        </div>
+        <div class="rcard" style="border-top-color:#12B0A2;">
+          <div class="rname">Binar Najmuddin Mahya</div>
+          <div class="rnrp">NRP 5027241101</div>
+          <div class="rrole">Pembicara 3 &bull; Attack Lab &amp; Benchmark</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s99-body", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s99_outro"] = tl;
+  </script>
+</template>

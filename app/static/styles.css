@@ -1,0 +1,130 @@
+:root {
+  --its-blue-primary: #233F7C;
+  --its-blue-cover: #243F81;
+  --its-blue-action: #127BBE;
+  --its-sky: #75BDE0;
+  --its-gold: #FDBB16;
+  --its-fteic-gold: #FFD700;
+  --its-yellow-crest: #F6EC1D;
+  --its-verified: #12B0A2;
+  --its-danger: #B31E23;
+  --its-ink-dark: #192841;
+  --its-ink-body: #231F20;
+  --surface-app: #F4F7FB;
+  --surface-card: #FFFFFF;
+  --border-subtle: #E6EDF7;
+  --border-strong: #CBD7E8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-app);
+  color: var(--its-ink-body);
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official ITS Top Anchor Bar (Navy + FTEIC Gold) */
+.its-anchor-strip {
+  height: 4px;
+  background: linear-gradient(90deg, var(--its-blue-primary) 0%, var(--its-blue-primary) 82%, var(--its-gold) 82%, var(--its-gold) 100%);
+}
+
+/* Subtle Key Graphic geometric grid (Science: grid, Tech: connecting nodes) */
+.its-keygraphic-bg {
+  background-image:
+    radial-gradient(rgba(18, 123, 190, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(35, 63, 124, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 63, 124, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+}
+
+/* Clean card framing without glow or heavy shadow */
+.eg-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+
+.eg-terminal {
+  background: var(--its-ink-dark);
+  color: #E2ECF7;
+  border-radius: 8px;
+  border: 1px solid #2A3D5F;
+}
+
+/* Custom hairline scrollbars for split-screen panels */
+.eg-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.eg-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.eg-scroll::-webkit-scrollbar-thumb {
+  background: #CBD7E8;
+  border-radius: 3px;
+}
+
+.eg-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9BB0CC;
+}
+
+/* Subtle packet transit indicator */
+@keyframes wireSlide {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(350%);
+    opacity: 0;
+  }
+}
+
+.wire-packet-dot {
+  width: 24%;
+  height: 100%;
+  background: var(--its-blue-action);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.wire-packet-dot.animating {
+  animation: wireSlide 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tab-btn {
+  border-bottom: 2px solid transparent;
+  color: #475569;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.tab-btn:hover {
+  color: var(--its-blue-primary);
+}
+
+.tab-btn.active {
+  color: var(--its-blue-action);
+  border-bottom-color: var(--its-blue-action);
+  font-weight: 600;
+}

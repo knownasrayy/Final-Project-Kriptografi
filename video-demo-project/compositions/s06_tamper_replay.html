@@ -1,0 +1,169 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+    }
+    .cam-viewport { position: absolute; inset: 0; overflow: hidden; }
+    .cam-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .screen-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .hl-danger {
+      position: absolute;
+      border-radius: 10px;
+      border: 3px solid #B31E23;
+      background: rgba(179, 30, 35, 0.06);
+      pointer-events: none;
+    }
+    .cursor-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .alert-pill {
+      position: absolute;
+      left: 100px;
+      top: 112px;
+      background: #FFFFFF;
+      border: 1.5px solid #B31E23;
+      border-left: 6px solid #B31E23;
+      border-radius: 12px;
+      padding: 13px 20px;
+      max-width: 470px;
+      z-index: 30;
+    }
+    .alert-title { font-size: 16px; font-weight: 700; color: #B31E23; margin-bottom: 3px; }
+    .alert-sub { font-size: 13px; font-family: "JetBrains Mono", monospace; color: #231F20; }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #233F7C;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo { height: 34px; width: auto; object-fit: contain; display: block; }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+    .chapter-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #B31E23;
+      z-index: 35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s06_tamper_replay" data-width="1920" data-height="1080">
+    <div class="cam-viewport" data-layout-allow-overflow>
+      <div id="s06-cam" class="cam-stage">
+        <img id="s06-img-06" class="screen-img" src="assets/captures/06_file_sent.png" alt="Sebelum tamper" />
+        <img id="s06-img-07" class="screen-img" src="assets/captures/07_tamper_checked.png" alt="Bit-flip dicentang" />
+        <img id="s06-img-08" class="screen-img" src="assets/captures/08_tamper_blocked.png" alt="Tamper diblokir" />
+        <img id="s06-img-09" class="screen-img" src="assets/captures/09_replay_blocked.png" alt="Replay diblokir" />
+
+        <div id="s06-hl-bob-alert" class="hl-danger" style="left: 1242px; top: 300px; width: 481px; height: 86px;" data-layout-ignore></div>
+
+        <svg id="s06-cursor" class="cursor-svg" viewBox="0 0 24 28" data-layout-ignore>
+          <path d="M2 2 L2 22 L7.5 16.8 L12.2 25.5 L15.4 23.8 L10.6 15.1 L18.5 14.5 Z" fill="#192841" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="s06-pill-tamper" class="alert-pill">
+      <div class="alert-title">Bit-Flip Ciphertext 1-Bit Ditolak!</div>
+      <div class="alert-sub">Tanda tangan ECDSA &amp; Authentication Tag AES-GCM gagal</div>
+    </div>
+
+    <div id="s06-pill-replay" class="alert-pill">
+      <div class="alert-title">Replay Attack Diblokir Otomatis!</div>
+      <div class="alert-sub">Validator seq_no monotonik di dalam Signed AAD</div>
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Paundra Pujo Darmawan</div>
+        <div class="speaker-role">NRP 5027241008 &bull; Pembicara 2</div>
+      </div>
+    </div>
+    <div class="chapter-pill">02 / Uji Tampering &amp; Replay Attack</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s06-img-07", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s06-img-08", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s06-img-09", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s06-hl-bob-alert", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+    // Frame center controls, check Bit-Flip Ciphertext at local 1.73s (global 159.23s)
+    tl.fromTo("#s06-cam", { scale: 1.5, x: -480, y: -90 }, { scale: 1.5, x: -480, y: -90, duration: 0.01 }, 0);
+    tl.fromTo("#s06-cursor", { x: 960, y: 360, scale: 1 }, { x: 1071, y: 333, duration: 0.85, ease: "power2.inOut" }, 0.6);
+    tl.to("#s06-cursor", { scale: 0.84, duration: 0.09 }, 1.63);
+    tl.to("#s06-cursor", { scale: 1, duration: 0.14 }, 1.72);
+    tl.to("#s06-img-07", { opacity: 1, duration: 0.12 }, 1.73);
+
+    // Pan slightly left to Alice Send & trigger Tamper Blocked at local 5.03s (global 162.53s)
+    tl.to("#s06-cam", { scale: 1.4, x: -160, y: -80, duration: 0.8, ease: "power2.inOut" }, 2.6);
+    tl.to("#s06-cursor", { x: 643, y: 345, duration: 1.1, ease: "power2.inOut" }, 2.8);
+    tl.to("#s06-cursor", { scale: 0.84, duration: 0.09 }, 4.5);
+    tl.to("#s06-cursor", { scale: 1, duration: 0.14 }, 4.59);
+    tl.to("#s06-img-08", { opacity: 1, duration: 0.15 }, 4.75);
+
+    // Pan right to Bob crimson DITOLAK alert (5.0s - 9.8s)
+    tl.to("#s06-cam", { scale: 1.58, x: -1113, y: -120, duration: 0.8, ease: "power2.inOut" }, 4.9);
+    tl.to("#s06-hl-bob-alert", { opacity: 1, duration: 0.3 }, 5.4);
+    tl.fromTo("#s06-pill-tamper", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 5.5);
+    tl.to("#s06-pill-tamper", { opacity: 0, duration: 0.25 }, 9.6);
+    tl.to("#s06-hl-bob-alert", { opacity: 0, duration: 0.25 }, 9.6);
+
+    // Pan center to Replay Paket Terakhir at local 11.03s (global 168.53s)
+    tl.to("#s06-cam", { scale: 1.5, x: -480, y: -90, duration: 0.75, ease: "power2.inOut" }, 9.7);
+    tl.to("#s06-cursor", { x: 1125, y: 362, duration: 0.85, ease: "power2.inOut" }, 9.9);
+    tl.to("#s06-cursor", { scale: 0.84, duration: 0.09 }, 10.93);
+    tl.to("#s06-cursor", { scale: 1, duration: 0.14 }, 11.02);
+    tl.to("#s06-img-09", { opacity: 1, duration: 0.15 }, 11.1);
+
+    // Pan right to Replay Attack terdeteksi! (12.2s - 19.5s)
+    tl.to("#s06-cam", { scale: 1.58, x: -1113, y: -120, duration: 0.8, ease: "power2.inOut" }, 12.1);
+    tl.to("#s06-hl-bob-alert", { opacity: 1, duration: 0.3 }, 12.7);
+    tl.fromTo("#s06-pill-replay", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 12.8);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s06_tamper_replay"] = tl;
+  </script>
+</template>

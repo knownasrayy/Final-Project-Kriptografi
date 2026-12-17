@@ -1,0 +1,396 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #233F7C;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #233F7C;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #233F7C;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #233F7C;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #233F7C;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p2_mitm_hkdf" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/ecc_stdlib.py • L77–L99</div>
+        <div class="chap-pill">02 / Authenticated ECDHE &amp; AEAD</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/ecc_stdlib.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="p2_mitm_hkdf-code-inner" class="code-inner">
+          <div id="p2_mitm_hkdf-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="74"><span class="ln"> 74</span><span class="src">        <span class="tok-kw">return</span> <span class="tok-kw">False</span></span></div><div class="code-line" data-line="75"><span class="ln"> 75</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="76"><span class="ln"> 76</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="77"><span class="ln"> 77</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">derive_session_keys</span>(</span></div><div class="code-line" data-line="78"><span class="ln"> 78</span><span class="src">    shared_x: bytes,</span></div><div class="code-line" data-line="79"><span class="ln"> 79</span><span class="src">    session_id: str,</span></div><div class="code-line" data-line="80"><span class="ln"> 80</span><span class="src">    ea_x: bytes,</span></div><div class="code-line" data-line="81"><span class="ln"> 81</span><span class="src">    eb_x: bytes,</span></div><div class="code-line" data-line="82"><span class="ln"> 82</span><span class="src">) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="83"><span class="ln"> 83</span><span class="src">    <span class="tok-str">&quot;&quot;&quot;Derive 256-bit AES-GCM and metadata keys from ECDH shared x via HKDF-SHA256.&quot;&quot;&quot;</span></span></div><div class="code-line" data-line="84"><span class="ln"> 84</span><span class="src">    lo, hi = (ea_x, eb_x) <span class="tok-kw">if</span> ea_x &lt;= eb_x <span class="tok-kw">else</span> (eb_x, ea_x)</span></div><div class="code-line" data-line="85"><span class="ln"> 85</span><span class="src">    salt = hashlib.sha256(session_id.encode(<span class="tok-str">&quot;utf-8&quot;</span>) + lo + hi).digest()</span></div><div class="code-line" data-line="86"><span class="ln"> 86</span><span class="src">    info = <span class="tok-str">b&quot;EllipGuard-v1-SessionKeys&quot;</span></span></div><div class="code-line" data-line="87"><span class="ln"> 87</span><span class="src">    hkdf = HKDF(</span></div><div class="code-line" data-line="88"><span class="ln"> 88</span><span class="src">        algorithm=hashes.SHA256(),</span></div><div class="code-line" data-line="89"><span class="ln"> 89</span><span class="src">        length=<span class="tok-num">64</span>,</span></div><div class="code-line" data-line="90"><span class="ln"> 90</span><span class="src">        salt=salt,</span></div><div class="code-line" data-line="91"><span class="ln"> 91</span><span class="src">        info=info,</span></div><div class="code-line" data-line="92"><span class="ln"> 92</span><span class="src">    )</span></div><div class="code-line" data-line="93"><span class="ln"> 93</span><span class="src">    okm = hkdf.derive(shared_x)</span></div><div class="code-line" data-line="94"><span class="ln"> 94</span><span class="src">    <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="95"><span class="ln"> 95</span><span class="src">        <span class="tok-str">&quot;k_enc&quot;</span>: okm[:<span class="tok-num">32</span>],</span></div><div class="code-line" data-line="96"><span class="ln"> 96</span><span class="src">        <span class="tok-str">&quot;k_meta&quot;</span>: okm[<span class="tok-num">32</span>:],</span></div><div class="code-line" data-line="97"><span class="ln"> 97</span><span class="src">        <span class="tok-str">&quot;salt&quot;</span>: salt,</span></div><div class="code-line" data-line="98"><span class="ln"> 98</span><span class="src">        <span class="tok-str">&quot;info&quot;</span>: info.decode(<span class="tok-str">&quot;utf-8&quot;</span>),</span></div><div class="code-line" data-line="99"><span class="ln"> 99</span><span class="src">    }</span></div><div class="code-line" data-line="100"><span class="ln">100</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="101"><span class="ln">101</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="102"><span class="ln">102</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">aes_gcm_encrypt</span>(key: bytes, plaintext: bytes, aad: bytes) -&gt; tuple[bytes, bytes]:</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Paundra Pujo Darmawan</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241008</span>
+          <span class="sp-role">Pembicara 2 • Protokol E2EE &amp; HKDF</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Proteksi MITM &amp; Penurunan Kunci HKDF-SHA256</div>
+      <div class="formula-box">K_enc (256-bit) = HKDF-SHA256(x_S, salt, info)</div>
+      <ul class="concept-list">
+        <li id="p2_mitm_hkdf-b0" class="concept-item">protocol.py L236: Gagal ECDSA → langsung lempar HandshakeError</li><li id="p2_mitm_hkdf-b1" class="concept-item">protocol.py L253: hmac.compare_digest(x_alice, x_bob)</li><li id="p2_mitm_hkdf-b2" class="concept-item">ecc_stdlib.py L84–L98: Salt deterministik + 64B OKM (k_enc, k_meta)</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 06 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#p2_mitm_hkdf-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#p2_mitm_hkdf-hl-band", { y: 85, height: 285, opacity: 0 }, { y: 85, height: 285, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#p2_mitm_hkdf-code-inner", { y: -0, duration: 0.85, ease: "power2.inOut" }, 12.07);
+    tl.to("#p2_mitm_hkdf-hl-band", { y: 285, height: 456, duration: 0.65, ease: "power2.inOut" }, 12.07);
+        tl.fromTo("#p2_mitm_hkdf-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#p2_mitm_hkdf-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.12);
+    tl.fromTo("#p2_mitm_hkdf-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.78);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["p2_mitm_hkdf"] = tl;
+  </script>
+</template>

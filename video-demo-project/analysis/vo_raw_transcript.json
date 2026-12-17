@@ -1,0 +1,472 @@
+{
+  "vo1_rayhan": {
+    "speaker": "Rayhan",
+    "file": "VO BAGIAN 1 - RAYHAN.wav",
+    "duration_s": 108.846,
+    "silences": [
+      {
+        "start": 0.359,
+        "end": 0.949,
+        "duration": 0.589
+      },
+      {
+        "start": 9.251,
+        "end": 9.734,
+        "duration": 0.483
+      },
+      {
+        "start": 15.202,
+        "end": 15.698,
+        "duration": 0.497
+      },
+      {
+        "start": 17.756,
+        "end": 18.13,
+        "duration": 0.375
+      },
+      {
+        "start": 24.963,
+        "end": 25.426,
+        "duration": 0.463
+      },
+      {
+        "start": 25.426,
+        "end": 26.295,
+        "duration": 0.869
+      },
+      {
+        "start": 31.916,
+        "end": 32.726,
+        "duration": 0.81
+      },
+      {
+        "start": 44.981,
+        "end": 45.539,
+        "duration": 0.558
+      },
+      {
+        "start": 45.539,
+        "end": 46.618,
+        "duration": 1.079
+      },
+      {
+        "start": 52.45,
+        "end": 53.31,
+        "duration": 0.86
+      },
+      {
+        "start": 57.089,
+        "end": 57.957,
+        "duration": 0.867
+      },
+      {
+        "start": 63.504,
+        "end": 63.878,
+        "duration": 0.375
+      },
+      {
+        "start": 66.76,
+        "end": 67.275,
+        "duration": 0.514
+      },
+      {
+        "start": 67.62,
+        "end": 68.57,
+        "duration": 0.95
+      },
+      {
+        "start": 71.357,
+        "end": 72.052,
+        "duration": 0.695
+      },
+      {
+        "start": 75.478,
+        "end": 76.141,
+        "duration": 0.663
+      },
+      {
+        "start": 83.117,
+        "end": 83.488,
+        "duration": 0.372
+      },
+      {
+        "start": 83.571,
+        "end": 84.392,
+        "duration": 0.821
+      },
+      {
+        "start": 87.195,
+        "end": 87.712,
+        "duration": 0.517
+      },
+      {
+        "start": 93.605,
+        "end": 94.249,
+        "duration": 0.644
+      },
+      {
+        "start": 103.059,
+        "end": 103.892,
+        "duration": 0.833
+      },
+      {
+        "start": 106.909,
+        "end": 108.846,
+        "duration": 1.937
+      }
+    ],
+    "full_text": "Assalamualaikum warahmatullahi wabarakatuh, kami dari kelompok satu, tuyepartemen teknologi informasi ITS kelas kriptografi A. Saya, Rehen Akanan Kusuma, bersama Pounder Pujodan Mawan, dan Bina Najburun Yahya. Kami mempersembahkan Elip God, aplikasi pesan dan transfer file end-to-end encrypted berbasis eliktif curve kriptografi atau ECC. Pada jaringan publik, Server Relay tidak selalu terpercaya sehingga Encrypsy biasa tidak cukup. Dengan ECC NES TP-256, kita mendapat keamanan setara 128-bit hanya dengan kunci 256-bit jauh lebih ringkas dibanding RSA 303072. HTC bekerja pada medan prima, berhingga GFP dengan kurva E-quadrat X-Pangat 3 tambah AX plus B mod P. Di sini, kami membangun masin HTC from scratch, menggunakan Python Murni untuk penjublahan, pengganda antitik, dan perkalian skala Rekew KG. pada visualisasi kurva edukasi GF97 ini menghitung KG lewat dobel N8 berjalan sangat cepat. Sedangkan mencari K dari G dan Q adalah masalah isi DLP yang sulit secara komputasi. Untuk membutuhkan akurasi implementasi manual kami, seluruh operasi HEDH dan HEDF, secara komputasi untuk membutuhkan akurasi implementasi manual kami, seluruh operasi HEDH dan HEDSA di uji silang dengan Pustaka Standard Open SSL. Silpi tes menunjukkan 14 pengujian mulai dari hukum, grup, hingga validasi tanda tangan lintas mesin lulus 100%. Demo protokol berikutnya dilanjutkan oleh Poundra.",
+    "chunks": [
+      {
+        "start": 0.0,
+        "end": 67.0,
+        "text": "Assalamualaikum warahmatullahi wabarakatuh, kami dari kelompok satu, tuyepartemen teknologi informasi ITS kelas kriptografi A. Saya, Rehen Akanan Kusuma, bersama Pounder Pujodan Mawan, dan Bina Najburun Yahya. Kami mempersembahkan Elip God, aplikasi pesan dan transfer file end-to-end encrypted berbasis eliktif curve kriptografi atau ECC. Pada jaringan publik, Server Relay tidak selalu terpercaya sehingga Encrypsy biasa tidak cukup. Dengan ECC NES TP-256, kita mendapat keamanan setara 128-bit hanya dengan kunci 256-bit jauh lebih ringkas dibanding RSA 303072. HTC bekerja pada medan prima, berhingga GFP dengan kurva E-quadrat X-Pangat 3 tambah AX plus B mod P. Di sini, kami membangun masin HTC from scratch, menggunakan Python Murni untuk penjublahan, pengganda antitik, dan perkalian skala Rekew KG. pada visualisasi kurva edukasi GF97 ini menghitung KG lewat dobel N8 berjalan sangat cepat."
+      },
+      {
+        "start": 67.0,
+        "end": 87.28,
+        "text": "Sedangkan mencari K dari G dan Q adalah masalah isi DLP yang sulit secara komputasi. Untuk membutuhkan akurasi implementasi manual kami, seluruh operasi HEDH dan HEDF, secara komputasi untuk membutuhkan akurasi implementasi manual kami,"
+      },
+      {
+        "start": 87.28,
+        "end": 93.72,
+        "text": "seluruh operasi HEDH dan HEDSA di uji silang dengan Pustaka Standard Open SSL."
+      },
+      {
+        "start": 93.72,
+        "end": 103.2,
+        "text": "Silpi tes menunjukkan 14 pengujian mulai dari hukum, grup, hingga validasi tanda tangan lintas mesin lulus 100%."
+      },
+      {
+        "start": 103.2,
+        "end": 106.68,
+        "text": "Demo protokol berikutnya dilanjutkan oleh Poundra."
+      }
+    ]
+  },
+  "vo2_paundra": {
+    "speaker": "Paundra",
+    "file": "VO BAGIAN 2 - PAUNDRA.mp3",
+    "duration_s": 90.694,
+    "silences": [
+      {
+        "start": 0.0,
+        "end": 3.1,
+        "duration": 3.1
+      },
+      {
+        "start": 11.202,
+        "end": 11.649,
+        "duration": 0.447
+      },
+      {
+        "start": 15.161,
+        "end": 15.687,
+        "duration": 0.527
+      },
+      {
+        "start": 20.465,
+        "end": 21.256,
+        "duration": 0.791
+      },
+      {
+        "start": 23.649,
+        "end": 24.61,
+        "duration": 0.961
+      },
+      {
+        "start": 25.523,
+        "end": 26.017,
+        "duration": 0.494
+      },
+      {
+        "start": 37.799,
+        "end": 38.85,
+        "duration": 1.051
+      },
+      {
+        "start": 44.27,
+        "end": 44.633,
+        "duration": 0.364
+      },
+      {
+        "start": 50.348,
+        "end": 50.876,
+        "duration": 0.528
+      },
+      {
+        "start": 55.656,
+        "end": 56.28,
+        "duration": 0.623
+      },
+      {
+        "start": 59.628,
+        "end": 60.09,
+        "duration": 0.463
+      },
+      {
+        "start": 67.412,
+        "end": 68.276,
+        "duration": 0.864
+      },
+      {
+        "start": 74.468,
+        "end": 74.818,
+        "duration": 0.351
+      },
+      {
+        "start": 79.224,
+        "end": 79.737,
+        "duration": 0.513
+      },
+      {
+        "start": 82.281,
+        "end": 82.764,
+        "duration": 0.483
+      },
+      {
+        "start": 86.893,
+        "end": 87.365,
+        "duration": 0.472
+      }
+    ],
+    "full_text": "Terima kasih Rehan, saya pohon terakhir akan mendewakan protokol utama ElinGuard pada layout 3 kolom Elis di kiri, network gila di tengah dan bock di kanan Pertama saya klik Start Authenticated HDD-HAE, alis dan bock, itu membuat kunci IP meral baru Untuk Perfect Forward Secreery, lalu menadatangannya dengan HDDS-A Pada live live HDC Inspector, terlihat S alis sama dengan S BOG. Lalu, ke Ordinant X saya diturunkan via HDDF SHA 256. Menjadi kunci KENC 256-bit. Sekarang, alis mengirim pesan ke BOG. Kolem tengah membuktikan Sanford Relay hanya melihat nonce. SIPRTE IS-256 GCM, AD, dan tanda tangan ACDSA tanpa text asli. Di kanan, bok memverifikasi tanda tangan dan tag GCM sebelum mendetripsi pesan, hal yang sama berlaku untuk transfer file ter-encrypsi. File diencrypsi bersama hash SH-256, dan bok memverifikasi kecocokan hasha sebelum mengunduk file utuf. Jika penyadep Malory mengaktifan BitFlip Silver Text untuk mengubah satu bit saja di jaringan, Bob langsung menolak paket karena HDDSA dan Tech GCM-nya gagal. Begitu pula saat replay paket terakhir dihidirkan, fileidatora seg underscore no di dalam AAD langsung memblock ininya. Simulasi lanjutan dan benchmark akan dijeleskan oleh binar.",
+    "chunks": [
+      {
+        "start": 0.0,
+        "end": 87.0,
+        "text": "Terima kasih Rehan, saya pohon terakhir akan mendewakan protokol utama ElinGuard pada layout 3 kolom Elis di kiri, network gila di tengah dan bock di kanan Pertama saya klik Start Authenticated HDD-HAE, alis dan bock, itu membuat kunci IP meral baru Untuk Perfect Forward Secreery, lalu menadatangannya dengan HDDS-A Pada live live HDC Inspector, terlihat S alis sama dengan S BOG. Lalu, ke Ordinant X saya diturunkan via HDDF SHA 256. Menjadi kunci KENC 256-bit. Sekarang, alis mengirim pesan ke BOG. Kolem tengah membuktikan Sanford Relay hanya melihat nonce. SIPRTE IS-256 GCM, AD, dan tanda tangan ACDSA tanpa text asli. Di kanan, bok memverifikasi tanda tangan dan tag GCM sebelum mendetripsi pesan, hal yang sama berlaku untuk transfer file ter-encrypsi. File diencrypsi bersama hash SH-256, dan bok memverifikasi kecocokan hasha sebelum mengunduk file utuf. Jika penyadep Malory mengaktifan BitFlip Silver Text untuk mengubah satu bit saja di jaringan, Bob langsung menolak paket karena HDDSA dan Tech GCM-nya gagal. Begitu pula saat replay paket terakhir dihidirkan, fileidatora seg underscore no di dalam AAD langsung memblock ininya."
+      },
+      {
+        "start": 87.0,
+        "end": 91.0,
+        "text": "Simulasi lanjutan dan benchmark akan dijeleskan oleh binar."
+      }
+    ]
+  },
+  "vo3_binar": {
+    "speaker": "Binar",
+    "file": "VO BAGIAN 3 - BINAR.wav",
+    "duration_s": 135.167,
+    "silences": [
+      {
+        "start": 0.344,
+        "end": 2.048,
+        "duration": 1.704
+      },
+      {
+        "start": 3.093,
+        "end": 4.031,
+        "duration": 0.939
+      },
+      {
+        "start": 7.354,
+        "end": 8.427,
+        "duration": 1.074
+      },
+      {
+        "start": 11.983,
+        "end": 12.597,
+        "duration": 0.614
+      },
+      {
+        "start": 16.596,
+        "end": 17.712,
+        "duration": 1.117
+      },
+      {
+        "start": 19.621,
+        "end": 20.358,
+        "duration": 0.737
+      },
+      {
+        "start": 21.299,
+        "end": 21.792,
+        "duration": 0.493
+      },
+      {
+        "start": 29.568,
+        "end": 30.368,
+        "duration": 0.8
+      },
+      {
+        "start": 35.997,
+        "end": 36.928,
+        "duration": 0.932
+      },
+      {
+        "start": 43.735,
+        "end": 44.749,
+        "duration": 1.014
+      },
+      {
+        "start": 47.088,
+        "end": 47.47,
+        "duration": 0.382
+      },
+      {
+        "start": 50.879,
+        "end": 52.494,
+        "duration": 1.615
+      },
+      {
+        "start": 53.449,
+        "end": 53.983,
+        "duration": 0.534
+      },
+      {
+        "start": 58.505,
+        "end": 58.949,
+        "duration": 0.444
+      },
+      {
+        "start": 62.291,
+        "end": 63.304,
+        "duration": 1.014
+      },
+      {
+        "start": 63.304,
+        "end": 64.009,
+        "duration": 0.705
+      },
+      {
+        "start": 64.546,
+        "end": 64.948,
+        "duration": 0.402
+      },
+      {
+        "start": 68.853,
+        "end": 69.423,
+        "duration": 0.57
+      },
+      {
+        "start": 71.751,
+        "end": 72.188,
+        "duration": 0.437
+      },
+      {
+        "start": 76.374,
+        "end": 77.172,
+        "duration": 0.798
+      },
+      {
+        "start": 81.781,
+        "end": 82.308,
+        "duration": 0.527
+      },
+      {
+        "start": 85.449,
+        "end": 86.284,
+        "duration": 0.835
+      },
+      {
+        "start": 88.359,
+        "end": 88.985,
+        "duration": 0.626
+      },
+      {
+        "start": 90.81,
+        "end": 91.941,
+        "duration": 1.131
+      },
+      {
+        "start": 97.424,
+        "end": 97.863,
+        "duration": 0.439
+      },
+      {
+        "start": 101.507,
+        "end": 101.992,
+        "duration": 0.485
+      },
+      {
+        "start": 104.635,
+        "end": 105.144,
+        "duration": 0.51
+      },
+      {
+        "start": 109.584,
+        "end": 111.34,
+        "duration": 1.756
+      },
+      {
+        "start": 111.343,
+        "end": 111.942,
+        "duration": 0.599
+      },
+      {
+        "start": 118.421,
+        "end": 118.913,
+        "duration": 0.492
+      },
+      {
+        "start": 119.579,
+        "end": 120.038,
+        "duration": 0.459
+      },
+      {
+        "start": 122.478,
+        "end": 123.077,
+        "duration": 0.599
+      },
+      {
+        "start": 124.592,
+        "end": 125.067,
+        "duration": 0.475
+      },
+      {
+        "start": 127.954,
+        "end": 129.947,
+        "duration": 1.993
+      },
+      {
+        "start": 134.065,
+        "end": 135.167,
+        "duration": 1.102
+      }
+    ],
+    "full_text": "Terima kasih, Paudra. Saya, Binar, akan memaparkan security dan attack lab. Pada MITM Attack, HCDH Polos berhasil disadap Melory. Sedangkan authenticated HCDHA langsung memutus koneksi. Pada HCDSA non-serius, kami buktikan secara aljabar bahwa pemakaian ulang non-SK membocorkan kunci private D 100%. Karena itu, moda aman kami memakai RFC6979 Deterministik, simulasi baby step, giant step juga menunjukkan kurvas 10 hingga 20 bit, terpecahkan dalam milih detik. berbeda jauh dari P256 sebesar 2 pangkat 128 operasi. Catatan penting, implementasi Python Murny belum constant time terhadap site channel, sehingga produksi nyata wajib memakai OpenSSL. Terakhir pada Benchmark HHC vs RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA. Terakhir pada benchmark HHC vs RSA 3072 untuk keamanan setara 128-bit pembangkitan kunci HHC hanya sekitar 0,06 mdT. Ribuan kali lebih cepat dari RSA 3072 yang mencapai 1.665 mdT. Sementara operasi saing sekitar 16.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 mencapai 1.665 milih detik, sementara operasi saing sekitar 16 kali lebih cepat. Ukuran kunci publik DER ECC juga hanya 91 byte berbanding 462 byte dan tanda tangannya 64 byte, 6 kali lebih kecil dibanding 384-byte pada RSA. Dengan demikian, Ellipgard berhasil membuktikan penerapan ECC yang tepat untuk menjamin ke rahasiaan, integritas, autentikasi, anti-METMT-M, Perfect Forward Secreasi, Serta Efficiency Computasi dan Bandwidth. Terima kasih atas berhatiannya. Wassalamualaikum warahmatullahi wabarakatuh.",
+    "chunks": [
+      {
+        "start": 0.0,
+        "end": 68.94,
+        "text": "Terima kasih, Paudra. Saya, Binar, akan memaparkan security dan attack lab. Pada MITM Attack, HCDH Polos berhasil disadap Melory. Sedangkan authenticated HCDHA langsung memutus koneksi. Pada HCDSA non-serius, kami buktikan secara aljabar bahwa pemakaian ulang non-SK membocorkan kunci private D 100%. Karena itu, moda aman kami memakai RFC6979 Deterministik, simulasi baby step, giant step juga menunjukkan kurvas 10 hingga 20 bit, terpecahkan dalam milih detik. berbeda jauh dari P256 sebesar 2 pangkat 128 operasi. Catatan penting, implementasi Python Murny belum constant time terhadap site channel, sehingga produksi nyata wajib memakai OpenSSL. Terakhir pada Benchmark HHC vs RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3072 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA 3070 untuk Amar-Ajumat RSA. Terakhir pada benchmark HHC vs RSA 3072"
+      },
+      {
+        "start": 69.44,
+        "end": 76.52,
+        "text": "untuk keamanan setara 128-bit pembangkitan kunci HHC hanya sekitar 0,06 mdT."
+      },
+      {
+        "start": 77.18,
+        "end": 81.82,
+        "text": "Ribuan kali lebih cepat dari RSA 3072"
+      },
+      {
+        "start": 82.32,
+        "end": 91.0,
+        "text": "yang mencapai 1.665 mdT. Sementara operasi saing sekitar 16.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 mencapai 1.665 milih detik, sementara operasi saing sekitar 16 kali lebih cepat."
+      },
+      {
+        "start": 92.0,
+        "end": 125.06,
+        "text": "Ukuran kunci publik DER ECC juga hanya 91 byte berbanding 462 byte dan tanda tangannya 64 byte, 6 kali lebih kecil dibanding 384-byte pada RSA. Dengan demikian, Ellipgard berhasil membuktikan penerapan ECC yang tepat untuk menjamin ke rahasiaan, integritas, autentikasi, anti-METMT-M, Perfect Forward Secreasi,"
+      },
+      {
+        "start": 128.06,
+        "end": 129.94,
+        "text": "Serta Efficiency Computasi dan Bandwidth."
+      },
+      {
+        "start": 131.44,
+        "end": 131.68,
+        "text": "Terima kasih atas berhatiannya."
+      },
+      {
+        "start": 134.16,
+        "end": null,
+        "text": "Wassalamualaikum warahmatullahi wabarakatuh."
+      }
+    ]
+  }
+}

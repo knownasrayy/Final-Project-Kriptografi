@@ -1,0 +1,396 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #127BBE;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #127BBE;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #127BBE;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #127BBE;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #127BBE;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #127BBE;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="r3_rfc6979_ecdsa" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/ecc_core.py • L341–L416</div>
+        <div class="chap-pill">01 / ECC Core &amp; Cross-Verification</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/ecc_core.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="r3_rfc6979_ecdsa-code-inner" class="code-inner">
+          <div id="r3_rfc6979_ecdsa-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="341"><span class="ln">341</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">rfc6979_generate_k</span>(curve: <span class="tok-cls">EllipticCurve</span>, private_key: int, msg_hash: bytes) -&gt; int:</span></div><div class="code-line" data-line="342"><span class="ln">342</span><span class="src">    <span class="tok-str">&quot;&quot;&quot;Generate deterministic ECDSA nonce k per RFC 6979 Section 3.2 using HMAC-SHA256.&quot;&quot;&quot;</span></span></div><div class="code-line" data-line="343"><span class="ln">343</span><span class="src">    q = curve.n</span></div><div class="code-line" data-line="344"><span class="ln">344</span><span class="src">    qlen = q.bit_length()</span></div><div class="code-line" data-line="345"><span class="ln">345</span><span class="src">    rlen = curve.scalar_byte_len</span></div><div class="code-line" data-line="346"><span class="ln">346</span><span class="src">    x_octets = _int2octets(private_key, rlen)</span></div><div class="code-line" data-line="347"><span class="ln">347</span><span class="src">    h1_octets = _bits2octets(msg_hash, curve)</span></div><div class="code-line" data-line="348"><span class="ln">348</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="349"><span class="ln">349</span><span class="src">    v = <span class="tok-str">b&quot;\x01&quot;</span> * <span class="tok-num">32</span></span></div><div class="code-line" data-line="350"><span class="ln">350</span><span class="src">    k = <span class="tok-str">b&quot;\x00&quot;</span> * <span class="tok-num">32</span></span></div><div class="code-line" data-line="351"><span class="ln">351</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="352"><span class="ln">352</span><span class="src">    k = hmac.new(k, v + <span class="tok-str">b&quot;\x00&quot;</span> + x_octets + h1_octets, hashlib.sha256).digest()</span></div><div class="code-line" data-line="353"><span class="ln">353</span><span class="src">    v = hmac.new(k, v, hashlib.sha256).digest()</span></div><div class="code-line" data-line="354"><span class="ln">354</span><span class="src">    k = hmac.new(k, v + <span class="tok-str">b&quot;\x01&quot;</span> + x_octets + h1_octets, hashlib.sha256).digest()</span></div><div class="code-line" data-line="355"><span class="ln">355</span><span class="src">    v = hmac.new(k, v, hashlib.sha256).digest()</span></div><div class="code-line" data-line="356"><span class="ln">356</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="357"><span class="ln">357</span><span class="src">    <span class="tok-kw">while</span> <span class="tok-kw">True</span>:</span></div><div class="code-line" data-line="358"><span class="ln">358</span><span class="src">        t = <span class="tok-str">b&quot;&quot;</span></span></div><div class="code-line" data-line="359"><span class="ln">359</span><span class="src">        <span class="tok-kw">while</span> len(t) &lt; rlen:</span></div><div class="code-line" data-line="360"><span class="ln">360</span><span class="src">            v = hmac.new(k, v, hashlib.sha256).digest()</span></div><div class="code-line" data-line="361"><span class="ln">361</span><span class="src">            t += v</span></div><div class="code-line" data-line="362"><span class="ln">362</span><span class="src">        candidate = _bits2int(t, qlen)</span></div><div class="code-line" data-line="363"><span class="ln">363</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-num">1</span> &lt;= candidate &lt; q:</span></div><div class="code-line" data-line="364"><span class="ln">364</span><span class="src">            <span class="tok-kw">return</span> candidate</span></div><div class="code-line" data-line="365"><span class="ln">365</span><span class="src">        k = hmac.new(k, v + <span class="tok-str">b&quot;\x00&quot;</span>, hashlib.sha256).digest()</span></div><div class="code-line" data-line="366"><span class="ln">366</span><span class="src">        v = hmac.new(k, v, hashlib.sha256).digest()</span></div><div class="code-line" data-line="367"><span class="ln">367</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="368"><span class="ln">368</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="369"><span class="ln">369</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">_hash_message_int</span>(curve: <span class="tok-cls">EllipticCurve</span>, message: bytes) -&gt; tuple[bytes, int]:</span></div><div class="code-line" data-line="370"><span class="ln">370</span><span class="src">    digest = hashlib.sha256(message).digest()</span></div><div class="code-line" data-line="371"><span class="ln">371</span><span class="src">    z = _bits2int(digest, curve.n.bit_length()) % curve.n</span></div><div class="code-line" data-line="372"><span class="ln">372</span><span class="src">    <span class="tok-kw">return</span> digest, z</span></div><div class="code-line" data-line="373"><span class="ln">373</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="374"><span class="ln">374</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="375"><span class="ln">375</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">ecdsa_sign</span>(</span></div><div class="code-line" data-line="376"><span class="ln">376</span><span class="src">    curve: <span class="tok-cls">EllipticCurve</span>,</span></div><div class="code-line" data-line="377"><span class="ln">377</span><span class="src">    private_key: int,</span></div><div class="code-line" data-line="378"><span class="ln">378</span><span class="src">    message: bytes,</span></div><div class="code-line" data-line="379"><span class="ln">379</span><span class="src">    deterministic: bool = <span class="tok-kw">True</span>,</span></div><div class="code-line" data-line="380"><span class="ln">380</span><span class="src">    fixed_k: int | <span class="tok-kw">None</span> = <span class="tok-kw">None</span>,</span></div><div class="code-line" data-line="381"><span class="ln">381</span><span class="src">) -&gt; tuple[int, int]:</span></div><div class="code-line" data-line="382"><span class="ln">382</span><span class="src">    <span class="tok-str">&quot;&quot;</span>&quot;<span class="tok-cls">Sign</span> `message` using ECDSA over SHA-<span class="tok-num">256</span>.</span></div><div class="code-line" data-line="383"><span class="ln">383</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="384"><span class="ln">384</span><span class="src">    <span class="tok-cls">When</span> `fixed_k` <span class="tok-kw">is</span> <span class="tok-kw">None</span>, normalizes `s` to low-S (s &lt;= n // <span class="tok-num">2</span>) to prevent</span></div><div class="code-line" data-line="385"><span class="ln">385</span><span class="src">    signature malleability. `fixed_k` <span class="tok-kw">is</span> supported strictly <span class="tok-kw">for</span> the educational</span></div><div class="code-line" data-line="386"><span class="ln">386</span><span class="src">    ECDSA <span class="tok-cls">Nonce</span> <span class="tok-cls">Reuse</span> <span class="tok-cls">Attack</span> simulation.</span></div><div class="code-line" data-line="387"><span class="ln">387</span><span class="src">    <span class="tok-str">&quot;&quot;</span>&quot;</span></div><div class="code-line" data-line="388"><span class="ln">388</span><span class="src">    <span class="tok-kw">if</span> <span class="tok-kw">not</span> (<span class="tok-num">1</span> &lt;= private_key &lt; curve.n):</span></div><div class="code-line" data-line="389"><span class="ln">389</span><span class="src">        <span class="tok-kw">raise</span> <span class="tok-cls">ValueError</span>(<span class="tok-str">&quot;Private key out of range [1, n-1].&quot;</span>)</span></div><div class="code-line" data-line="390"><span class="ln">390</span><span class="src">    digest, z = _hash_message_int(curve, message)</span></div><div class="code-line" data-line="391"><span class="ln">391</span><span class="src">    n = curve.n</span></div><div class="code-line" data-line="392"><span class="ln">392</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="393"><span class="ln">393</span><span class="src">    <span class="tok-kw">while</span> <span class="tok-kw">True</span>:</span></div><div class="code-line" data-line="394"><span class="ln">394</span><span class="src">        <span class="tok-kw">if</span> fixed_k <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="395"><span class="ln">395</span><span class="src">            k = fixed_k</span></div><div class="code-line" data-line="396"><span class="ln">396</span><span class="src">        <span class="tok-kw">elif</span> deterministic:</span></div><div class="code-line" data-line="397"><span class="ln">397</span><span class="src">            k = rfc6979_generate_k(curve, private_key, digest)</span></div><div class="code-line" data-line="398"><span class="ln">398</span><span class="src">        <span class="tok-kw">else</span>:</span></div><div class="code-line" data-line="399"><span class="ln">399</span><span class="src">            k = secrets.randbelow(n - <span class="tok-num">1</span>) + <span class="tok-num">1</span></span></div><div class="code-line" data-line="400"><span class="ln">400</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="401"><span class="ln">401</span><span class="src">        r_point, _ = scalar_mul(k, curve.G, trace=<span class="tok-kw">False</span>)</span></div><div class="code-line" data-line="402"><span class="ln">402</span><span class="src">        r = r_point.x % n</span></div><div class="code-line" data-line="403"><span class="ln">403</span><span class="src">        <span class="tok-kw">if</span> r == <span class="tok-num">0</span>:</span></div><div class="code-line" data-line="404"><span class="ln">404</span><span class="src">            <span class="tok-kw">if</span> fixed_k <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="405"><span class="ln">405</span><span class="src">                <span class="tok-kw">raise</span> <span class="tok-cls">ValueError</span>(<span class="tok-str">&quot;Provided fixed_k yields r == 0.&quot;</span>)</span></div><div class="code-line" data-line="406"><span class="ln">406</span><span class="src">            <span class="tok-kw">continue</span></span></div><div class="code-line" data-line="407"><span class="ln">407</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="408"><span class="ln">408</span><span class="src">        s = (mod_inv(k, n) * (z + r * private_key)) % n</span></div><div class="code-line" data-line="409"><span class="ln">409</span><span class="src">        <span class="tok-kw">if</span> s == <span class="tok-num">0</span>:</span></div><div class="code-line" data-line="410"><span class="ln">410</span><span class="src">            <span class="tok-kw">if</span> fixed_k <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="411"><span class="ln">411</span><span class="src">                <span class="tok-kw">raise</span> <span class="tok-cls">ValueError</span>(<span class="tok-str">&quot;Provided fixed_k yields s == 0.&quot;</span>)</span></div><div class="code-line" data-line="412"><span class="ln">412</span><span class="src">            <span class="tok-kw">continue</span></span></div><div class="code-line" data-line="413"><span class="ln">413</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="414"><span class="ln">414</span><span class="src">        <span class="tok-kw">if</span> fixed_k <span class="tok-kw">is</span> <span class="tok-kw">None</span> <span class="tok-kw">and</span> s &gt; n // <span class="tok-num">2</span>:</span></div><div class="code-line" data-line="415"><span class="ln">415</span><span class="src">            s = n - s</span></div><div class="code-line" data-line="416"><span class="ln">416</span><span class="src">        <span class="tok-kw">return</span> r, s</span></div><div class="code-line" data-line="417"><span class="ln">417</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Rayhan Agnan Kusuma</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241102</span>
+          <span class="sp-role">Pembicara 1 • ECC Core &amp; Interop</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">ECDSA Deterministik (RFC 6979) &amp; Low-S</div>
+      <div class="formula-box">k = HMAC-SHA256(d, H(m)) | s ≤ n // 2</div>
+      <ul class="concept-list">
+        <li id="r3_rfc6979_ecdsa-b0" class="concept-item">L341–L366: rfc6979_generate_k() anti cacat RNG / nonce reuse</li><li id="r3_rfc6979_ecdsa-b1" class="concept-item">L375–L416: ecdsa_sign() menghitung (r, s) dengan k deterministik</li><li id="r3_rfc6979_ecdsa-b2" class="concept-item">L414–L415: Normalisasi Low-S cegah signature malleability</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 03 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#r3_rfc6979_ecdsa-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#r3_rfc6979_ecdsa-hl-band", { y: 0, height: 741, opacity: 0 }, { y: 0, height: 741, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#r3_rfc6979_ecdsa-code-inner", { y: -940, duration: 0.85, ease: "power2.inOut" }, 8.38);
+    tl.to("#r3_rfc6979_ecdsa-hl-band", { y: 969, height: 1197, duration: 0.65, ease: "power2.inOut" }, 8.38);
+        tl.fromTo("#r3_rfc6979_ecdsa-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#r3_rfc6979_ecdsa-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.1);
+    tl.fromTo("#r3_rfc6979_ecdsa-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.75);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["r3_rfc6979_ecdsa"] = tl;
+  </script>
+</template>

@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 120px;
+      background: #FFFFFF;
+      border-bottom: 2px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 110px;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .its-logo { height: 62px; width: auto; object-fit: contain; display: block; }
+    .kicker { font-size: 14px; font-weight: 700; color: #127BBE; letter-spacing: 0.06em; text-transform: uppercase; }
+    .sub-inst { font-size: 17px; font-weight: 600; color: #233F7C; margin-top: 3px; }
+    .card {
+      position: absolute;
+      left: 140px; top: 190px; width: 1640px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 6px solid #243F81;
+      border-radius: 18px;
+      padding: 52px 62px;
+    }
+    .badge {
+      display: inline-block;
+      background: #233F7C; color: #FFFFFF;
+      font-size: 16px; font-weight: 700;
+      padding: 8px 18px; border-radius: 8px;
+      border-left: 5px solid #FDBB16;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 68px; font-weight: 700; color: #233F7C; line-height: 1.1; }
+    .accent { color: #127BBE; }
+    .desc { font-size: 24px; color: #475569; margin-top: 14px; line-height: 1.4; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
+    .mcard {
+      background: #F4F7FB; border: 1px solid #CBD7E8;
+      border-left: 6px solid #127BBE; border-radius: 12px; padding: 18px 22px;
+    }
+    .mname { font-size: 21px; font-weight: 700; color: #192841; }
+    .mnrp { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; color: #233F7C; margin-top: 6px; }
+    .mrole { font-size: 14px; color: #475569; margin-top: 4px; }
+  </style>
+  <div id="root" data-composition-id="s00_intro" data-width="1920" data-height="1080">
+    <header class="its-top">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+      <div style="text-align:right;">
+        <div class="kicker">Final Project Kriptografi &bull; Kelas A</div>
+        <div class="sub-inst">Departemen Teknologi Informasi &bull; FTEIC ITS</div>
+      </div>
+    </header>
+    <div id="s00-card" class="card">
+      <div class="badge">KELOMPOK 1 &bull; BEDAH DETAIL SOURCE CODE ECC</div>
+      <h1>Ellip<span class="accent">Guard</span> Code Walkthrough</h1>
+      <p class="desc">Bedah implementasi ECC NIST P-256: <code>ecc_core.py</code>, <code>test_interop.py</code>, <code>protocol.py</code>, <code>ecc_stdlib.py</code>, <code>attacks.py</code> &amp; <code>benchmark.py</code>.</p>
+      <div class="grid">
+        <div class="mcard" style="border-left-color:#127BBE;">
+          <div class="mname">Rayhan Agnan Kusuma</div>
+          <div class="mnrp">NRP 5027241102</div>
+          <div class="mrole">ECC Core GF(p), RFC 6979 &amp; Interop</div>
+        </div>
+        <div class="mcard" style="border-left-color:#233F7C;">
+          <div class="mname">Paundra Pujo Darmawan</div>
+          <div class="mnrp">NRP 5027241008</div>
+          <div class="mrole">Authenticated ECDHE, HKDF &amp; AEAD</div>
+        </div>
+        <div class="mcard" style="border-left-color:#12B0A2;">
+          <div class="mname">Binar Najmuddin Mahya</div>
+          <div class="mnrp">NRP 5027241101</div>
+          <div class="mrole">Attack Lab, BSGS, Benchmark &amp; OpenSSL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s00-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.08);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s00_intro"] = tl;
+  </script>
+</template>

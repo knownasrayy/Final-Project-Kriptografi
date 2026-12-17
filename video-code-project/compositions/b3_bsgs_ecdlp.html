@@ -1,0 +1,396 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #12B0A2;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #12B0A2;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #12B0A2;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #12B0A2;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #12B0A2;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #12B0A2;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="b3_bsgs_ecdlp" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/attacks.py • L250–L292</div>
+        <div class="chap-pill">03 / Attack Lab, Benchmark &amp; OpenSSL</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/attacks.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="b3_bsgs_ecdlp-code-inner" class="code-inner">
+          <div id="b3_bsgs_ecdlp-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="250"><span class="ln">250</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">_solve_bsgs</span>(curve_idx: int, target_d: int | <span class="tok-kw">None</span> = <span class="tok-kw">None</span>) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="251"><span class="ln">251</span><span class="src">    curve = BSGS_CURVES[curve_idx]</span></div><div class="code-line" data-line="252"><span class="ln">252</span><span class="src">    <span class="tok-kw">if</span> target_d <span class="tok-kw">is</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="253"><span class="ln">253</span><span class="src">        target_d = secrets.randbelow(curve.n - <span class="tok-num">2</span>) + <span class="tok-num">2</span></span></div><div class="code-line" data-line="254"><span class="ln">254</span><span class="src">    q_point = target_d * curve.G</span></div><div class="code-line" data-line="255"><span class="ln">255</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="256"><span class="ln">256</span><span class="src">    t0 = time.perf_counter()</span></div><div class="code-line" data-line="257"><span class="ln">257</span><span class="src">    m = math.isqrt(curve.n) + <span class="tok-num">1</span></span></div><div class="code-line" data-line="258"><span class="ln">258</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="259"><span class="ln">259</span><span class="src">    <span class="tok-cmt"># Baby steps: j*G -&gt; j for j in [0, m)</span></span></div><div class="code-line" data-line="260"><span class="ln">260</span><span class="src">    baby: dict[tuple[int, int] | <span class="tok-kw">None</span>, int] = {}</span></div><div class="code-line" data-line="261"><span class="ln">261</span><span class="src">    cur = curve.infinity</span></div><div class="code-line" data-line="262"><span class="ln">262</span><span class="src">    <span class="tok-kw">for</span> j <span class="tok-kw">in</span> range(m):</span></div><div class="code-line" data-line="263"><span class="ln">263</span><span class="src">        key = <span class="tok-kw">None</span> <span class="tok-kw">if</span> cur.is_infinity <span class="tok-kw">else</span> (cur.x, cur.y)</span></div><div class="code-line" data-line="264"><span class="ln">264</span><span class="src">        <span class="tok-kw">if</span> key <span class="tok-kw">not</span> <span class="tok-kw">in</span> baby:</span></div><div class="code-line" data-line="265"><span class="ln">265</span><span class="src">            baby[key] = j</span></div><div class="code-line" data-line="266"><span class="ln">266</span><span class="src">        cur = cur + curve.G</span></div><div class="code-line" data-line="267"><span class="ln">267</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="268"><span class="ln">268</span><span class="src">    <span class="tok-cmt"># Giant steps: Q - i*(m*G)</span></span></div><div class="code-line" data-line="269"><span class="ln">269</span><span class="src">    m_g = m * curve.G</span></div><div class="code-line" data-line="270"><span class="ln">270</span><span class="src">    gamma = q_point</span></div><div class="code-line" data-line="271"><span class="ln">271</span><span class="src">    found_d: int | <span class="tok-kw">None</span> = <span class="tok-kw">None</span></span></div><div class="code-line" data-line="272"><span class="ln">272</span><span class="src">    giant_steps = <span class="tok-num">0</span></span></div><div class="code-line" data-line="273"><span class="ln">273</span><span class="src">    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> range(m + <span class="tok-num">1</span>):</span></div><div class="code-line" data-line="274"><span class="ln">274</span><span class="src">        giant_steps += <span class="tok-num">1</span></span></div><div class="code-line" data-line="275"><span class="ln">275</span><span class="src">        g_key = <span class="tok-kw">None</span> <span class="tok-kw">if</span> gamma.is_infinity <span class="tok-kw">else</span> (gamma.x, gamma.y)</span></div><div class="code-line" data-line="276"><span class="ln">276</span><span class="src">        <span class="tok-kw">if</span> g_key <span class="tok-kw">in</span> baby:</span></div><div class="code-line" data-line="277"><span class="ln">277</span><span class="src">            found_d = (i * m + baby[g_key]) % curve.n</span></div><div class="code-line" data-line="278"><span class="ln">278</span><span class="src">            <span class="tok-kw">break</span></span></div><div class="code-line" data-line="279"><span class="ln">279</span><span class="src">        gamma = gamma - m_g</span></div><div class="code-line" data-line="280"><span class="ln">280</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="281"><span class="ln">281</span><span class="src">    elapsed_ms = round((time.perf_counter() - t0) * <span class="tok-num">1000.0</span>, <span class="tok-num">3</span>)</span></div><div class="code-line" data-line="282"><span class="ln">282</span><span class="src">    <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="283"><span class="ln">283</span><span class="src">        <span class="tok-str">&quot;curve&quot;</span>: curve.name,</span></div><div class="code-line" data-line="284"><span class="ln">284</span><span class="src">        <span class="tok-str">&quot;bits&quot;</span>: curve.p.bit_length(),</span></div><div class="code-line" data-line="285"><span class="ln">285</span><span class="src">        <span class="tok-str">&quot;p&quot;</span>: curve.p,</span></div><div class="code-line" data-line="286"><span class="ln">286</span><span class="src">        <span class="tok-str">&quot;order_n&quot;</span>: curve.n,</span></div><div class="code-line" data-line="287"><span class="ln">287</span><span class="src">        <span class="tok-str">&quot;target_d&quot;</span>: target_d,</span></div><div class="code-line" data-line="288"><span class="ln">288</span><span class="src">        <span class="tok-str">&quot;recovered_d&quot;</span>: found_d,</span></div><div class="code-line" data-line="289"><span class="ln">289</span><span class="src">        <span class="tok-str">&quot;solved&quot;</span>: found_d == target_d,</span></div><div class="code-line" data-line="290"><span class="ln">290</span><span class="src">        <span class="tok-str">&quot;steps_taken&quot;</span>: m + giant_steps,</span></div><div class="code-line" data-line="291"><span class="ln">291</span><span class="src">        <span class="tok-str">&quot;elapsed_ms&quot;</span>: elapsed_ms,</span></div><div class="code-line" data-line="292"><span class="ln">292</span><span class="src">    }</span></div><div class="code-line" data-line="293"><span class="ln">293</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="294"><span class="ln">294</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="295"><span class="ln">295</span><span class="src"><span class="tok-kw">def</span> <span class="tok-fn">sim_bsgs_ecdlp</span>() -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="296"><span class="ln">296</span><span class="src">    <span class="tok-str">&quot;&quot;&quot;Measure Baby-Step Giant-Step ECDLP runtime growth across 10-20 bit curves.&quot;&quot;&quot;</span></span></div><div class="code-line" data-line="297"><span class="ln">297</span><span class="src">    runs = [_solve_bsgs(i) <span class="tok-kw">for</span> i <span class="tok-kw">in</span> range(len(BSGS_CURVES))]</span></div><div class="code-line" data-line="298"><span class="ln">298</span><span class="src">    all_solved = all(r[<span class="tok-str">&quot;solved&quot;</span>] <span class="tok-kw">for</span> r <span class="tok-kw">in</span> runs)</span></div><div class="code-line" data-line="299"><span class="ln">299</span><span class="src">    <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="300"><span class="ln">300</span><span class="src">        <span class="tok-str">&quot;id&quot;</span>: <span class="tok-str">&quot;bsgs_ecdlp&quot;</span>,</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Binar Najmuddin Mahya</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241101</span>
+          <span class="sp-role">Pembicara 3 • Attack Lab &amp; Benchmark</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Kompleksitas ECDLP (Baby-Step Giant-Step)</div>
+      <div class="formula-box">O(√n) ≈ O(2^(b/2)) | NIST P-256 ≈ 2¹²⁸ operasi</div>
+      <ul class="concept-list">
+        <li id="b3_bsgs_ecdlp-b0" class="concept-item">L260–L266: Baby steps — simpan tabel j·G untuk j ∈ [0, m)</li><li id="b3_bsgs_ecdlp-b1" class="concept-item">L269–L279: Giant steps — cari Q − i·(mG) di tabel → pulihkan d</li><li id="b3_bsgs_ecdlp-b2" class="concept-item">Kurva 10–20 bit: &lt; 6 ms vs NIST P-256 ~3.4 × 10³⁸ operasi (mustahil)</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 12 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#b3_bsgs_ecdlp-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#b3_bsgs_ecdlp-hl-band", { y: 0, height: 513, opacity: 0 }, { y: 0, height: 513, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#b3_bsgs_ecdlp-code-inner", { y: -114, duration: 0.85, ease: "power2.inOut" }, 9.33);
+    tl.to("#b3_bsgs_ecdlp-hl-band", { y: 513, height: 427, duration: 0.65, ease: "power2.inOut" }, 9.33);
+        tl.fromTo("#b3_bsgs_ecdlp-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#b3_bsgs_ecdlp-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.12);
+    tl.fromTo("#b3_bsgs_ecdlp-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.78);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["b3_bsgs_ecdlp"] = tl;
+  </script>
+</template>

@@ -1,0 +1,396 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #233F7C;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #233F7C;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #233F7C;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #233F7C;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #233F7C;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p3_envelope_aad" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/protocol.py • L304–L347</div>
+        <div class="chap-pill">02 / Authenticated ECDHE &amp; AEAD</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/protocol.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="p3_envelope_aad-code-inner" class="code-inner">
+          <div id="p3_envelope_aad-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="304"><span class="ln">304</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">_build_envelope</span>(</span></div><div class="code-line" data-line="305"><span class="ln">305</span><span class="src">        <span class="tok-kw">self</span>,</span></div><div class="code-line" data-line="306"><span class="ln">306</span><span class="src">        sender_id: str,</span></div><div class="code-line" data-line="307"><span class="ln">307</span><span class="src">        msg_type: <span class="tok-cls">Literal</span>[<span class="tok-str">&quot;chat&quot;</span>, <span class="tok-str">&quot;file&quot;</span>],</span></div><div class="code-line" data-line="308"><span class="ln">308</span><span class="src">        plaintext: bytes,</span></div><div class="code-line" data-line="309"><span class="ln">309</span><span class="src">    ) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="310"><span class="ln">310</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.session <span class="tok-kw">is</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="311"><span class="ln">311</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">SessionNotEstablishedError</span>(</span></div><div class="code-line" data-line="312"><span class="ln">312</span><span class="src">                <span class="tok-str">&quot;Sesi ECDHE belum dibuat. Jalankan handshake terlebih dahulu.&quot;</span></span></div><div class="code-line" data-line="313"><span class="ln">313</span><span class="src">            )</span></div><div class="code-line" data-line="314"><span class="ln">314</span><span class="src">        <span class="tok-kw">if</span> sender_id <span class="tok-kw">not</span> <span class="tok-kw">in</span> (<span class="tok-str">&quot;alice&quot;</span>, <span class="tok-str">&quot;bob&quot;</span>):</span></div><div class="code-line" data-line="315"><span class="ln">315</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">ValueError</span>(<span class="tok-str">&quot;sender_id harus &#x27;alice&#x27; atau &#x27;bob&#x27;.&quot;</span>)</span></div><div class="code-line" data-line="316"><span class="ln">316</span><span class="src">        receiver_id = <span class="tok-str">&quot;bob&quot;</span> <span class="tok-kw">if</span> sender_id == <span class="tok-str">&quot;alice&quot;</span> <span class="tok-kw">else</span> <span class="tok-str">&quot;alice&quot;</span></span></div><div class="code-line" data-line="317"><span class="ln">317</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="318"><span class="ln">318</span><span class="src">        seq_no = <span class="tok-kw">self</span>.session.next_seq_by_sender[sender_id]</span></div><div class="code-line" data-line="319"><span class="ln">319</span><span class="src">        <span class="tok-kw">self</span>.session.next_seq_by_sender[sender_id] += <span class="tok-num">1</span></span></div><div class="code-line" data-line="320"><span class="ln">320</span><span class="src">        timestamp = int(time.time())</span></div><div class="code-line" data-line="321"><span class="ln">321</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="322"><span class="ln">322</span><span class="src">        aad = _canonical_aad(</span></div><div class="code-line" data-line="323"><span class="ln">323</span><span class="src">            version=<span class="tok-str">&quot;1.0&quot;</span>,</span></div><div class="code-line" data-line="324"><span class="ln">324</span><span class="src">            msg_type=msg_type,</span></div><div class="code-line" data-line="325"><span class="ln">325</span><span class="src">            session_id=<span class="tok-kw">self</span>.session.session_id,</span></div><div class="code-line" data-line="326"><span class="ln">326</span><span class="src">            sender_id=sender_id,</span></div><div class="code-line" data-line="327"><span class="ln">327</span><span class="src">            receiver_id=receiver_id,</span></div><div class="code-line" data-line="328"><span class="ln">328</span><span class="src">            seq_no=seq_no,</span></div><div class="code-line" data-line="329"><span class="ln">329</span><span class="src">            timestamp=timestamp,</span></div><div class="code-line" data-line="330"><span class="ln">330</span><span class="src">        )</span></div><div class="code-line" data-line="331"><span class="ln">331</span><span class="src">        nonce, ciphertext = aes_gcm_encrypt(<span class="tok-kw">self</span>.session.k_enc, plaintext, aad)</span></div><div class="code-line" data-line="332"><span class="ln">332</span><span class="src">        digest = _sig_digest(aad, nonce, ciphertext)</span></div><div class="code-line" data-line="333"><span class="ln">333</span><span class="src">        r, s = <span class="tok-kw">self</span>._sign(<span class="tok-kw">self</span>.session.engine, <span class="tok-kw">self</span>.identities[sender_id].priv_d, digest)</span></div><div class="code-line" data-line="334"><span class="ln">334</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="335"><span class="ln">335</span><span class="src">        <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="336"><span class="ln">336</span><span class="src">            <span class="tok-str">&quot;version&quot;</span>: <span class="tok-str">&quot;1.0&quot;</span>,</span></div><div class="code-line" data-line="337"><span class="ln">337</span><span class="src">            <span class="tok-str">&quot;type&quot;</span>: msg_type,</span></div><div class="code-line" data-line="338"><span class="ln">338</span><span class="src">            <span class="tok-str">&quot;session_id&quot;</span>: <span class="tok-kw">self</span>.session.session_id,</span></div><div class="code-line" data-line="339"><span class="ln">339</span><span class="src">            <span class="tok-str">&quot;sender_id&quot;</span>: sender_id,</span></div><div class="code-line" data-line="340"><span class="ln">340</span><span class="src">            <span class="tok-str">&quot;receiver_id&quot;</span>: receiver_id,</span></div><div class="code-line" data-line="341"><span class="ln">341</span><span class="src">            <span class="tok-str">&quot;seq_no&quot;</span>: seq_no,</span></div><div class="code-line" data-line="342"><span class="ln">342</span><span class="src">            <span class="tok-str">&quot;timestamp&quot;</span>: timestamp,</span></div><div class="code-line" data-line="343"><span class="ln">343</span><span class="src">            <span class="tok-str">&quot;nonce_b64&quot;</span>: _b64e(nonce),</span></div><div class="code-line" data-line="344"><span class="ln">344</span><span class="src">            <span class="tok-str">&quot;ciphertext_b64&quot;</span>: _b64e(ciphertext),</span></div><div class="code-line" data-line="345"><span class="ln">345</span><span class="src">            <span class="tok-str">&quot;aad_b64&quot;</span>: _b64e(aad),</span></div><div class="code-line" data-line="346"><span class="ln">346</span><span class="src">            <span class="tok-str">&quot;ecdsa_sig&quot;</span>: {<span class="tok-str">&quot;r&quot;</span>: hex(r), <span class="tok-str">&quot;s&quot;</span>: hex(s)},</span></div><div class="code-line" data-line="347"><span class="ln">347</span><span class="src">        }</span></div><div class="code-line" data-line="348"><span class="ln">348</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Paundra Pujo Darmawan</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241008</span>
+          <span class="sp-role">Pembicara 2 • Protokol E2EE &amp; HKDF</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Konstruksi Envelope, Canonical AAD &amp; AES-GCM</div>
+      <div class="formula-box">CT = AES-256-GCM(K_enc, nonce_96b, PT, AAD)</div>
+      <ul class="concept-list">
+        <li id="p3_envelope_aad-b0" class="concept-item">L318–L319: seq_no monotonik per pengirim cegah replay</li><li id="p3_envelope_aad-b1" class="concept-item">L322–L330: _canonical_aad() (L69–L87) ikat seluruh metadata JSON</li><li id="p3_envelope_aad-b2" class="concept-item">L331–L333: Nonce acak 96-bit os.urandom(12) + ECDSA(aad|nonce|ct)</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 07 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#p3_envelope_aad-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#p3_envelope_aad-hl-band", { y: 399, height: 370, opacity: 0 }, { y: 399, height: 370, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#p3_envelope_aad-code-inner", { y: -85, duration: 0.85, ease: "power2.inOut" }, 11.26);
+    tl.to("#p3_envelope_aad-hl-band", { y: 769, height: 484, duration: 0.65, ease: "power2.inOut" }, 11.26);
+        tl.fromTo("#p3_envelope_aad-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#p3_envelope_aad-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.12);
+    tl.fromTo("#p3_envelope_aad-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.78);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["p3_envelope_aad"] = tl;
+  </script>
+</template>

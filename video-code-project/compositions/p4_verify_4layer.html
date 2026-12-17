@@ -1,0 +1,397 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #233F7C;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #233F7C;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #233F7C;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #233F7C;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #233F7C;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p4_verify_4layer" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/protocol.py • L349–L406</div>
+        <div class="chap-pill">02 / Authenticated ECDHE &amp; AEAD</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/protocol.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="p4_verify_4layer-code-inner" class="code-inner">
+          <div id="p4_verify_4layer-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="349"><span class="ln">349</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">verify_and_decrypt_envelope</span>(<span class="tok-kw">self</span>, envelope: dict[str, <span class="tok-cls">Any</span>]) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="350"><span class="ln">350</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.session <span class="tok-kw">is</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="351"><span class="ln">351</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">SessionNotEstablishedError</span>(<span class="tok-str">&quot;Tidak ada sesi ECDHE aktif.&quot;</span>)</span></div><div class="code-line" data-line="352"><span class="ln">352</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="353"><span class="ln">353</span><span class="src">        sender_id = envelope[<span class="tok-str">&quot;sender_id&quot;</span>]</span></div><div class="code-line" data-line="354"><span class="ln">354</span><span class="src">        <span class="tok-kw">if</span> envelope[<span class="tok-str">&quot;session_id&quot;</span>] != <span class="tok-kw">self</span>.session.session_id:</span></div><div class="code-line" data-line="355"><span class="ln">355</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">TamperDetectedError</span>(<span class="tok-str">&quot;Session ID paket tidak cocok dengan sesi aktif.&quot;</span>)</span></div><div class="code-line" data-line="356"><span class="ln">356</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="357"><span class="ln">357</span><span class="src">        seq_no = int(envelope[<span class="tok-str">&quot;seq_no&quot;</span>])</span></div><div class="code-line" data-line="358"><span class="ln">358</span><span class="src">        last_seen = <span class="tok-kw">self</span>.session.last_seq_by_sender.get(sender_id, <span class="tok-num">0</span>)</span></div><div class="code-line" data-line="359"><span class="ln">359</span><span class="src">        <span class="tok-kw">if</span> seq_no &lt;= last_seen:</span></div><div class="code-line" data-line="360"><span class="ln">360</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">ReplayDetectedError</span>(</span></div><div class="code-line" data-line="361"><span class="ln">361</span><span class="src">                f<span class="tok-str">&quot;Replay Attack terdeteksi! seq_no={seq_no} sudah pernah diproses (terakhir={last_seen}).&quot;</span></span></div><div class="code-line" data-line="362"><span class="ln">362</span><span class="src">            )</span></div><div class="code-line" data-line="363"><span class="ln">363</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="364"><span class="ln">364</span><span class="src">        aad = _b64d(envelope[<span class="tok-str">&quot;aad_b64&quot;</span>])</span></div><div class="code-line" data-line="365"><span class="ln">365</span><span class="src">        nonce = _b64d(envelope[<span class="tok-str">&quot;nonce_b64&quot;</span>])</span></div><div class="code-line" data-line="366"><span class="ln">366</span><span class="src">        ciphertext = _b64d(envelope[<span class="tok-str">&quot;ciphertext_b64&quot;</span>])</span></div><div class="code-line" data-line="367"><span class="ln">367</span><span class="src">        r = int(envelope[<span class="tok-str">&quot;ecdsa_sig&quot;</span>][<span class="tok-str">&quot;r&quot;</span>], <span class="tok-num">16</span>)</span></div><div class="code-line" data-line="368"><span class="ln">368</span><span class="src">        s = int(envelope[<span class="tok-str">&quot;ecdsa_sig&quot;</span>][<span class="tok-str">&quot;s&quot;</span>], <span class="tok-num">16</span>)</span></div><div class="code-line" data-line="369"><span class="ln">369</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="370"><span class="ln">370</span><span class="src">        <span class="tok-cmt"># Validate AAD fields match envelope metadata</span></span></div><div class="code-line" data-line="371"><span class="ln">371</span><span class="src">        expected_aad = _canonical_aad(</span></div><div class="code-line" data-line="372"><span class="ln">372</span><span class="src">            version=envelope[<span class="tok-str">&quot;version&quot;</span>],</span></div><div class="code-line" data-line="373"><span class="ln">373</span><span class="src">            msg_type=envelope[<span class="tok-str">&quot;type&quot;</span>],</span></div><div class="code-line" data-line="374"><span class="ln">374</span><span class="src">            session_id=envelope[<span class="tok-str">&quot;session_id&quot;</span>],</span></div><div class="code-line" data-line="375"><span class="ln">375</span><span class="src">            sender_id=sender_id,</span></div><div class="code-line" data-line="376"><span class="ln">376</span><span class="src">            receiver_id=envelope[<span class="tok-str">&quot;receiver_id&quot;</span>],</span></div><div class="code-line" data-line="377"><span class="ln">377</span><span class="src">            seq_no=seq_no,</span></div><div class="code-line" data-line="378"><span class="ln">378</span><span class="src">            timestamp=int(envelope[<span class="tok-str">&quot;timestamp&quot;</span>]),</span></div><div class="code-line" data-line="379"><span class="ln">379</span><span class="src">        )</span></div><div class="code-line" data-line="380"><span class="ln">380</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> hmac.compare_digest(aad, expected_aad):</span></div><div class="code-line" data-line="381"><span class="ln">381</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">TamperDetectedError</span>(<span class="tok-str">&quot;AAD mismatch: metadata paket telah dimodifikasi.&quot;</span>)</span></div><div class="code-line" data-line="382"><span class="ln">382</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="383"><span class="ln">383</span><span class="src">        digest = _sig_digest(aad, nonce, ciphertext)</span></div><div class="code-line" data-line="384"><span class="ln">384</span><span class="src">        sender_pub = <span class="tok-kw">self</span>.identities[sender_id].pub_q</span></div><div class="code-line" data-line="385"><span class="ln">385</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-kw">not</span> <span class="tok-kw">self</span>._verify(<span class="tok-kw">self</span>.session.engine, sender_pub, digest, (r, s)):</span></div><div class="code-line" data-line="386"><span class="ln">386</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">TamperDetectedError</span>(</span></div><div class="code-line" data-line="387"><span class="ln">387</span><span class="src">                <span class="tok-str">&quot;Tanda tangan ECDSA tidak valid! Paket kemungkinan telah diubah di jaringan.&quot;</span></span></div><div class="code-line" data-line="388"><span class="ln">388</span><span class="src">            )</span></div><div class="code-line" data-line="389"><span class="ln">389</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="390"><span class="ln">390</span><span class="src">        <span class="tok-kw">try</span>:</span></div><div class="code-line" data-line="391"><span class="ln">391</span><span class="src">            plaintext = aes_gcm_decrypt(<span class="tok-kw">self</span>.session.k_enc, nonce, ciphertext, aad)</span></div><div class="code-line" data-line="392"><span class="ln">392</span><span class="src">        <span class="tok-kw">except</span> <span class="tok-cls">Exception</span> <span class="tok-kw">as</span> exc:</span></div><div class="code-line" data-line="393"><span class="ln">393</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">TamperDetectedError</span>(</span></div><div class="code-line" data-line="394"><span class="ln">394</span><span class="src">                <span class="tok-str">&quot;Dekripsi AES-256-GCM gagal (Invalid Authentication Tag).&quot;</span></span></div><div class="code-line" data-line="395"><span class="ln">395</span><span class="src">            ) <span class="tok-kw">from</span> exc</span></div><div class="code-line" data-line="396"><span class="ln">396</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="397"><span class="ln">397</span><span class="src">        <span class="tok-kw">self</span>.session.last_seq_by_sender[sender_id] = seq_no</span></div><div class="code-line" data-line="398"><span class="ln">398</span><span class="src">        <span class="tok-kw">return</span> {</span></div><div class="code-line" data-line="399"><span class="ln">399</span><span class="src">            <span class="tok-str">&quot;verified&quot;</span>: <span class="tok-kw">True</span>,</span></div><div class="code-line" data-line="400"><span class="ln">400</span><span class="src">            <span class="tok-str">&quot;ecdsa_valid&quot;</span>: <span class="tok-kw">True</span>,</span></div><div class="code-line" data-line="401"><span class="ln">401</span><span class="src">            <span class="tok-str">&quot;aes_gcm_valid&quot;</span>: <span class="tok-kw">True</span>,</span></div><div class="code-line" data-line="402"><span class="ln">402</span><span class="src">            <span class="tok-str">&quot;seq_no&quot;</span>: seq_no,</span></div><div class="code-line" data-line="403"><span class="ln">403</span><span class="src">            <span class="tok-str">&quot;sender_id&quot;</span>: sender_id,</span></div><div class="code-line" data-line="404"><span class="ln">404</span><span class="src">            <span class="tok-str">&quot;receiver_id&quot;</span>: envelope[<span class="tok-str">&quot;receiver_id&quot;</span>],</span></div><div class="code-line" data-line="405"><span class="ln">405</span><span class="src">            <span class="tok-str">&quot;plaintext_bytes&quot;</span>: plaintext,</span></div><div class="code-line" data-line="406"><span class="ln">406</span><span class="src">        }</span></div><div class="code-line" data-line="407"><span class="ln">407</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Paundra Pujo Darmawan</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241008</span>
+          <span class="sp-role">Pembicara 2 • Protokol E2EE &amp; HKDF</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Verifikasi Penerima 4 Lapis Berurutan</div>
+      <div class="formula-box">SessionID → seq_no &gt; last → AAD &amp; ECDSA → AES-GCM</div>
+      <ul class="concept-list">
+        <li id="p4_verify_4layer-b0" class="concept-item">L354–L355: Lapis 1 — Validasi session_id paket aktif</li><li id="p4_verify_4layer-b1" class="concept-item">L357–L362: Lapis 2 — Tolak ReplayAttack jika seq_no &lt;= last_seen</li><li id="p4_verify_4layer-b2" class="concept-item">L371–L388: Lapis 3 — Verifikasi AAD kanonikal &amp; tanda tangan ECDSA</li><li id="p4_verify_4layer-b3" class="concept-item">L390–L395: Lapis 4 — Dekripsi &amp; cek Authentication Tag AES-256-GCM</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 08 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#p4_verify_4layer-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#p4_verify_4layer-hl-band", { y: 114, height: 285, opacity: 0 }, { y: 114, height: 285, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#p4_verify_4layer-code-inner", { y: -342, duration: 0.85, ease: "power2.inOut" }, 7.58);
+    tl.to("#p4_verify_4layer-hl-band", { y: 627, height: 741, duration: 0.65, ease: "power2.inOut" }, 7.58);
+        tl.fromTo("#p4_verify_4layer-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#p4_verify_4layer-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.45);
+    tl.fromTo("#p4_verify_4layer-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 4.45);
+    tl.fromTo("#p4_verify_4layer-b3", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 6.45);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["p4_verify_4layer"] = tl;
+  </script>
+</template>

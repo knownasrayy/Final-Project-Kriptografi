@@ -1,0 +1,311 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-anchor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .chapter-pill {
+      position: absolute;
+      top: 44px;
+      right: 100px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #233F7C;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+    .chapter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #127BBE;
+    }
+    .stage-title {
+      position: absolute;
+      top: 42px;
+      left: 100px;
+      z-index: 20;
+    }
+    .stage-kicker {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #127BBE;
+      margin-bottom: 4px;
+    }
+    .stage-heading {
+      font-size: 30px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .terminal-card {
+      position: absolute;
+      left: 140px;
+      top: 132px;
+      width: 1640px;
+      height: 760px;
+      background: #192841;
+      border: 2px solid #2A3D5F;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .term-bar {
+      height: 50px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      color: #9BB0CC;
+    }
+    .term-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .term-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .dot-r { width: 12px; height: 12px; border-radius: 50%; background: #B31E23; }
+    .dot-y { width: 12px; height: 12px; border-radius: 50%; background: #FDBB16; }
+    .dot-g { width: 12px; height: 12px; border-radius: 50%; background: #12B0A2; }
+    .term-cmd {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .term-body {
+      padding: 24px 28px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      line-height: 1.56;
+      color: #E2ECF7;
+      position: relative;
+      flex: 1;
+    }
+    .term-line {
+      white-space: pre;
+      padding: 1px 10px;
+      border-radius: 6px;
+    }
+    .term-muted {
+      color: #94A3B8;
+    }
+    .term-pass {
+      color: #12B0A2;
+      font-weight: 600;
+    }
+    .term-interop {
+      background: rgba(18, 176, 162, 0.14);
+      border-left: 4px solid #12B0A2;
+      color: #FFFFFF;
+    }
+    .term-summary {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: rgba(18, 176, 162, 0.18);
+      border: 1px solid #12B0A2;
+      border-radius: 8px;
+      color: #FFFFFF;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .verify-badge {
+      position: absolute;
+      right: 170px;
+      top: 196px;
+      background: #FFFFFF;
+      border: 2px solid #12B0A2;
+      border-radius: 12px;
+      padding: 15px 22px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .verify-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #12B0A2;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .verify-text-main {
+      font-size: 20px;
+      font-weight: 700;
+      color: #192841;
+    }
+    .verify-text-sub {
+      font-size: 14px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .handoff-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 64px;
+      background: #233F7C;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      border-left: 5px solid #FDBB16;
+      z-index: 25;
+    }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 64px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #127BBE;
+      border-radius: 10px;
+      padding: 12px 22px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .speaker-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .speaker-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #192841;
+    }
+    .speaker-role {
+      font-size: 14px;
+      color: #475569;
+      font-family: "JetBrains Mono", monospace;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03_pytest_interop" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+    <div class="top-anchor" data-layout-ignore></div>
+
+    <div class="stage-title">
+      <div class="stage-kicker">Bagian 1.3 &bull; Verifikasi Matematis &amp; Interoperabilitas</div>
+      <div class="stage-heading">Cross-Verification: From-Scratch Python vs OpenSSL</div>
+    </div>
+
+    <div class="chapter-pill">
+      <span class="chapter-dot" data-layout-ignore></span>
+      <span>01 / Teori ECC &amp; Pengujian</span>
+    </div>
+
+    <div id="s03-term-card" class="terminal-card">
+      <div class="term-bar">
+        <div class="term-bar-left">
+          <div class="term-dots" data-layout-ignore>
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <span class="term-cmd">$ py -m pytest -v</span>
+        </div>
+        <span>EllipGuard Test Suite &bull; NIST P-256 (secp256r1)</span>
+      </div>
+
+      <div class="term-body">
+        <div class="term-line term-muted">============================= test session starts =============================</div>
+        <div class="term-line term-muted">platform win32 -- Python 3.12.10, pytest-9.2.0 | collecting ... collected 14 items</div>
+        <div class="term-line">&nbsp;</div>
+        <div class="term-line s03-row">tests/test_ecc_math.py::test_singular_curve_rejected                  <span class="term-pass">PASSED [  7%]</span></div>
+        <div class="term-line s03-row">tests/test_ecc_math.py::test_off_curve_point_rejected                 <span class="term-pass">PASSED [ 14%]</span></div>
+        <div class="term-line s03-row">tests/test_ecc_math.py::test_abelian_group_axioms_edu_97              <span class="term-pass">PASSED [ 21%]</span></div>
+        <div class="term-line s03-row">tests/test_ecc_math.py::test_point_doubling_y_zero_returns_infinity   <span class="term-pass">PASSED [ 28%]</span></div>
+        <div class="term-line s03-row">tests/test_ecc_math.py::test_p256_order_and_scalar_mul_trace          <span class="term-pass">PASSED [ 35%]</span></div>
+        <div class="term-line s03-row">tests/test_ecc_math.py::test_mod_inv_zero_raises                      <span class="term-pass">PASSED [ 42%]</span></div>
+        <div class="term-line s03-row s03-interop-line">tests/test_interop.py::test_ecdh_cross_verification_scratch_vs_openssl <span class="term-pass">PASSED [ 50%]</span></div>
+        <div class="term-line s03-row s03-interop-line">tests/test_interop.py::test_ecdsa_scratch_signed_verified_by_openssl  <span class="term-pass">PASSED [ 57%]</span></div>
+        <div class="term-line s03-row s03-interop-line">tests/test_interop.py::test_ecdsa_openssl_signed_verified_by_scratch  <span class="term-pass">PASSED [ 64%]</span></div>
+        <div class="term-line s03-row s03-interop-line">tests/test_interop.py::test_der_signature_roundtrip                   <span class="term-pass">PASSED [ 71%]</span></div>
+        <div class="term-line s03-row">tests/test_security.py::test_all_six_attack_simulations_pass          <span class="term-pass">PASSED [ 78%]</span></div>
+        <div class="term-line s03-row">tests/test_security.py::test_perfect_forward_secrecy_sec08            <span class="term-pass">PASSED [ 85%]</span></div>
+        <div class="term-line s03-row">tests/test_security.py::test_mitm_handshake_raises_in_protocol_manager <span class="term-pass">PASSED [ 92%]</span></div>
+        <div class="term-line s03-row">tests/test_security.py::test_fastapi_end_to_end_endpoints             <span class="term-pass">PASSED [100%]</span></div>
+        <div id="s03-summary-bar" class="term-summary">
+          <span>======================== 14 passed in 3.84s ========================</span>
+          <span style="color: #FDBB16;">100% VERIFIED (ECDH + ECDSA LINTAS-MESIN)</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s03-verify-badge" class="verify-badge">
+      <div class="verify-icon">OK</div>
+      <div>
+        <div class="verify-text-main">14 / 14 Pengujian Lulus 100%</div>
+        <div class="verify-text-sub">Cross-Verified: Python GF(p) &harr; OpenSSL</div>
+      </div>
+    </div>
+
+    <div id="s03-handoff" class="handoff-pill">
+      Berikutnya: Demo Protokol E2EE &mdash; Paundra Pujo Darmawan
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Rayhan Agnan Kusuma</div>
+        <div class="speaker-role">NRP 5027241102 &bull; Pembicara 1</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s03-term-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo(".s03-row", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.18, stagger: 0.12, ease: "power2.out" }, 0.4);
+    tl.fromTo(".s03-interop-line", { backgroundColor: "rgba(18, 176, 162, 0.0)" }, { backgroundColor: "rgba(18, 176, 162, 0.18)", duration: 0.45, ease: "power2.inOut" }, 3.2);
+    tl.fromTo("#s03-summary-bar", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 8.6);
+    tl.fromTo("#s03-verify-badge", { opacity: 0, scale: 0.9, y: -12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.4)" }, 9.1);
+    tl.fromTo("#s03-handoff", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 17.6);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s03_pytest_interop"] = tl;
+  </script>
+</template>

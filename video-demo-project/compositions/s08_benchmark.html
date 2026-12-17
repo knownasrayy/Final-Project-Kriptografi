@@ -1,0 +1,179 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+    }
+    .cam-viewport { position: absolute; inset: 0; overflow: hidden; }
+    .cam-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1151px;
+      transform-origin: 0 0;
+    }
+    .screen-img-full {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1151px;
+      object-fit: contain;
+      display: block;
+    }
+    .screen-img-1080 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .hl-box {
+      position: absolute;
+      border-radius: 12px;
+      border: 3px solid #127BBE;
+      background: rgba(18, 123, 190, 0.04);
+      pointer-events: none;
+    }
+    .cursor-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .metric-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 122px;
+      background: #FFFFFF;
+      border: 1.5px solid #127BBE;
+      border-left: 6px solid #127BBE;
+      border-radius: 12px;
+      padding: 14px 22px;
+      max-width: 580px;
+      z-index: 30;
+    }
+    .metric-title { font-size: 16px; font-weight: 700; color: #233F7C; margin-bottom: 4px; }
+    .metric-sub { font-family: "JetBrains Mono", monospace; font-size: 13.5px; color: #192841; }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #12B0A2;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo { height: 34px; width: auto; object-fit: contain; display: block; }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+    .chapter-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #233F7C;
+      z-index: 35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s08_benchmark" data-width="1920" data-height="1080">
+    <div class="cam-viewport" data-layout-allow-overflow>
+      <div id="s08-cam" class="cam-stage">
+        <img id="s08-img-prev" class="screen-img-full" src="assets/captures/11_attacks_all_full.png" alt="Attack Lab" />
+        <img id="s08-img-init" class="screen-img-1080" src="assets/captures/12a_benchmark_initial.png" alt="Benchmark awal" />
+        <img id="s08-img-done" class="screen-img-1080" src="assets/captures/12_benchmark_full.png" alt="Benchmark hasil" />
+
+        <div id="s08-hl-stats" class="hl-box" style="left: 180px; top: 235px; width: 1560px; height: 96px; border-color: #12B0A2;" data-layout-ignore></div>
+        <div id="s08-hl-latency" class="hl-box" style="left: 180px; top: 342px; width: 906px; height: 368px;" data-layout-ignore></div>
+        <div id="s08-hl-size" class="hl-box" style="left: 1096px; top: 342px; width: 644px; height: 368px; border-color: #FDBB16;" data-layout-ignore></div>
+
+        <svg id="s08-cursor" class="cursor-svg" viewBox="0 0 24 28" data-layout-ignore>
+          <path d="M2 2 L2 22 L7.5 16.8 L12.2 25.5 L15.4 23.8 L10.6 15.1 L18.5 14.5 Z" fill="#192841" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="s08-pill-latency" class="metric-pill">
+      <div class="metric-title">Perbandingan Latensi (128-bit Security)</div>
+      <div class="metric-sub">KeyGen: <strong>~0,06 ms</strong> (ECC) vs <strong>~166,5 ms</strong> (RSA-3072) &bull; Sign <strong>~16&times;</strong> lebih cepat</div>
+    </div>
+
+    <div id="s08-pill-size" class="metric-pill" style="left: 100px; right: auto; border-color: #FDBB16; border-left-color: #FDBB16;">
+      <div class="metric-title">Efisiensi Ukuran Kunci &amp; Tanda Tangan</div>
+      <div class="metric-sub">Public Key DER: <strong>91 B vs 422 B</strong> &bull; Signature: <strong>64 B vs 384 B (6&times; lebih kecil)</strong></div>
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Binar Najmuddin Mahya</div>
+        <div class="speaker-role">NRP 5027241101 &bull; Pembicara 3</div>
+      </div>
+    </div>
+    <div class="chapter-pill">03 / Benchmark ECC P-256 vs RSA-3072</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["#s08-img-init","#s08-img-done","#s08-hl-stats","#s08-hl-latency","#s08-hl-size"].forEach((id) => {
+      tl.fromTo(id, { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    });
+    tl.fromTo("#s08-cam", { scale: 1, x: 0, y: 0 }, { scale: 1, x: 0, y: 0, duration: 0.01 }, 0);
+
+    // Click Benchmark tab (801, 97) at local 0.23s (global 232.23s matches sfxBenchTab)
+    tl.fromTo("#s08-cursor", { x: 640, y: 120, scale: 1 }, { x: 801, y: 97, duration: 0.2 }, 0);
+    tl.to("#s08-img-init", { opacity: 1, duration: 0.12 }, 0.23);
+
+    // Click Jalankan Benchmark (1320, 180) at local 2.03s (global 234.03s matches sfxBenchClick)
+    tl.to("#s08-cursor", { x: 1320, y: 180, duration: 1.35, ease: "power2.inOut" }, 0.45);
+    tl.to("#s08-cursor", { scale: 0.84, duration: 0.09 }, 1.93);
+    tl.to("#s08-cursor", { scale: 1, duration: 0.14 }, 2.02);
+    tl.to("#s08-img-done", { opacity: 1, duration: 0.25 }, 2.1);
+
+    // Highlight top 3 summary cards (local 3.5s - 8.8s)
+    tl.to("#s08-hl-stats", { opacity: 1, duration: 0.3 }, 3.5);
+    tl.to("#s08-hl-stats", { opacity: 0, duration: 0.25 }, 8.7);
+
+    // Zoom onto Latency Chart (local 9.0s - 21.5s, global 241.0s - 253.5s) -> ty = -465 scrolls stat cards clear off top
+    tl.to("#s08-cam", { scale: 1.52, x: -12, y: -465, duration: 0.9, ease: "power2.inOut" }, 8.9);
+    tl.to("#s08-cursor", { x: 633, y: 531, duration: 0.9, ease: "power2.inOut" }, 8.9);
+    tl.to("#s08-hl-latency", { opacity: 1, duration: 0.3 }, 9.45);
+    tl.fromTo("#s08-pill-latency", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 9.53);
+    tl.to("#s08-pill-latency", { opacity: 0, duration: 0.25 }, 21.3);
+    tl.to("#s08-hl-latency", { opacity: 0, duration: 0.25 }, 21.3);
+
+    // Pan to Size Chart (local 21.6s - 33.0s, global 253.6s - 265.0s)
+    tl.to("#s08-cam", { scale: 1.55, x: -1056, y: -475, duration: 0.9, ease: "power2.inOut" }, 21.5);
+    tl.to("#s08-cursor", { x: 1417, y: 531, duration: 0.9, ease: "power2.inOut" }, 21.5);
+    tl.to("#s08-hl-size", { opacity: 1, duration: 0.3 }, 22.1);
+    tl.fromTo("#s08-pill-size", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 22.2);
+    tl.to("#s08-pill-size", { opacity: 0, duration: 0.25 }, 32.8);
+    tl.to("#s08-hl-size", { opacity: 0, duration: 0.25 }, 32.8);
+
+    // Pull back cleanly to show full benchmark + AES-256-GCM throughput table (local 33.0s - 38.0s)
+    tl.to("#s08-cam", { scale: 1, x: 0, y: 0, duration: 0.9, ease: "power2.inOut" }, 33.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s08_benchmark"] = tl;
+  </script>
+</template>

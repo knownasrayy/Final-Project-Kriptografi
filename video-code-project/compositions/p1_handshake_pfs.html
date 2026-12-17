@@ -1,0 +1,396 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+      color: #231F20;
+    }
+    .its-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 123, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(35, 63, 124, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 63, 124, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 88px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #CBD7E8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      z-index: 15;
+    }
+    .anchor-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #233F7C 0%, #233F7C 82%, #FDBB16 82%, #FDBB16 100%);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .its-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 36px;
+      background: #CBD7E8;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .file-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #192841;
+      background: #F4F7FB;
+      border: 1px solid #CBD7E8;
+      border-left: 4px solid #233F7C;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .chap-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: #233F7C;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    /* Left Code IDE Window */
+    .ide-card {
+      position: absolute;
+      left: 48px;
+      top: 108px;
+      width: 1248px;
+      height: 924px;
+      background: #192841;
+      border: 1.5px solid #2A3D5F;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .ide-head {
+      height: 48px;
+      background: #121E33;
+      border-bottom: 1px solid #2A3D5F;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      color: #CBD7E8;
+      flex-shrink: 0;
+    }
+    .ide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .d-r { width: 11px; height: 11px; border-radius: 50%; background: #B31E23; }
+    .d-y { width: 11px; height: 11px; border-radius: 50%; background: #FDBB16; }
+    .d-g { width: 11px; height: 11px; border-radius: 50%; background: #12B0A2; }
+    .ide-tab {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+    .ide-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .code-inner {
+      position: relative;
+      padding: 0 20px;
+    }
+    .hl-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(18, 123, 190, 0.22);
+      border-left: 5px solid #FDBB16;
+      border-top: 1px solid rgba(117, 189, 224, 0.32);
+      border-bottom: 1px solid rgba(117, 189, 224, 0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .code-line {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      white-space: pre;
+      color: #E2ECF7;
+      display: flex;
+      align-items: center;
+    }
+    .code-divider {
+      position: relative;
+      z-index: 2;
+      height: 28.5px;
+      line-height: 28.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FDBB16;
+      padding-left: 12px;
+    }
+    .ln {
+      display: inline-block;
+      width: 52px;
+      color: #64748B;
+      text-align: right;
+      padding-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .src { overflow: hidden; text-overflow: ellipsis; }
+    .tok-kw { color: #75BDE0; font-weight: 600; }
+    .tok-fn { color: #FDBB16; font-weight: 600; }
+    .tok-cls { color: #75BDE0; }
+    .tok-str { color: #12B0A2; }
+    .tok-num { color: #FDBB16; }
+    .tok-cmt { color: #94A3B8; font-style: italic; }
+    .tok-dec { color: #12B0A2; font-weight: 600; }
+
+    /* Right Sidebar: Active Facecam Frame + Name/NRP Card + Formula Card */
+    .face-card {
+      position: absolute;
+      left: 1320px;
+      top: 108px;
+      width: 552px;
+      height: 416px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 12px;
+      z-index: 10;
+    }
+    .face-slot {
+      width: 526px;
+      height: 275px;
+      border-radius: 10px;
+      background: #192841;
+      border: 1px solid #CBD7E8;
+    }
+    .speaker-meta {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 5px solid #233F7C;
+      border-radius: 10px;
+    }
+    .sp-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #192841;
+      line-height: 1.2;
+    }
+    .sp-nrp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .sp-nrp {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #233F7C;
+    }
+    .sp-role {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #233F7C;
+    }
+
+    .concept-card {
+      position: absolute;
+      left: 1320px;
+      top: 544px;
+      width: 552px;
+      height: 488px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD7E8;
+      border-top: 5px solid #233F7C;
+      border-radius: 14px;
+      padding: 22px 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #233F7C;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #233F7C;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .formula-box {
+      background: #192841;
+      color: #FDBB16;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border-left: 4px solid #FDBB16;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .concept-item {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: #231F20;
+      padding: 9px 12px;
+      background: #F4F7FB;
+      border: 1px solid #E6EDF7;
+      border-left: 4px solid #233F7C;
+      border-radius: 8px;
+    }
+    .progress-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid #E6EDF7;
+      padding-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="p1_handshake_pfs" data-width="1920" data-height="1080">
+    <div class="its-grid-bg" data-layout-ignore></div>
+
+    <header class="top-bar">
+      <div class="anchor-strip" data-layout-ignore></div>
+      <div class="brand-left">
+        <img class="its-logo" src="assets/logo-ti-its.png" alt="Logo TI ITS" />
+        <div class="brand-sep" data-layout-ignore></div>
+        <div>
+          <div class="brand-title">EllipGuard &mdash; Bedah Detail Kode ECC</div>
+          <div class="brand-sub">Kelompok 1 &bull; Kelas Kriptografi A &bull; Departemen Teknologi Informasi ITS</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="file-pill">app/crypto/protocol.py • L181–L260</div>
+        <div class="chap-pill">02 / Authenticated ECDHE &amp; AEAD</div>
+      </div>
+    </header>
+
+    <section class="ide-card">
+      <div class="ide-head">
+        <div class="ide-dots">
+          <span class="d-r" data-layout-ignore></span>
+          <span class="d-y" data-layout-ignore></span>
+          <span class="d-g" data-layout-ignore></span>
+          <span class="ide-tab">app/crypto/protocol.py</span>
+        </div>
+        <span>Python 3.12 &bull; NIST P-256 (secp256r1)</span>
+      </div>
+      <div class="ide-viewport" data-layout-allow-overflow>
+        <div id="p1_handshake_pfs-code-inner" class="code-inner">
+          <div id="p1_handshake_pfs-hl-band" class="hl-band" data-layout-ignore></div>
+          <div class="code-line" data-line="181"><span class="ln">181</span><span class="src">    <span class="tok-kw">def</span> <span class="tok-fn">run_handshake</span>(</span></div><div class="code-line" data-line="182"><span class="ln">182</span><span class="src">        <span class="tok-kw">self</span>,</span></div><div class="code-line" data-line="183"><span class="ln">183</span><span class="src">        engine: <span class="tok-cls">EngineMode</span> | <span class="tok-kw">None</span> = <span class="tok-kw">None</span>,</span></div><div class="code-line" data-line="184"><span class="ln">184</span><span class="src">        mallory_mitm: bool = <span class="tok-kw">False</span>,</span></div><div class="code-line" data-line="185"><span class="ln">185</span><span class="src">        require_ecdsa_auth: bool = <span class="tok-kw">True</span>,</span></div><div class="code-line" data-line="186"><span class="ln">186</span><span class="src">    ) -&gt; dict[str, <span class="tok-cls">Any</span>]:</span></div><div class="code-line" data-line="187"><span class="ln">187</span><span class="src">        <span class="tok-kw">if</span> engine <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span>:</span></div><div class="code-line" data-line="188"><span class="ln">188</span><span class="src">            <span class="tok-kw">self</span>.engine = engine</span></div><div class="code-line" data-line="189"><span class="ln">189</span><span class="src">        <span class="tok-kw">if</span> <span class="tok-str">&quot;alice&quot;</span> <span class="tok-kw">not</span> <span class="tok-kw">in</span> <span class="tok-kw">self</span>.identities <span class="tok-kw">or</span> <span class="tok-str">&quot;bob&quot;</span> <span class="tok-kw">not</span> <span class="tok-kw">in</span> <span class="tok-kw">self</span>.identities:</span></div><div class="code-line" data-line="190"><span class="ln">190</span><span class="src">            <span class="tok-kw">self</span>.generate_identities(<span class="tok-kw">self</span>.engine)</span></div><div class="code-line" data-line="191"><span class="ln">191</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="192"><span class="ln">192</span><span class="src">        t0 = time.perf_counter()</span></div><div class="code-line" data-line="193"><span class="ln">193</span><span class="src">        alice_id = <span class="tok-kw">self</span>.identities[<span class="tok-str">&quot;alice&quot;</span>]</span></div><div class="code-line" data-line="194"><span class="ln">194</span><span class="src">        bob_id = <span class="tok-kw">self</span>.identities[<span class="tok-str">&quot;bob&quot;</span>]</span></div><div class="code-line" data-line="195"><span class="ln">195</span><span class="src">        session_id = str(uuid.uuid4())</span></div><div class="code-line" data-line="196"><span class="ln">196</span><span class="src">        ts = int(time.time())</span></div><div class="code-line" data-line="197"><span class="ln">197</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="198"><span class="ln">198</span><span class="src">        <span class="tok-cmt"># Ephemeral ECDH keys (Perfect Forward Secrecy)</span></span></div><div class="code-line" data-line="199"><span class="ln">199</span><span class="src">        ea_d, ea_q = <span class="tok-kw">self</span>._gen_keypair(<span class="tok-kw">self</span>.engine)</span></div><div class="code-line" data-line="200"><span class="ln">200</span><span class="src">        eb_d, eb_q = <span class="tok-kw">self</span>._gen_keypair(<span class="tok-kw">self</span>.engine)</span></div><div class="code-line" data-line="201"><span class="ln">201</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="202"><span class="ln">202</span><span class="src">        msg_a = (</span></div><div class="code-line" data-line="203"><span class="ln">203</span><span class="src">            ea_q.to_uncompressed_bytes()</span></div><div class="code-line" data-line="204"><span class="ln">204</span><span class="src">            + session_id.encode(<span class="tok-str">&quot;utf-8&quot;</span>)</span></div><div class="code-line" data-line="205"><span class="ln">205</span><span class="src">            + ts.to_bytes(<span class="tok-num">8</span>, <span class="tok-str">&quot;big&quot;</span>)</span></div><div class="code-line" data-line="206"><span class="ln">206</span><span class="src">        )</span></div><div class="code-line" data-line="207"><span class="ln">207</span><span class="src">        sig_a = <span class="tok-kw">self</span>._sign(<span class="tok-kw">self</span>.engine, alice_id.priv_d, msg_a)</span></div><div class="code-line" data-line="208"><span class="ln">208</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="209"><span class="ln">209</span><span class="src">        msg_b = (</span></div><div class="code-line" data-line="210"><span class="ln">210</span><span class="src">            eb_q.to_uncompressed_bytes()</span></div><div class="code-line" data-line="211"><span class="ln">211</span><span class="src">            + session_id.encode(<span class="tok-str">&quot;utf-8&quot;</span>)</span></div><div class="code-line" data-line="212"><span class="ln">212</span><span class="src">            + ts.to_bytes(<span class="tok-num">8</span>, <span class="tok-str">&quot;big&quot;</span>)</span></div><div class="code-line" data-line="213"><span class="ln">213</span><span class="src">        )</span></div><div class="code-line" data-line="214"><span class="ln">214</span><span class="src">        sig_b = <span class="tok-kw">self</span>._sign(<span class="tok-kw">self</span>.engine, bob_id.priv_d, msg_b)</span></div><div class="code-line" data-line="215"><span class="ln">215</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="216"><span class="ln">216</span><span class="src">        <span class="tok-cmt"># Simulate Mallory substituting Alice&#x27;s ephemeral point in transit</span></span></div><div class="code-line" data-line="217"><span class="ln">217</span><span class="src">        received_ea_at_bob = ea_q</span></div><div class="code-line" data-line="218"><span class="ln">218</span><span class="src">        mallory_key_note = <span class="tok-kw">None</span></span></div><div class="code-line" data-line="219"><span class="ln">219</span><span class="src">        <span class="tok-kw">if</span> mallory_mitm:</span></div><div class="code-line" data-line="220"><span class="ln">220</span><span class="src">            em_d, em_q = <span class="tok-kw">self</span>._gen_keypair(<span class="tok-kw">self</span>.engine)</span></div><div class="code-line" data-line="221"><span class="ln">221</span><span class="src">            received_ea_at_bob = em_q</span></div><div class="code-line" data-line="222"><span class="ln">222</span><span class="src">            mallory_key_note = {</span></div><div class="code-line" data-line="223"><span class="ln">223</span><span class="src">                <span class="tok-str">&quot;mallory_eph_pub&quot;</span>: em_q.to_dict(use_hex=<span class="tok-kw">True</span>),</span></div><div class="code-line" data-line="224"><span class="ln">224</span><span class="src">                <span class="tok-str">&quot;mallory_eph_priv_bits&quot;</span>: em_d.bit_length(),</span></div><div class="code-line" data-line="225"><span class="ln">225</span><span class="src">            }</span></div><div class="code-line" data-line="226"><span class="ln">226</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="227"><span class="ln">227</span><span class="src">        <span class="tok-cmt"># Bob verifies Alice&#x27;s ephemeral point + ECDSA signature</span></span></div><div class="code-line" data-line="228"><span class="ln">228</span><span class="src">        validate_public_key(NIST_P256, received_ea_at_bob)</span></div><div class="code-line" data-line="229"><span class="ln">229</span><span class="src">        msg_a_at_bob = (</span></div><div class="code-line" data-line="230"><span class="ln">230</span><span class="src">            received_ea_at_bob.to_uncompressed_bytes()</span></div><div class="code-line" data-line="231"><span class="ln">231</span><span class="src">            + session_id.encode(<span class="tok-str">&quot;utf-8&quot;</span>)</span></div><div class="code-line" data-line="232"><span class="ln">232</span><span class="src">            + ts.to_bytes(<span class="tok-num">8</span>, <span class="tok-str">&quot;big&quot;</span>)</span></div><div class="code-line" data-line="233"><span class="ln">233</span><span class="src">        )</span></div><div class="code-line" data-line="234"><span class="ln">234</span><span class="src">        sig_a_ok = <span class="tok-kw">self</span>._verify(<span class="tok-kw">self</span>.engine, alice_id.pub_q, msg_a_at_bob, sig_a)</span></div><div class="code-line" data-line="235"><span class="ln">235</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="236"><span class="ln">236</span><span class="src">        <span class="tok-kw">if</span> require_ecdsa_auth <span class="tok-kw">and</span> <span class="tok-kw">not</span> sig_a_ok:</span></div><div class="code-line" data-line="237"><span class="ln">237</span><span class="src">            elapsed_ms = (time.perf_counter() - t0) * <span class="tok-num">1000.0</span></span></div><div class="code-line" data-line="238"><span class="ln">238</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">HandshakeError</span>(</span></div><div class="code-line" data-line="239"><span class="ln">239</span><span class="src">                <span class="tok-str">&quot;MITM Terdeteksi! Verifikasi ECDSA atas kunci ephemeral Alice gagal. Handshake dibatalkan.&quot;</span></span></div><div class="code-line" data-line="240"><span class="ln">240</span><span class="src">            )</span></div><div class="code-line" data-line="241"><span class="ln">241</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="242"><span class="ln">242</span><span class="src">        <span class="tok-cmt"># Alice verifies Bob&#x27;s ephemeral point + ECDSA signature</span></span></div><div class="code-line" data-line="243"><span class="ln">243</span><span class="src">        validate_public_key(NIST_P256, eb_q)</span></div><div class="code-line" data-line="244"><span class="ln">244</span><span class="src">        sig_b_ok = <span class="tok-kw">self</span>._verify(<span class="tok-kw">self</span>.engine, bob_id.pub_q, msg_b, sig_b)</span></div><div class="code-line" data-line="245"><span class="ln">245</span><span class="src">        <span class="tok-kw">if</span> require_ecdsa_auth <span class="tok-kw">and</span> <span class="tok-kw">not</span> sig_b_ok:</span></div><div class="code-line" data-line="246"><span class="ln">246</span><span class="src">            <span class="tok-kw">raise</span> <span class="tok-cls">HandshakeError</span>(</span></div><div class="code-line" data-line="247"><span class="ln">247</span><span class="src">                <span class="tok-str">&quot;Verifikasi ECDSA atas kunci ephemeral Bob gagal. Handshake dibatalkan.&quot;</span></span></div><div class="code-line" data-line="248"><span class="ln">248</span><span class="src">            )</span></div><div class="code-line" data-line="249"><span class="ln">249</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="250"><span class="ln">250</span><span class="src">        <span class="tok-cmt"># Compute shared secret points</span></span></div><div class="code-line" data-line="251"><span class="ln">251</span><span class="src">        s_alice, x_alice = <span class="tok-kw">self</span>._ecdh_point(<span class="tok-kw">self</span>.engine, ea_d, eb_q)</span></div><div class="code-line" data-line="252"><span class="ln">252</span><span class="src">        s_bob, x_bob = <span class="tok-kw">self</span>._ecdh_point(<span class="tok-kw">self</span>.engine, eb_d, received_ea_at_bob)</span></div><div class="code-line" data-line="253"><span class="ln">253</span><span class="src">        secrets_match = hmac.compare_digest(x_alice, x_bob)</span></div><div class="code-line" data-line="254"><span class="ln">254</span><span class="src">&nbsp;</span></div><div class="code-line" data-line="255"><span class="ln">255</span><span class="src">        derived = derive_session_keys(</span></div><div class="code-line" data-line="256"><span class="ln">256</span><span class="src">            shared_x=x_alice,</span></div><div class="code-line" data-line="257"><span class="ln">257</span><span class="src">            session_id=session_id,</span></div><div class="code-line" data-line="258"><span class="ln">258</span><span class="src">            ea_x=ea_q.x.to_bytes(<span class="tok-num">32</span>, <span class="tok-str">&quot;big&quot;</span>),</span></div><div class="code-line" data-line="259"><span class="ln">259</span><span class="src">            eb_x=eb_q.x.to_bytes(<span class="tok-num">32</span>, <span class="tok-str">&quot;big&quot;</span>),</span></div><div class="code-line" data-line="260"><span class="ln">260</span><span class="src">        )</span></div><div class="code-line" data-line="261"><span class="ln">261</span><span class="src">        elapsed_ms = round((time.perf_counter() - t0) * <span class="tok-num">1000.0</span>, <span class="tok-num">2</span>)</span></div><div class="code-line" data-line="262"><span class="ln">262</span><span class="src">&nbsp;</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Speaker Facecam Card (Video sits at z-index 25 cleanly inside .face-slot) -->
+    <aside class="face-card">
+      <div class="face-slot" data-layout-ignore></div>
+      <div class="speaker-meta">
+        <div class="sp-name">Paundra Pujo Darmawan</div>
+        <div class="sp-nrp-row">
+          <span class="sp-nrp">NRP 5027241008</span>
+          <span class="sp-role">Pembicara 2 • Protokol E2EE &amp; HKDF</span>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="concept-card">
+      <div class="concept-kicker">Detail Implementasi Kriptografi</div>
+      <div class="concept-title">Authenticated ECDHE &amp; Perfect Forward Secrecy</div>
+      <div class="formula-box">Sig_A = ECDSA(d_A, E_A || session_id || ts)</div>
+      <ul class="concept-list">
+        <li id="p1_handshake_pfs-b0" class="concept-item">L199–L200: Kunci ephemeral baru (ea, eb) setiap sesi (PFS)</li><li id="p1_handshake_pfs-b1" class="concept-item">L202–L214: Pengikatan kunci ephemeral ke session_id &amp; timestamp</li><li id="p1_handshake_pfs-b2" class="concept-item">L228–L240: validate_public_key() + ECDSA anti-MITM</li>
+      </ul>
+      <div class="progress-foot">
+        <span>Segmen 05 / 14</span>
+        <span>ITS Visual Identity 2026</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#p1_handshake_pfs-code-inner", { y: -0 }, { y: -0, duration: 0.01 }, 0);
+    tl.fromTo("#p1_handshake_pfs-hl-band", { y: 0, height: 997, opacity: 0 }, { y: 0, height: 997, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.to("#p1_handshake_pfs-code-inner", { y: -456, duration: 0.85, ease: "power2.inOut" }, 16.56);
+    tl.to("#p1_handshake_pfs-hl-band", { y: 598, height: 1111, duration: 0.65, ease: "power2.inOut" }, 16.56);
+        tl.fromTo("#p1_handshake_pfs-b0", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo("#p1_handshake_pfs-b1", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.12);
+    tl.fromTo("#p1_handshake_pfs-b2", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 5.78);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["p1_handshake_pfs"] = tl;
+  </script>
+</template>

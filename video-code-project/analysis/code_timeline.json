@@ -1,0 +1,238 @@
+{
+  "speed_factor": 1.399,
+  "intro_lead_s": 1.4,
+  "outro_tail_s": 2.4,
+  "total_duration_s": 292.63,
+  "speakers": {
+    "rayhan": {
+      "file": "assets/video/cam_rayhan.mp4",
+      "global_start": 1.4,
+      "duration": 93.548,
+      "global_end": 94.948
+    },
+    "paundra": {
+      "file": "assets/video/cam_paundra.mp4",
+      "global_start": 95.298,
+      "duration": 97.823,
+      "global_end": 193.121
+    },
+    "binar": {
+      "file": "assets/video/cam_binar.mp4",
+      "global_start": 193.471,
+      "duration": 96.755,
+      "global_end": 290.226
+    }
+  },
+  "clips": [
+    {
+      "id": "r1_intro_arch",
+      "speaker": "rayhan",
+      "file": "app/crypto/ecc_core.py",
+      "lines": [
+        504,
+        526
+      ],
+      "title": "Arsitektur EllipGuard & NIST P-256",
+      "local_start": 0.0,
+      "local_end": 28.667,
+      "global_start": 1.4,
+      "global_end": 30.067,
+      "duration": 28.667
+    },
+    {
+      "id": "r2_point_scalar",
+      "speaker": "rayhan",
+      "file": "app/crypto/ecc_core.py",
+      "lines": [
+        143,
+        283
+      ],
+      "title": "Hukum Grup Point.__add__ & scalar_mul",
+      "local_start": 28.667,
+      "local_end": 60.214,
+      "global_start": 30.067,
+      "global_end": 61.614,
+      "duration": 31.547
+    },
+    {
+      "id": "r3_rfc6979_ecdsa",
+      "speaker": "rayhan",
+      "file": "app/crypto/ecc_core.py",
+      "lines": [
+        341,
+        416
+      ],
+      "title": "ECDSA Deterministik RFC 6979",
+      "local_start": 60.214,
+      "local_end": 74.67,
+      "global_start": 61.614,
+      "global_end": 76.07,
+      "duration": 14.456
+    },
+    {
+      "id": "r4_interop_pytest",
+      "speaker": "rayhan",
+      "file": "tests/test_interop.py",
+      "lines": [
+        24,
+        57
+      ],
+      "title": "Cross-Verification OpenSSL (14/14 pytest)",
+      "local_start": 74.67,
+      "local_end": 93.46,
+      "global_start": 76.07,
+      "global_end": 94.86,
+      "duration": 18.791
+    },
+    {
+      "id": "p1_handshake_pfs",
+      "speaker": "paundra",
+      "file": "app/crypto/protocol.py",
+      "lines": [
+        181,
+        240
+      ],
+      "title": "Authenticated ECDHE & PFS (run_handshake)",
+      "local_start": 0.0,
+      "local_end": 30.117,
+      "global_start": 95.298,
+      "global_end": 125.415,
+      "duration": 30.117
+    },
+    {
+      "id": "p2_mitm_hkdf",
+      "speaker": "paundra",
+      "file": "app/crypto/ecc_stdlib.py",
+      "lines": [
+        77,
+        100
+      ],
+      "title": "Blokir MITM & HKDF-SHA256 (derive_session_keys)",
+      "local_start": 30.117,
+      "local_end": 56.951,
+      "global_start": 125.415,
+      "global_end": 152.249,
+      "duration": 26.833
+    },
+    {
+      "id": "p3_envelope_aad",
+      "speaker": "paundra",
+      "file": "app/crypto/protocol.py",
+      "lines": [
+        304,
+        347
+      ],
+      "title": "Konstruksi Envelope, AAD & AES-256-GCM",
+      "local_start": 56.951,
+      "local_end": 79.473,
+      "global_start": 152.249,
+      "global_end": 174.771,
+      "duration": 22.522
+    },
+    {
+      "id": "p4_verify_4layer",
+      "speaker": "paundra",
+      "file": "app/crypto/protocol.py",
+      "lines": [
+        349,
+        406
+      ],
+      "title": "Verifikasi 4 Lapis & Anti-Replay",
+      "local_start": 79.473,
+      "local_end": 95.273,
+      "global_start": 174.771,
+      "global_end": 190.571,
+      "duration": 15.8
+    },
+    {
+      "id": "p5_handoff_binar",
+      "speaker": "paundra",
+      "file": "app/server/main.py",
+      "lines": [
+        94,
+        161
+      ],
+      "title": "Endpoint FastAPI & Transisi ke Binar",
+      "local_start": 95.273,
+      "local_end": 97.802,
+      "global_start": 190.571,
+      "global_end": 193.1,
+      "duration": 2.529
+    },
+    {
+      "id": "b1_intro_attacks",
+      "speaker": "binar",
+      "file": "app/crypto/attacks.py",
+      "lines": [
+        36,
+        65
+      ],
+      "title": "Attack Lab (app/crypto/attacks.py)",
+      "local_start": 0.0,
+      "local_end": 8.109,
+      "global_start": 193.471,
+      "global_end": 201.58,
+      "duration": 8.109
+    },
+    {
+      "id": "b2_nonce_reuse",
+      "speaker": "binar",
+      "file": "app/crypto/attacks.py",
+      "lines": [
+        189,
+        215
+      ],
+      "title": "ECDSA Nonce Reuse Key Recovery (L207-L208)",
+      "local_start": 8.109,
+      "local_end": 33.209,
+      "global_start": 201.58,
+      "global_end": 226.68,
+      "duration": 25.1
+    },
+    {
+      "id": "b3_bsgs_ecdlp",
+      "speaker": "binar",
+      "file": "app/crypto/attacks.py",
+      "lines": [
+        250,
+        292
+      ],
+      "title": "Baby-Step Giant-Step ECDLP O(sqrt(n))",
+      "local_start": 33.209,
+      "local_end": 53.943,
+      "global_start": 226.68,
+      "global_end": 247.414,
+      "duration": 20.734
+    },
+    {
+      "id": "b4_benchmark",
+      "speaker": "binar",
+      "file": "app/crypto/benchmark.py",
+      "lines": [
+        64,
+        120
+      ],
+      "title": "Benchmark ECC P-256 vs RSA-3072",
+      "local_start": 53.943,
+      "local_end": 74.096,
+      "global_start": 247.414,
+      "global_end": 267.567,
+      "duration": 20.153
+    },
+    {
+      "id": "b5_sidechannel_outro",
+      "speaker": "binar",
+      "file": "app/crypto/ecc_stdlib.py",
+      "lines": [
+        27,
+        75
+      ],
+      "title": "Evaluasi Side-Channel OpenSSL & Penutup",
+      "local_start": 74.096,
+      "local_end": 96.663,
+      "global_start": 267.567,
+      "global_end": 290.134,
+      "duration": 22.567
+    }
+  ]
+}

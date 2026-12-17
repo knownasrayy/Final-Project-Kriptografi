@@ -1,0 +1,1 @@
+"""EllipGuard application package."""

@@ -1,0 +1,191 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4F7FB;
+      font-family: "Montserrat", sans-serif;
+    }
+    .cam-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .cam-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .screen-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: contain;
+      display: block;
+    }
+    .col-ring {
+      position: absolute;
+      border-radius: 14px;
+      border: 3px solid #127BBE;
+      background: rgba(18, 123, 190, 0.06);
+      pointer-events: none;
+    }
+    .col-badge {
+      position: absolute;
+      top: -16px;
+      left: 16px;
+      background: #127BBE;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .cursor-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .callout-pill {
+      position: absolute;
+      right: 100px;
+      top: 120px;
+      background: #FFFFFF;
+      border: 1.5px solid #12B0A2;
+      border-left: 6px solid #12B0A2;
+      border-radius: 12px;
+      padding: 14px 22px;
+      max-width: 470px;
+      z-index: 30;
+    }
+    .callout-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #192841;
+      margin-bottom: 4px;
+    }
+    .callout-sub {
+      font-size: 13px;
+      font-family: "JetBrains Mono", monospace;
+      color: #12B0A2;
+    }
+    .speaker-lt {
+      position: absolute;
+      left: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-left: 6px solid #233F7C;
+      border-radius: 10px;
+      padding: 10px 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .speaker-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .speaker-name { font-size: 17px; font-weight: 700; color: #192841; }
+    .speaker-role { font-size: 13px; color: #475569; font-family: "JetBrains Mono", monospace; }
+    .chapter-pill {
+      position: absolute;
+      right: 100px;
+      bottom: 58px;
+      background: #FFFFFF;
+      border: 1px solid #CBD7E8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #233F7C;
+      z-index: 35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04_ecdhe_handshake" data-width="1920" data-height="1080">
+    <div class="cam-viewport" data-layout-allow-overflow>
+      <div id="s04-cam" class="cam-stage">
+        <img id="s04-img-before" class="screen-img" src="assets/captures/02_trace_done.png" alt="Workspace awal" />
+        <img id="s04-img-after" class="screen-img" src="assets/captures/04_ecdhe_complete.png" alt="ECDHE aktif" />
+
+        <!-- 3-column onboarding highlights (local 2.0s - 7.8s) -->
+        <div id="s04-ring-alice" class="col-ring" style="left: 180px; top: 202px; width: 514px; height: 300px;" data-layout-ignore>
+          <span class="col-badge">1. Alice (Pengirim)</span>
+        </div>
+        <div id="s04-ring-relay" class="col-ring" style="left: 702px; top: 202px; width: 516px; height: 292px; border-color: #FDBB16; background: rgba(253, 187, 22, 0.06);" data-layout-ignore>
+          <span class="col-badge" style="background: #FDBB16; color: #192841;">2. Untrusted Network Relay</span>
+        </div>
+        <div id="s04-ring-bob" class="col-ring" style="left: 1226px; top: 202px; width: 514px; height: 256px; border-color: #12B0A2; background: rgba(18, 176, 162, 0.06);" data-layout-ignore>
+          <span class="col-badge" style="background: #12B0A2;">3. Bob (Penerima)</span>
+        </div>
+
+        <!-- Inspector spotlight ring when zoomed -->
+        <div id="s04-ring-inspector" class="col-ring" style="left: 702px; top: 632px; width: 516px; height: 230px; border-color: #12B0A2; background: rgba(18, 176, 162, 0.05);" data-layout-ignore></div>
+
+        <!-- Crisp Institutional Pointer SVG inside camera space -->
+        <svg id="s04-cursor" class="cursor-svg" viewBox="0 0 24 28" data-layout-ignore>
+          <path d="M2 2 L2 22 L7.5 16.8 L12.2 25.5 L15.4 23.8 L10.6 15.1 L18.5 14.5 Z" fill="#192841" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="s04-callout-hkdf" class="callout-pill">
+      <div class="callout-title">Shared Secret Terverifikasi (S_Alice == S_Bob)</div>
+      <div class="callout-sub">ECDHE (PFS) + ECDSA-SHA256 + HKDF-SHA256 &rarr; K_enc 256-bit</div>
+    </div>
+
+    <div class="speaker-lt">
+      <img class="speaker-logo" src="assets/logo-ti-its.png" alt="TI ITS" />
+      <div>
+        <div class="speaker-name">Paundra Pujo Darmawan</div>
+        <div class="speaker-role">NRP 5027241008 &bull; Pembicara 2</div>
+      </div>
+    </div>
+    <div class="chapter-pill">02 / Protokol E2EE &amp; Authenticated ECDHE</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s04-img-after", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s04-cam", { scale: 1, x: 0, y: 0 }, { scale: 1, x: 0, y: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s04-cursor", { x: 960, y: 540, opacity: 1, scale: 1 }, { x: 960, y: 540, opacity: 1, scale: 1, duration: 0.01 }, 0);
+
+    // 3-column tour: Alice (2.4s), Relay (4.1s), Bob (5.6s)
+    tl.fromTo("#s04-ring-alice", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.3);
+    tl.to("#s04-ring-alice", { opacity: 0, duration: 0.25 }, 4.0);
+    tl.fromTo("#s04-ring-relay", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.0);
+    tl.to("#s04-ring-relay", { opacity: 0, duration: 0.25 }, 5.6);
+    tl.fromTo("#s04-ring-bob", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 5.6);
+    tl.to("#s04-ring-bob", { opacity: 0, duration: 0.25 }, 7.5);
+
+    // Move cursor to Start Authenticated ECDHE button (511, 168)
+    tl.to("#s04-cursor", { x: 511, y: 168, duration: 0.85, ease: "power2.inOut" }, 7.4);
+    tl.to("#s04-cursor", { scale: 0.84, duration: 0.09, ease: "power2.in" }, 8.42);
+    tl.to("#s04-cursor", { scale: 1, duration: 0.14, ease: "power2.out" }, 8.51);
+    tl.to("#s04-img-after", { opacity: 1, duration: 0.18, ease: "power2.out" }, 8.53);
+
+    // Zoom into Live ECC Inspector at local 18.5s (global 115.0s)
+    // Center target (960, 745) with scale 1.72 -> tx = -691, ty = -741
+    tl.to("#s04-cam", { scale: 1.72, x: -691, y: -741, duration: 0.9, ease: "power2.inOut" }, 18.3);
+    tl.to("#s04-cursor", { x: 1098, y: 669, duration: 0.7, ease: "power2.inOut" }, 18.9);
+    tl.fromTo("#s04-ring-inspector", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.6);
+    tl.fromTo("#s04-callout-hkdf", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 19.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s04_ecdhe_handshake"] = tl;
+  </script>
+</template>
